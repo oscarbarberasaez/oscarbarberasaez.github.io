@@ -1,0 +1,121 @@
+/* Web personal de Oscar · hoja común (marca aprobada el 2026-11-06).
+   Archivo = estructura, Source Serif 4 = voz, un solo rojo. El nombre, una vez (cabecera). */
+:root{
+  --tinta:#111111; --rojo:#e2231a; --rojo-texto:#c4170f;
+  --gris-texto:#5d5c58; --gris:#8c8c8c; --rejilla:#e2e2e2; --zona:#efefef; --papel:#fbfaf6;
+  --estructura:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --voz:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{background:var(--papel)}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 var(--voz);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.marco{max-width:1180px;margin:0 auto;padding-left:max(16px,min(48px,4vw));padding-right:max(16px,min(48px,4vw))}
+.q{display:inline-block;width:.2em;height:.2em;background:var(--rojo);margin-left:.07em}
+:focus-visible{outline:2px dashed var(--rojo);outline-offset:3px}
+
+/* cabecera */
+header{margin-top:28px;border-top:8px solid var(--tinta);border-bottom:1px solid var(--tinta);padding:14px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap}
+.nombre{font:620 22px/1 var(--voz);font-variation-settings:"opsz" 60;letter-spacing:-.018em;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:10px 28px;flex-wrap:wrap;font:600 14.5px/1.2 var(--estructura)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--rojo-texto)}
+
+/* portada */
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 64px;padding:52px 0 8px;align-items:start}
+.intro>p{margin:0;font-size:26px;line-height:1.32;letter-spacing:-.008em;font-variation-settings:"opsz" 32;text-wrap:pretty}
+.intro>p em{color:var(--rojo-texto)}
+.perfiles{border-top:2px solid var(--tinta);font:400 15px/1.35 var(--estructura)}
+.perfiles a{display:flex;justify-content:space-between;gap:12px;text-decoration:none;border-bottom:1px solid var(--rejilla);padding:9px 0}
+.perfiles a b{font-weight:700}
+.perfiles a span{color:var(--gris-texto);text-align:right;overflow-wrap:anywhere}
+.perfiles a:hover b{color:var(--rojo-texto)}
+.ahora{grid-column:1/-1;display:flex;gap:16px;align-items:baseline;margin-top:22px;font-size:16px;color:#3a3936}
+.ahora b{font:800 13px/1 var(--estructura);letter-spacing:.12em;text-transform:uppercase;color:var(--rojo-texto);white-space:nowrap}
+
+section{margin-top:72px;border-top:8px solid var(--tinta);padding-top:16px}
+.cab-sec{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.cab-sec h2{margin:0;display:flex;align-items:center;gap:14px;font:800 30px/1 var(--estructura);font-stretch:92%;letter-spacing:-.02em}
+.cab-sec h2 .n{display:inline-block;width:44px;height:44px;background:var(--rojo);color:#fff;font:900 21px/1 var(--estructura);font-stretch:80%;padding:20px 0 0 6px}
+.filtros{display:flex;gap:6px 22px;flex-wrap:wrap;font:600 14.5px/1.2 var(--estructura)}
+.filtros button{all:unset;cursor:pointer;color:var(--gris-texto);padding:4px 0;border-bottom:3px solid transparent}
+.filtros button sup{font-size:12px;color:var(--gris);margin-left:3px;vertical-align:1px}
+.filtros button[aria-pressed="true"]{color:var(--tinta);font-weight:800;border-bottom-color:var(--rojo)}
+.filtros button:focus-visible{outline:2px dashed var(--rojo);outline-offset:3px}
+
+.anio{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 16px;border-top:2px solid var(--tinta);margin-top:22px}
+.anio>h3{margin:0;padding-top:12px;font:900 24px/1 var(--estructura);font-stretch:80%;letter-spacing:-.02em}
+.pub{display:grid;grid-template-columns:168px minmax(0,1fr);gap:0 22px;padding:18px 0;border-bottom:1px solid var(--rejilla)}
+.pub.sin-mini{grid-template-columns:minmax(0,1fr)}
+.pub:last-child{border-bottom:0}
+.mini{aspect-ratio:16/10;max-width:100%;overflow:hidden;background:#fff;border-top:2px solid var(--tinta)}
+.mini img{width:100%;height:100%;object-fit:cover}
+.pub.destacada .mini{border-top-color:var(--rojo)}
+.pub h4{margin:0 0 4px;font:560 20px/1.28 var(--voz);font-variation-settings:"opsz" 24;letter-spacing:-.004em;text-wrap:pretty}
+.pub h4 a{text-decoration:none}
+.pub h4 a:hover{color:var(--rojo-texto)}
+.autores{margin:0;font-size:15.5px;color:#3a3936}
+.autores b{color:var(--tinta);font-weight:650}
+.lugar{margin:2px 0 0;font-size:15.5px;font-style:italic;color:var(--gris-texto)}
+.etq{font:700 12px/1 var(--estructura);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--gris-texto);border:1px solid currentColor;padding:2px 6px 1px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.etq.ab{color:var(--rojo-texto)}
+.llano{margin:8px 0 0;font-size:16px;line-height:1.5;max-width:64ch}
+.enlaces{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font:700 14px/1.6 var(--estructura)}
+.enlaces a,.enlaces button{all:unset;cursor:pointer;color:var(--rojo-texto);border-bottom:1px solid transparent}
+.enlaces a:hover,.enlaces button:hover{border-bottom-color:currentColor}
+.enlaces a:focus-visible,.enlaces button:focus-visible{outline:2px dashed var(--rojo);outline-offset:2px}
+.enlaces .pdf{color:#fff;background:var(--rojo);padding:0 8px}
+.enlaces .pdf:hover{border-bottom-color:transparent;background:var(--rojo-texto)}
+.bib{margin:10px 0 0;background:var(--zona);border-left:3px solid var(--rojo);padding:10px 14px;font:13px/1.5 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.pub[hidden],.anio[hidden]{display:none}
+
+.filas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:14px}
+.fila{border-top:1px solid var(--tinta);padding:12px 0 18px;min-width:0}
+.fila .mini{aspect-ratio:16/9;margin-bottom:12px;border-top:0}
+.fila h4{margin:0 0 4px;font:800 19px/1.15 var(--estructura);font-stretch:92%;letter-spacing:-.01em}
+.fila p{margin:0;font-size:15.5px;line-height:1.45;color:#3a3936}
+.fila .enlaces{margin-top:8px}
+
+footer{margin-top:96px;border-top:1px solid var(--tinta);padding:14px 0 48px;display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;font-size:15px;color:var(--gris-texto)}
+footer b{font:700 14px/1.3 var(--estructura);color:var(--tinta)}
+.correo{user-select:all}
+
+/* página de un artículo */
+.volver{font:600 14.5px/1.2 var(--estructura);text-decoration:none}
+.volver:hover{color:var(--rojo-texto)}
+main.art{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0 56px;padding-top:48px}
+.art .cabeza{grid-column:1/-1}
+.art .tipo{font:800 13px/1 var(--estructura);letter-spacing:.12em;text-transform:uppercase;color:var(--rojo-texto)}
+.art h1{margin:12px 0 16px;max-width:900px;font:800 44px/1.04 var(--estructura);font-stretch:92%;letter-spacing:-.022em;text-wrap:balance}
+.art .autores{font-size:18px}
+.art .lugar{font-size:17px;margin-top:4px}
+.botones{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;font:700 15px/1 var(--estructura)}
+.botones a,.botones button{all:unset;cursor:pointer;padding:11px 14px;border:2px solid var(--tinta)}
+.botones .pdf{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.botones a:hover,.botones button:hover{border-color:var(--rojo);color:var(--rojo-texto)}
+.botones .pdf:hover{color:#fff;background:var(--rojo-texto)}
+.botones a:focus-visible,.botones button:focus-visible{outline:2px dashed var(--rojo);outline-offset:3px}
+.art .cuerpo,.art aside{border-top:8px solid var(--tinta);margin-top:44px;padding-top:16px;min-width:0}
+.art h2{margin:0 0 12px;font:800 22px/1.1 var(--estructura);font-stretch:92%;letter-spacing:-.015em}
+.abstract{font-size:19px;line-height:1.55;max-width:66ch}
+.art figure{margin:32px 0 0}
+.art figure img{width:100%;height:auto;background:#fff;border-top:2px solid var(--rojo)}
+.art figcaption{font-size:15px;line-height:1.45;color:var(--gris-texto);font-style:italic;padding-top:8px}
+.art pre{margin:14px 0 0;background:var(--zona);border-left:3px solid var(--rojo);padding:12px 14px;font:13px/1.5 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.cita{font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.dato{border-top:1px solid var(--rejilla);padding:10px 0;font:400 15px/1.4 var(--estructura)}
+.dato:first-child{border-top:0}
+.dato b{display:block;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris-texto);margin-bottom:2px}
+
+@media (max-width:760px){
+  .intro{grid-template-columns:minmax(0,1fr)}
+  .intro>p{font-size:22px}
+  .anio{grid-template-columns:minmax(0,1fr)}
+  .pub{grid-template-columns:minmax(0,1fr)}
+  .pub .mini{max-width:320px;margin-bottom:12px}
+  .filas{grid-template-columns:minmax(0,1fr)}
+  .ahora{flex-direction:column;gap:4px}
+  main.art{grid-template-columns:minmax(0,1fr)}
+  .art h1{font-size:32px}
+}

@@ -1,0 +1,41 @@
+# Genera la web, pasa las pruebas y, si está activado, la publica en GitHub Pages.
+# Estructura: datos/ (perfil.toml, publicaciones.bib, archivos/, img/) y
+# herramientas/ (generar.py, bib.py, estilo.css, pruebas/ y ejemplo/: las pruebas usan el ejemplo).
+# La web solo se publica si la variable del repositorio PUBLICAR vale «si»
+# (Settings → Secrets and variables → Actions → Variables) y Pages usa «GitHub Actions».
+name: Web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pymupdf pytest
+      - run: python -m pytest -q herramientas/pruebas
+      - run: python herramientas/generar.py datos sitio
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+  publicar:
+    if: vars.PUBLICAR == 'si'
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

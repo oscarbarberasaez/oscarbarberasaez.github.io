@@ -1,0 +1,46 @@
+# Perfil de la web personal. Los textos admiten *cursiva* (sale en rojo en la presentación).
+nombre = "Oscar Barberá Sáez"
+titulo_web = "Oscar Barberá Sáez · Robótica espacial"
+descripcion = "Publicaciones, código y vídeos sobre percepción y control para servicio orbital."
+# Cómo aparece Oscar en los .bib (Apellidos, Nombre). Sirve para ponerlo en negrita.
+variantes_nombre = ["Barberá Sáez, Oscar", "Barberá Sáez, O.", "Barbera Saez, O."]
+# Dirección pública de la web, con barra final (para el sitemap y Google Scholar).
+url_base = "https://ejemplo.github.io/"
+presentacion = "Doctorando en la Universidad de Alicante. Investigo cómo un robot con dos brazos puede *ver, acercarse y agarrar* un satélite que no coopera. Aquí están todos mis trabajos, con su PDF en acceso abierto, el código y los vídeos."
+ahora = "Una línea sobre en qué estoy trabajando este mes (texto de ejemplo)."
+correo = "nombre@ua.es"
+pie = "Robótica espacial · Universidad de Alicante"
+cv = "cv.pdf"
+
+[[perfiles]]
+nombre = "Google Scholar"
+url = "https://scholar.google.com/"
+detalle = "citas"
+
+[[perfiles]]
+nombre = "ORCID"
+url = "https://orcid.org/"
+detalle = "0000-0000-0000-0000"
+
+[[perfiles]]
+nombre = "GitHub"
+url = "https://github.com/"
+detalle = "código"
+
+[[proyectos]]
+titulo = "Nombre del proyecto"
+frase = "Una frase con lo que resuelve."
+imagen = "img/proyecto1.png"
+enlaces = [{texto = "Página", url = "#"}, {texto = "Código", url = "#"}]
+
+[[proyectos]]
+titulo = "Simulador propio"
+frase = "Una frase con lo que hace y para quién."
+imagen = "img/proyecto2.png"
+enlaces = [{texto = "Página", url = "#"}]
+
+[[videos]]
+titulo = "Título del vídeo"
+frase = "Vídeo explicativo · 4 min"
+imagen = "img/video1.png"
+enlaces = [{texto = "Ver", url = "#"}]

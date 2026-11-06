@@ -1,0 +1,20 @@
+# Perfil de la web. Los textos admiten *cursiva* (sale en rojo en la presentación).
+# Plantilla completa con todos los campos: herramientas/ejemplo/perfil.toml
+nombre = "Oscar Barberá Sáez"
+titulo_web = "Oscar Barberá Sáez · Robótica espacial"
+descripcion = "Publicaciones, código y vídeos sobre percepción y control para el servicio orbital."
+variantes_nombre = ["Barberá Sáez, Oscar", "Barberá Sáez, Óscar", "Barberá Sáez, O.", "Barbera Saez, O."]
+
+# Cuando tengas el dominio: dominio = "tudominio.es" y url_base = "https://tudominio.es/"
+url_base = ""
+
+presentacion = "Doctorando en la Universidad de Alicante. Investigo cómo un robot con dos brazos puede *ver, acercarse y agarrar* un satélite que no coopera, con una cámara, un LiDAR y el modelo CAD del objetivo como única referencia."
+pie = "Robótica espacial · Universidad de Alicante"
+
+# Pendiente de decidir: correo público, CV y perfiles (Google Scholar, ORCID, GitHub).
+# correo = ""
+# cv = "cv.pdf"
+# [[perfiles]]
+# nombre = "ORCID"
+# url = "https://orcid.org/..."
+# detalle = "0000-0000-0000-0000"
