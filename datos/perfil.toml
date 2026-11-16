@@ -42,14 +42,14 @@ detalle = "@oscarbarberasaez"
 # ---------------------------------------------------------------- trayectoria (sección y CV)
 # fin = "" significa «actualidad». detalle es opcional.
 [[formacion]]
-titulo = "Doctorado"
-titulo_en = "PhD"
+titulo = "Doctorado en Física Aplicada a las Ciencias y las Tecnologías"
+titulo_en = "PhD in Physics Applied to Science and Technology"
 centro = "Universidad de Alicante"
 centro_en = "University of Alicante"
 inicio = "2026"
 fin = ""
-detalle = "Percepción y control para el servicio orbital bimanual."
-detalle_en = "Perception and control for bimanual on-orbit servicing."
+detalle = "Tesis (título provisional): *Percepción, guiado y control autónomos de vehículos espaciales y robótica orbital*. Directores: Jorge Pomares y José Luis Ramón Carretero."
+detalle_en = "Thesis (provisional title): *Autonomous perception, guidance and control of spacecraft and orbital robotics*. Advisors: Jorge Pomares and José Luis Ramón Carretero."
 
 [[formacion]]
 titulo = "Máster Universitario en Automática y Robótica"
@@ -82,8 +82,8 @@ titulo = "Microcredencial universitaria: Introducción a la producción de subma
 titulo_en = "University micro-credential: Introduction to Submarine Production"
 centro = "Universidad Politécnica de Cartagena"
 centro_en = "Technical University of Cartagena"
-inicio = ""
-fin = ""
+inicio = "2026"
+fin = "2026"
 
 [[equipos]]
 titulo = "Plutón UPV"
