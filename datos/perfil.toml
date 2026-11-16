@@ -12,10 +12,10 @@ variantes_nombre = ["Barberá Sáez, Oscar", "Barberá Sáez, Óscar", "Barberá
 # y url_base = "https://tudominio.es/".
 url_base = "https://oscarbarberasaez.github.io/"
 
-presentacion = "Ingeniero aeroespacial y doctorando en la Universidad de Alicante. Investigo cómo hacer autónomos a los vehículos espaciales: que *perciban, se guíen y se controlen solos*, desde un pequeño satélite hasta un robot con dos brazos que da servicio a otro en órbita."
-presentacion_en = "Aerospace engineer and PhD student at the University of Alicante. I research how to make spacecraft autonomous, so that they *perceive, guide and control themselves*, from a small satellite to a two-armed robot servicing another one in orbit."
-ahora = "Estimar la posición y la orientación de un satélite que no coopera con una cámara, un LiDAR y su modelo CAD, desde 1 km hasta el agarre."
-ahora_en = "Estimating the position and attitude of a non-cooperative satellite with a camera, a LiDAR and its CAD model, from 1 km down to the grasp."
+presentacion = "Ingeniero aeroespacial y doctorando en la Universidad de Alicante. Investigo la autonomía de los vehículos espaciales: cómo pueden *percibir su entorno, guiarse y controlarse por sí mismos*, desde un pequeño satélite hasta un robot con dos brazos que da servicio a otro en órbita."
+presentacion_en = "Aerospace engineer and PhD student at the University of Alicante. I research spacecraft autonomy: how spacecraft can *perceive their surroundings, guide and control themselves*, from a small satellite to a two-armed robot servicing another one in orbit."
+ahora = "Estimar la posición y la orientación de un satélite que no coopera usando una cámara, un LiDAR y su modelo CAD."
+ahora_en = "Estimating the position and attitude of a non-cooperative satellite using a camera, a LiDAR and its CAD model."
 pie = "Robótica espacial · Universidad de Alicante"
 pie_en = "Space robotics · University of Alicante"
 correo = "obs8@alu.ua.es"
