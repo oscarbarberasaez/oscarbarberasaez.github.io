@@ -34,8 +34,6 @@ nombre = "Laboratorio de Robótica Espacial"
 nombre_en = "UA Space Robotics Lab"
 url = "https://web.ua.es/es/spacerobotics/"
 url_en = "https://web.ua.es/en/spacerobotics/"
-detalle = "grupo"
-detalle_en = "group"
 
 [[perfiles]]
 nombre = "Google Scholar"
