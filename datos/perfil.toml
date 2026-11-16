@@ -9,13 +9,24 @@ variantes_nombre = ["Barberá Sáez, Oscar", "Barberá Sáez, Óscar", "Barberá
 # y url_base = "https://tudominio.es/".
 url_base = "https://oscarbarberasaez.github.io/"
 
-presentacion = "Doctorando en la Universidad de Alicante. Investigo cómo un robot con dos brazos puede *ver, acercarse y agarrar* un satélite que no coopera, con una cámara, un LiDAR y el modelo CAD del objetivo como única referencia."
+presentacion = "Doctorando en la Universidad de Alicante. Trabajo en autonomía para sistemas espaciales: guiado con aprendizaje por refuerzo para pequeños satélites y *robótica orbital bimanual*."
+ahora = "Robótica orbital bimanual: percepción con una cámara, un LiDAR y el modelo CAD del satélite, de 1 km hasta el agarre."
 pie = "Robótica espacial · Universidad de Alicante"
+correo = "obs8@alu.ua.es"
 
-# Pendiente de decidir: correo público, CV y perfiles (Google Scholar, ORCID, GitHub).
-# correo = ""
-# cv = "cv.pdf"
-# [[perfiles]]
-# nombre = "ORCID"
-# url = "https://orcid.org/..."
-# detalle = "0000-0000-0000-0000"
+[[perfiles]]
+nombre = "Google Scholar"
+url = "https://scholar.google.com/citations?user=FjicR6MAAAAJ"
+detalle = "citas"
+
+[[perfiles]]
+nombre = "ORCID"
+url = "https://orcid.org/0009-0003-0241-4063"
+detalle = "0009-0003-0241-4063"
+
+[[perfiles]]
+nombre = "GitHub"
+url = "https://github.com/oscarbarberasaez"
+detalle = "código"
+
+# Pendiente: CV en PDF (cv = "cv.pdf", el archivo en la raíz de datos/) y proyectos o vídeos.

@@ -88,6 +88,7 @@ main.art{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0 56
 .art .cabeza{grid-column:1/-1}
 .art .tipo{font:800 13px/1 var(--estructura);letter-spacing:.12em;text-transform:uppercase;color:var(--rojo-texto)}
 .art h1{margin:12px 0 16px;max-width:900px;font:800 44px/1.04 var(--estructura);font-stretch:92%;letter-spacing:-.022em;text-wrap:balance}
+.art h1.largo{font-size:32px;line-height:1.08;max-width:1000px}
 .art .autores{font-size:18px}
 .art .lugar{font-size:17px;margin-top:4px}
 .botones{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;font:700 15px/1 var(--estructura)}
@@ -118,4 +119,5 @@ main.art{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0 56
   .ahora{flex-direction:column;gap:4px}
   main.art{grid-template-columns:minmax(0,1fr)}
   .art h1{font-size:32px}
+  .art h1.largo{font-size:26px}
 }

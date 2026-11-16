@@ -1,2 +1,20 @@
 % Publicaciones de la web. Una entrada por trabajo, autores en «Apellidos, Nombre and …».
 % Campos propios y ejemplo completo: herramientas/ejemplo/publicaciones.bib y README.md.
+
+@inproceedings{barbera2026isparo,
+  title     = {Resilient Power Pointing for CubeSats under Solar-Array Faults: A Supervisory Reinforcement-Learning Guidance Architecture Validated in an Orbital Digital Twin},
+  author    = {Barberá Sáez, Óscar and Pomares, Jorge},
+  booktitle = {2026 International Conference on Space Robotics (iSpaRo)},
+  address   = {Cologne, Germany},
+  year      = {2026},
+  month     = {nov},
+  resumen   = {Partial solar-array degradation in low Earth orbit (LEO) CubeSats can displace the power-optimal attitude reference even when attitude tracking remains feasible, making nominal classical guidance energetically suboptimal after localized panel faults. This paper presents a resilient power-pointing architecture in which reinforcement learning adapts only the guidance reference while a classical attitude-control layer preserves stable tracking behavior, actuator interfacing, and mission-pointing compatibility. The learned policy selects a bounded residual roll reference from onboard observations and a compact one-unit (1U) segment-health representation; it does not command torque directly and requires no onboard reconstruction of the degraded solar-power map. The approach is validated in an Isaac Lab/PhysX orbital digital twin of the Estigia CubeSat under matched randomized orbital, attitude, and solar-array fault scenarios. Across 256 one-orbit validations, the learned guidance improves generated sunlit power by 17.5% relative to the nominal classical reference and captures 96.7% of the offline upper-bound reference. From an operational standpoint, the mean net electrical surplus increases from 0.35 W to 1.10 W, approximately tripling the usable power margin after accounting for component loads, without relaxing the primary mission-pointing task or replacing the classical controller.},
+  llano     = {Cuando se estropea parte de los paneles solares de un CubeSat, una red aprende hacia dónde orientarlo para recuperar energía sin tocar el control clásico: casi triplica el margen de potencia.},
+  pdf       = {barbera2026isparo.pdf},
+  miniatura = {barbera2026isparo-mini.png},
+  figura    = {barbera2026isparo-resultado.png},
+  pie       = {Fig. 4. Potencia neta en iluminación en 256 escenarios de fallo: guiado clásico, guiado híbrido con aprendizaje por refuerzo y cota superior calculada sin conexión.},
+  destacada = {si},
+  version   = {Manuscrito del autor (versión final enviada al congreso)},
+  licencia  = {© 2026 IEEE. Uso personal permitido; cualquier otro uso requiere permiso de IEEE.}
+}

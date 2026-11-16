@@ -228,3 +228,10 @@ def test_dominio_propio(tmp_path):
     out = tmp_path / "dom"
     assert not generar.generar(d, out).fallos
     assert (out / "CNAME").read_text(encoding="utf-8") == "ejemplo.es\n"
+
+
+def test_titulo_largo_se_reduce(tmp_path):
+    d = copia(tmp_path, "@misc{largo, title={" + "Título muy largo " * 8 + "}, author={Barberá Sáez, Oscar}, year={2020}, resumen={R}}")
+    out = tmp_path / "largo"
+    assert not generar.generar(d, out).fallos
+    assert '<h1 class="largo">' in (out / "publicaciones" / "largo" / "index.html").read_text(encoding="utf-8")

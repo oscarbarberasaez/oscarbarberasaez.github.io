@@ -49,7 +49,7 @@ NOMBRE_TIPO = {"revista": "Revista", "congreso": "Congreso", "preprint": "Prepri
 PLURAL_TIPO = {"revista": "Revistas", "congreso": "Congresos", "preprint": "Preprints", "tesis": "Tesis",
                "informe": "Informes", "libro": "Libros", "capitulo": "Capítulos", "otro": "Otros"}
 CAMPOS_BIBTEX = ("title", "author", "journal", "booktitle", "school", "institution", "publisher", "year",
-                 "month", "volume", "number", "pages", "doi", "url", "eprint", "archiveprefix", "primaryclass", "note")
+                 "month", "volume", "number", "pages", "address", "doi", "url", "eprint", "archiveprefix", "primaryclass", "note")
 MESES = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10,
          "nov": 11, "dec": 12}
 MAX_PDF = 5 * 1024 * 1024
@@ -429,7 +429,7 @@ def pagina(p: Pub, perfil: dict, url_base: str) -> str:
     tipo = NOMBRE_TIPO[p.tipo] + (" · acceso abierto" if p.c("pdf") else "")
     bot = "".join(f'<a{" class=" + chr(34) + c + chr(34) if c else ""} href="{e(u if c != "pdf" else p.clave + ".pdf")}">{t}</a>'
                   for c, t, u in enlaces(p, ""))
-    s.append(f'<main class="art">\n  <div class="cabeza">\n    <div class="tipo">{tipo}</div>\n    <h1>{e(p.titulo)}</h1>\n'
+    s.append(f'<main class="art">\n  <div class="cabeza">\n    <div class="tipo">{tipo}</div>\n    <h1{' class="largo"' if len(p.titulo) > 90 else ''}>{e(p.titulo)}</h1>\n'
              f'    <p class="autores">{autores_html(p)}</p>\n    <p class="lugar">{e(lugar_texto(p))}</p>\n'
              f'    <div class="botones">{bot}</div>\n  </div>\n  <div class="cuerpo">\n')
     if resumen:
