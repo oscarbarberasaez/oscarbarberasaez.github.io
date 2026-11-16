@@ -207,6 +207,8 @@ T = {
         "resumen_trad": "Resumen (traducción; el original está en inglés)", "citar": "Cómo citarlo",
         "copiar": "Copiar BibTeX", "copiado": "Copiado", "bib_copiado": "BibTeX copiado", "descargar": "Descargar .bib",
         "version": "Versión", "licencia": "Licencia", "volver": "← Todas las publicaciones", "fig": "Figura principal del trabajo",
+        "trayectoria": "Trayectoria", "formacion": "Formación", "equipos": "Equipos universitarios",
+        "idiomas": "Idiomas", "actualidad": "actualidad",
         "otro_idioma": "English", "y": "y", "pags": "págs.", "codigo": "Código", "video": "Vídeo", "proyecto": "Proyecto",
         "laminas": "Láminas", "poster": "Póster", "enlace": "Enlace",
         "tipo": {"revista": "Revista", "congreso": "Congreso", "preprint": "Preprint", "tesis": "Tesis",
@@ -222,6 +224,8 @@ T = {
         "resumen_trad": "Abstract (translation; the original is in Spanish)", "citar": "How to cite",
         "copiar": "Copy BibTeX", "copiado": "Copied", "bib_copiado": "BibTeX copied", "descargar": "Download .bib",
         "version": "Version", "licencia": "License", "volver": "← All publications", "fig": "Main figure of the work",
+        "trayectoria": "Background", "formacion": "Education", "equipos": "Student teams",
+        "idiomas": "Languages", "actualidad": "present",
         "otro_idioma": "Español", "y": "&", "pags": "pp.", "codigo": "Code", "video": "Video", "proyecto": "Project",
         "laminas": "Slides", "poster": "Poster", "enlace": "Link",
         "tipo": {"revista": "Journal", "congreso": "Conference", "preprint": "Preprint", "tesis": "Thesis",
@@ -411,6 +415,8 @@ def portada(perfil: dict, pubs: list[Pub], lang: str, sitio: Sitio, err: Errores
     aqui = sitio.portada(lang)
     raiz = sitio.rel(aqui, "")
     secciones = [("publicaciones", t["publicaciones"], t["publicaciones"])] if pubs else []
+    if hay_trayectoria(perfil):
+        secciones.append(("trayectoria", t["trayectoria"], t["trayectoria"]))
     if perfil.get("proyectos"):
         secciones.append(("proyectos", t["proyectos"], t["proyectos"]))
     if perfil.get("videos"):
@@ -443,6 +449,9 @@ def portada(perfil: dict, pubs: list[Pub], lang: str, sitio: Sitio, err: Errores
         if clave_sec == "publicaciones":
             continue
         n += 1
+        if clave_sec == "trayectoria":
+            s.append(seccion_trayectoria(perfil, lang, err, n))
+            continue
         s.append(f'<section id="{clave_sec}">\n  <div class="cab-sec"><h2><span class="n">{n:02d}</span>{titulo_sec}</h2></div>\n  <div class="filas">\n')
         for i, it in enumerate(perfil[clave_sec]):
             donde = f"perfil.toml {clave_sec}[{i}]"
@@ -454,6 +463,49 @@ def portada(perfil: dict, pubs: list[Pub], lang: str, sitio: Sitio, err: Errores
                      f'<p>{cursivas(tr(it, "frase", lang, err, donde))}</p>{enl}</div>\n')
         s.append("  </div>\n</section>\n")
     s.append("</main>\n" + pie(perfil, lang, err) + "</div>\n" + script_portada(lang) + "</body>\n</html>\n")
+    return "".join(s)
+
+
+def hay_trayectoria(perfil: dict) -> bool:
+    return any(perfil.get(k) for k in ("formacion", "equipos", "idiomas"))
+
+
+def fechas(it: dict, lang: str) -> str:
+    ini, fin = str(it.get("inicio", "")), str(it.get("fin", ""))
+    if not ini:
+        return fin
+    return f"{ini} – {fin or T[lang]['actualidad']}" if fin != ini else ini
+
+
+def seccion_trayectoria(perfil: dict, lang: str, err: Errores, n: int) -> str:
+    t = T[lang]
+    s = [f'<section id="trayectoria">\n  <div class="cab-sec"><h2><span class="n">{n:02d}</span>{t["trayectoria"]}</h2></div>\n']
+    if perfil.get("formacion"):
+        s.append(f'  <div class="tray"><h3>{t["formacion"]}</h3><div>\n')
+        for i, it in enumerate(perfil["formacion"]):
+            donde = f"perfil.toml formacion[{i}]"
+            det = tr(it, "detalle", lang, err, donde)
+            det = f'<p>{cursivas(det)}</p>' if det else ""
+            s.append(f'    <div class="item"><span class="fechas">{e(fechas(it, lang))}</span><div>'
+                     f'<h4>{e(tr(it, "titulo", lang, err, donde))}</h4>'
+                     f'<p class="centro">{e(tr(it, "centro", lang, err, donde))}</p>{det}</div></div>\n')
+        s.append("  </div></div>\n")
+    if perfil.get("equipos"):
+        s.append(f'  <div class="tray"><h3>{t["equipos"]}</h3><div>\n')
+        for i, it in enumerate(perfil["equipos"]):
+            donde = f"perfil.toml equipos[{i}]"
+            titulo = e(it["titulo"])
+            if it.get("url"):
+                titulo = f'<a href="{e(it["url"])}">{titulo}</a>'
+            s.append(f'    <div class="item"><span class="fechas">{e(fechas(it, lang))}</span><div>'
+                     f'<h4>{titulo}</h4><p class="centro">{e(tr(it, "rol", lang, err, donde))}</p>'
+                     f'<p>{cursivas(tr(it, "frase", lang, err, donde))}</p></div></div>\n')
+        s.append("  </div></div>\n")
+    if perfil.get("idiomas"):
+        filas = "".join(f'<li><b>{e(tr(it, "nombre", lang, err, "perfil.toml idiomas"))}</b> '
+                        f'{e(tr(it, "nivel", lang, err, "perfil.toml idiomas"))}</li>' for it in perfil["idiomas"])
+        s.append(f'  <div class="tray"><h3>{t["idiomas"]}</h3><ul class="idiomas">{filas}</ul></div>\n')
+    s.append("</section>\n")
     return "".join(s)
 
 

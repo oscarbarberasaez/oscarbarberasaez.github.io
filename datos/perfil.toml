@@ -19,6 +19,9 @@ ahora_en = "Bimanual orbital robotics: perception with a camera, a LiDAR and the
 pie = "Robótica espacial · Universidad de Alicante"
 pie_en = "Space robotics · University of Alicante"
 correo = "obs8@alu.ua.es"
+# CV generado con «python herramientas/cv.py datos» a partir de esta misma trayectoria.
+cv = "cv.pdf"
+cv_en = "cv-en.pdf"
 
 # El detalle de cada perfil es opcional; sin detalle sale una flecha de enlace.
 [[perfiles]]
@@ -35,4 +38,87 @@ nombre = "GitHub"
 url = "https://github.com/oscarbarberasaez"
 detalle = "@oscarbarberasaez"
 
-# Pendiente: CV en PDF (cv = "cv.pdf" y cv_en = "cv-en.pdf", en la raíz de datos/) y proyectos o vídeos.
+
+# ---------------------------------------------------------------- trayectoria (sección y CV)
+# fin = "" significa «actualidad». detalle es opcional.
+[[formacion]]
+titulo = "Doctorado"
+titulo_en = "PhD"
+centro = "Universidad de Alicante"
+centro_en = "University of Alicante"
+inicio = "2026"
+fin = ""
+detalle = "Percepción y control para el servicio orbital bimanual."
+detalle_en = "Perception and control for bimanual on-orbit servicing."
+
+[[formacion]]
+titulo = "Máster Universitario en Automática y Robótica"
+titulo_en = "MSc in Automation and Robotics"
+centro = "Universidad de Alicante"
+centro_en = "University of Alicante"
+inicio = "2025"
+fin = "2026"
+
+[[formacion]]
+titulo = "Grado en Ingeniería Aeroespacial"
+titulo_en = "BSc in Aerospace Engineering"
+centro = "Universitat Politècnica de València"
+centro_en = "Universitat Politècnica de València"
+inicio = "2021"
+fin = "2025"
+
+[[formacion]]
+titulo = "Grado en Arquitectura Naval e Ingeniería de Sistemas Marinos"
+titulo_en = "BSc in Naval Architecture and Marine Systems Engineering"
+centro = "Universidad Politécnica de Cartagena"
+centro_en = "Technical University of Cartagena"
+inicio = "2023"
+fin = ""
+detalle = "En curso, en paralelo."
+detalle_en = "Ongoing, in parallel."
+
+[[formacion]]
+titulo = "Microcredencial universitaria: Introducción a la producción de submarinos"
+titulo_en = "University micro-credential: Introduction to Submarine Production"
+centro = "Universidad Politécnica de Cartagena"
+centro_en = "Technical University of Cartagena"
+inicio = ""
+fin = ""
+
+[[equipos]]
+titulo = "Plutón UPV"
+rol = "Estructura e integración"
+rol_en = "Structures and integration"
+inicio = "2022"
+fin = "2023"
+frase = "CubeSat que ejecuta un chatbot de IA en órbita. Diseñé toda la estructura del satélite e integré su electrónica. La ESA invitó al equipo a pasar una semana en ESTEC."
+frase_en = "A CubeSat that runs an AI chatbot in orbit. I designed the whole satellite structure and integrated its electronics. ESA invited the team to spend a week at ESTEC."
+url = "https://pluton.webs.upv.es/"
+
+[[equipos]]
+titulo = "Xtra2 UPV"
+rol = "Aerodinámica"
+rol_en = "Aerodynamics"
+inicio = "2021"
+fin = "2022"
+frase = "Avión radiocontrol para competiciones internacionales. Optimicé los winglets del prototipo Favara, cuarto en la Air Cargo Challenge 2022 de Múnich, el mejor resultado de una universidad española."
+frase_en = "A radio-controlled aircraft for international competitions. I optimised the winglets of the Favara prototype, fourth at the 2022 Air Cargo Challenge in Munich, the best result by a Spanish university."
+url = "https://www.xtra2upv.com/"
+
+[[idiomas]]
+nombre = "Español"
+nombre_en = "Spanish"
+nivel = "nativo"
+nivel_en = "native"
+
+[[idiomas]]
+nombre = "Inglés"
+nombre_en = "English"
+nivel = "C1"
+nivel_en = "C1"
+
+[[idiomas]]
+nombre = "Valenciano"
+nombre_en = "Valencian"
+nivel = "C1 comprensión, B1–B2 expresión"
+nivel_en = "C1 comprehension, B1–B2 production"

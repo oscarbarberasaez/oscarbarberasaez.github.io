@@ -298,3 +298,61 @@ def test_estado_actas_pendientes_sin_pdf(tmp_path):
     assert "Accepted · proceedings forthcoming" in en
     art = (out / "en" / "publications" / "pend" / "index.html").read_text(encoding="utf-8")
     assert "citation_pdf_url" not in art and "proceedings forthcoming" in art
+
+
+def test_trayectoria_en_los_dos_idiomas(tmp_path):
+    d = copia(tmp_path)
+    (d / "perfil.toml").write_text((d / "perfil.toml").read_text(encoding="utf-8") + """
+[[formacion]]
+titulo = "Máster Universitario en Automática y Robótica"
+titulo_en = "MSc in Automation and Robotics"
+centro = "Universidad de Alicante"
+centro_en = "University of Alicante"
+inicio = "2025"
+fin = "2026"
+
+[[formacion]]
+titulo = "Doctorado"
+titulo_en = "PhD"
+centro = "Universidad de Alicante"
+centro_en = "University of Alicante"
+inicio = "2026"
+fin = ""
+
+[[idiomas]]
+nombre = "Inglés"
+nombre_en = "English"
+nivel = "C1"
+nivel_en = "C1"
+""", encoding="utf-8")
+    out = tmp_path / "tr"
+    err = generar.generar(d, out)
+    assert not err.fallos and not [a for a in err.avisos if "_en" in a]
+    es = (out / "index.html").read_text(encoding="utf-8")
+    en = (out / "en" / "index.html").read_text(encoding="utf-8")
+    assert 'id="trayectoria"' in es and ">Trayectoria</a>" in es and "2026 – actualidad" in es
+    assert ">Background</a>" in en and "MSc in Automation and Robotics" in en and "2026 – present" in en
+    assert "Máster" not in en
+
+
+def test_cv_sin_datos_personales(tmp_path):
+    cv = pytest.importorskip("cv")
+    try:
+        cv.chrome()
+    except SystemExit:
+        pytest.skip("sin Chrome para imprimir el CV")
+    d = copia(tmp_path)
+    (d / "perfil.toml").write_text((d / "perfil.toml").read_text(encoding="utf-8") + """
+[[idiomas]]
+nombre = "Inglés"
+nombre_en = "English"
+nivel = "C1"
+nivel_en = "C1"
+""", encoding="utf-8")
+    assert cv.generar_cv(d) == []
+    for n in ("cv.pdf", "cv-en.pdf"):
+        assert (d / n).is_file()
+    # y si se cuela un dato personal, la comprobación lo detecta
+    t = (d / "perfil.toml").read_text(encoding="utf-8").replace('correo = "nombre@ua.es"', 'correo = "alguien@gmail.com"')
+    (d / "perfil.toml").write_text(t, encoding="utf-8")
+    assert any("dato personal" in f for f in cv.generar_cv(d))
