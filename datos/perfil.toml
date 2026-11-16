@@ -1,8 +1,11 @@
 # Perfil de la web. Los textos admiten *cursiva* (sale en rojo en la presentación).
-# Plantilla completa con todos los campos: herramientas/ejemplo/perfil.toml
+# Cada texto tiene su versión inglesa en <campo>_en. Plantilla completa: herramientas/ejemplo/perfil.toml
 nombre = "Oscar Barberá Sáez"
+idioma_principal = "es"            # español en la raíz; inglés en /en/
 titulo_web = "Oscar Barberá Sáez · Robótica espacial"
-descripcion = "Publicaciones, código y vídeos sobre percepción y control para el servicio orbital."
+titulo_web_en = "Oscar Barberá Sáez · Space robotics"
+descripcion = "Publicaciones, código y vídeos sobre autonomía y robótica espacial."
+descripcion_en = "Publications, code and videos on autonomy and space robotics."
 variantes_nombre = ["Barberá Sáez, Oscar", "Barberá Sáez, Óscar", "Barberá Sáez, O.", "Barbera Saez, O."]
 
 # Dirección pública (GitHub Pages del usuario). Con dominio propio: dominio = "tudominio.es"
@@ -10,14 +13,17 @@ variantes_nombre = ["Barberá Sáez, Oscar", "Barberá Sáez, Óscar", "Barberá
 url_base = "https://oscarbarberasaez.github.io/"
 
 presentacion = "Doctorando en la Universidad de Alicante. Trabajo en autonomía para sistemas espaciales: guiado con aprendizaje por refuerzo para pequeños satélites y *robótica orbital bimanual*."
+presentacion_en = "PhD student at the University of Alicante. I work on autonomy for space systems: reinforcement-learning guidance for small satellites and *bimanual orbital robotics*."
 ahora = "Robótica orbital bimanual: percepción con una cámara, un LiDAR y el modelo CAD del satélite, de 1 km hasta el agarre."
+ahora_en = "Bimanual orbital robotics: perception with a camera, a LiDAR and the satellite's CAD model, from 1 km down to the grasp."
 pie = "Robótica espacial · Universidad de Alicante"
+pie_en = "Space robotics · University of Alicante"
 correo = "obs8@alu.ua.es"
 
+# El detalle de cada perfil es opcional; sin detalle sale una flecha de enlace.
 [[perfiles]]
 nombre = "Google Scholar"
 url = "https://scholar.google.com/citations?user=FjicR6MAAAAJ"
-detalle = "citas"
 
 [[perfiles]]
 nombre = "ORCID"
@@ -27,6 +33,6 @@ detalle = "0009-0003-0241-4063"
 [[perfiles]]
 nombre = "GitHub"
 url = "https://github.com/oscarbarberasaez"
-detalle = "código"
+detalle = "@oscarbarberasaez"
 
-# Pendiente: CV en PDF (cv = "cv.pdf", el archivo en la raíz de datos/) y proyectos o vídeos.
+# Pendiente: CV en PDF (cv = "cv.pdf" y cv_en = "cv-en.pdf", en la raíz de datos/) y proyectos o vídeos.

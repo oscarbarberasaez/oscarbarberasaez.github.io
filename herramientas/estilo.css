@@ -21,6 +21,8 @@ header{margin-top:28px;border-top:8px solid var(--tinta);border-bottom:1px solid
 nav{display:flex;gap:10px 28px;flex-wrap:wrap;font:600 14.5px/1.2 var(--estructura)}
 nav a{text-decoration:none}
 nav a:hover{color:var(--rojo-texto)}
+.idioma{border:1px solid var(--tinta);padding:3px 8px;margin:-4px 0}
+.idioma:hover{border-color:var(--rojo)}
 
 /* portada */
 .intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 64px;padding:52px 0 8px;align-items:start}

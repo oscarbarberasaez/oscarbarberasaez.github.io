@@ -56,17 +56,35 @@ def entradas():
     return bib.leer((EJEMPLO / "publicaciones.bib").read_text(encoding="utf-8"))
 
 
-def test_una_pagina_por_trabajo(sitio):
+CARPETA = {"es": "publicaciones", "en": "en/publications"}   # el español es el idioma principal del ejemplo
+
+
+def idioma(e):
+    return e["campos"].get("idioma", "en")
+
+
+def pag(sitio, lang, clave):
+    return sitio / CARPETA[lang] / clave
+
+
+def portadas(sitio):
+    return {"es": sitio / "index.html", "en": sitio / "en" / "index.html"}
+
+
+def test_una_pagina_por_trabajo_en_cada_idioma(sitio):
     claves = {e["clave"] for e in entradas()}
-    paginas = {p.parent.name for p in (sitio / "publicaciones").glob("*/index.html")}
-    assert paginas == claves
-    portada = (sitio / "index.html").read_text(encoding="utf-8")
-    assert portada.count('<article class="pub') == len(claves)
+    for lang in ("es", "en"):
+        assert {p.parent.name for p in (sitio / CARPETA[lang]).glob("*/index.html")} == claves
+        portada = portadas(sitio)[lang].read_text(encoding="utf-8")
+        assert portada.count('<article class="pub') == len(claves)
+        assert f'<html lang="{lang}">' in portada
 
 
-def test_etiquetas_de_google_scholar(sitio):
+def test_etiquetas_de_google_scholar_solo_en_el_idioma_del_trabajo(sitio):
     for e in entradas():
-        d = sitio / "publicaciones" / e["clave"]
+        k, orig = e["clave"], idioma(e)
+        otro = "es" if orig == "en" else "en"
+        d = pag(sitio, orig, k)
         metas = analizar(d / "index.html").metas
         nombres = [n for n, _ in metas]
         assert nombres.count("citation_title") == 1
@@ -75,75 +93,105 @@ def test_etiquetas_de_google_scholar(sitio):
         pdf = [c for n, c in metas if n == "citation_pdf_url"]
         if "pdf" in e["campos"]:
             # el PDF va en la misma carpeta que la página, como pide Google Scholar
-            assert pdf == [f"https://ejemplo.github.io/publicaciones/{e['clave']}/{e['clave']}.pdf"]
-            assert (d / f"{e['clave']}.pdf").is_file()
+            assert pdf == [f"https://ejemplo.github.io/{CARPETA[orig]}/{k}/{k}.pdf"]
+            assert (d / f"{k}.pdf").is_file()
+            assert not (pag(sitio, otro, k) / f"{k}.pdf").exists()   # una sola copia
         else:
             assert pdf == []
+        # la otra versión no lleva etiquetas de Scholar, para que no lo cuente dos veces
+        assert not [n for n, _ in analizar(pag(sitio, otro, k) / "index.html").metas if n.startswith("citation_")]
 
 
-def test_resumen_visible_y_json_ld(sitio):
+def test_resumen_visible_y_traduccion(sitio):
     for e in entradas():
-        pag = sitio / "publicaciones" / e["clave"] / "index.html"
-        texto = pag.read_text(encoding="utf-8")
+        k, orig = e["clave"], idioma(e)
+        texto = (pag(sitio, orig, k) / "index.html").read_text(encoding="utf-8")
         resumen = bib.latex_a_texto(e["campos"]["resumen"])
         assert f'<p class="abstract">{generar.e(resumen)}</p>' in texto
-        ld = json.loads(analizar(pag).ld[0])
+        ld = json.loads(analizar(pag(sitio, orig, k) / "index.html").ld[0])
         assert ld["@type"] == "ScholarlyArticle" and ld["headline"]
+    # la revista está en inglés y trae resumen_es: la página española muestra la traducción y lo dice
+    es = (pag(sitio, "es", "barbera2027revista") / "index.html").read_text(encoding="utf-8")
+    assert "Traducción al español del resumen original" in es and "traducción; el original está en inglés" in es
+
+
+def test_textos_en_su_idioma(sitio):
+    es = portadas(sitio)["es"].read_text(encoding="utf-8")
+    en = portadas(sitio)["en"].read_text(encoding="utf-8")
+    assert "Publicaciones" in es and "Destacadas" in es and "Acceso abierto" in es
+    assert "Publications" in en and "Selected" in en and "Open access" in en
+    assert "PhD student at the University of Alicante" in en
+    assert "Doctorando" not in en and "Publicaciones" not in en
+    assert "One plain-language sentence" in en and "Una frase en lenguaje llano" in es
+
+
+def test_selector_de_idioma_enlaza_la_misma_pagina(sitio):
+    assert "en/" in analizar(portadas(sitio)["es"]).refs
+    art = (pag(sitio, "en", "barbera2026congreso") / "index.html").read_text(encoding="utf-8")
+    assert 'href="../../../publicaciones/barbera2026congreso/" hreflang="es"' in art
 
 
 def test_oscar_en_negrita_en_cada_trabajo(sitio):
-    portada = (sitio / "index.html").read_text(encoding="utf-8")
-    autores = re.findall(r'<p class="autores">(.*?)</p>', portada)
-    assert len(autores) == len(entradas())
-    assert all("<b>Oscar Barberá Sáez</b>" in a or "<b>O. Barberá Sáez</b>" in a for a in autores)
+    for portada in portadas(sitio).values():
+        autores = re.findall(r'<p class="autores">(.*?)</p>', portada.read_text(encoding="utf-8"))
+        assert len(autores) == len(entradas())
+        assert all("<b>Oscar Barberá Sáez</b>" in a or "<b>O. Barberá Sáez</b>" in a for a in autores)
 
 
 def test_el_nombre_aparece_una_vez_fuera_de_las_listas_de_autores(sitio):
-    portada = (sitio / "index.html").read_text(encoding="utf-8")
-    sin_autores = re.sub(r'<p class="autores">.*?</p>', "", portada)
-    sin_autores = re.sub(r'<pre class="bib".*?</pre>', "", sin_autores, flags=re.S)
-    cuerpo = sin_autores.split("<body>", 1)[1]
-    assert cuerpo.count("Oscar Barberá Sáez") == 1   # la cabecera
+    for portada in portadas(sitio).values():
+        t = portada.read_text(encoding="utf-8")
+        t = re.sub(r'<p class="autores">.*?</p>', "", t)
+        t = re.sub(r'<pre class="bib".*?</pre>', "", t, flags=re.S)
+        assert t.split("<body>", 1)[1].count("Oscar Barberá Sáez") == 1   # la cabecera
 
 
 def test_sin_restos_de_latex(sitio):
-    portada = (sitio / "index.html").read_text(encoding="utf-8")
-    visible = re.sub(r"<(script|style|pre)[^>]*>.*?</\1>", "", portada, flags=re.S)
-    visible = re.sub(r"<[^>]+>", "", visible)
-    assert "\\" not in visible and "{" not in visible
+    for portada in portadas(sitio).values():
+        visible = re.sub(r"<(script|style|pre)[^>]*>.*?</\1>", "", portada.read_text(encoding="utf-8"), flags=re.S)
+        visible = re.sub(r"<[^>]+>", "", visible)
+        assert "\\" not in visible and "{" not in visible
 
 
 def test_bibtex_sin_campos_propios(sitio):
     for e in entradas():
-        t = (sitio / "publicaciones" / e["clave"] / f"{e['clave']}.bib").read_text(encoding="utf-8")
-        for propio in ("resumen", "llano", "pdf", "miniatura", "destacada", "codigo"):
+        t = (pag(sitio, "es", e["clave"]) / f"{e['clave']}.bib").read_text(encoding="utf-8")
+        for propio in ("resumen", "llano", "pdf", "miniatura", "destacada", "codigo", "idioma"):
             assert not re.search(rf"^\s*{propio}\s*=", t, re.M), (e["clave"], propio)
         assert bib.leer(t)[0]["clave"] == e["clave"]   # el .bib exportado se vuelve a leer
 
 
 def test_todos_los_enlaces_internos_existen(sitio):
-    for pag in [sitio / "index.html", *sitio.glob("publicaciones/*/index.html")]:
-        for ref in analizar(pag).refs:
-            if re.match(r"(https?:|mailto:|#)", ref) or ref == "cv.pdf":
+    for pagina in sitio.rglob("index.html"):
+        for ref in analizar(pagina).refs:
+            if re.match(r"(https?:|mailto:|#)", ref):
                 continue
-            destino = (pag.parent / ref.split("#")[0]).resolve()
+            destino = (pagina.parent / ref.split("#")[0]).resolve()
             if destino.is_dir():
                 destino = destino / "index.html"
-            assert destino.exists(), f"{pag.relative_to(sitio)} → {ref}"
+            assert destino.exists(), f"{pagina.relative_to(sitio)} → {ref}"
 
 
 def test_sitemap_y_robots(sitio):
     mapa = (sitio / "sitemap.xml").read_text(encoding="utf-8")
-    assert mapa.count("<loc>") == 1 + len(entradas())
+    assert mapa.count("<loc>") == 2 * (1 + len(entradas()))
     assert "Sitemap: https://ejemplo.github.io/sitemap.xml" in (sitio / "robots.txt").read_text(encoding="utf-8")
     assert (sitio / ".nojekyll").exists()
 
 
 def test_filtros_cuadran(sitio):
-    portada = (sitio / "index.html").read_text(encoding="utf-8")
-    cuentas = dict(re.findall(r'data-f="(\w+)"[^>]*>[^<]+<sup>(\d+)</sup>', portada))
-    total = int(cuentas.pop("todas"))
-    assert total == len(entradas()) == sum(int(v) for v in cuentas.values())
+    for portada in portadas(sitio).values():
+        cuentas = dict(re.findall(r'data-f="(\w+)"[^>]*>[^<]+<sup>(\d+)</sup>', portada.read_text(encoding="utf-8")))
+        total = int(cuentas.pop("todas"))
+        assert total == len(entradas()) == sum(int(v) for v in cuentas.values())
+
+
+def test_aviso_si_falta_una_traduccion(tmp_path):
+    d = copia(tmp_path)
+    t = (d / "perfil.toml").read_text(encoding="utf-8")
+    (d / "perfil.toml").write_text(re.sub(r'ahora_en = "[^"]*"\n', "", t), encoding="utf-8")
+    err = generar.generar(d, tmp_path / "s")
+    assert not err.fallos and any("falta ahora_en" in a for a in err.avisos)
 
 
 # ---------------------------------------------------------------- casos que deben fallar
@@ -202,9 +250,9 @@ def test_acentos_de_latex():
 def test_modo_local_enlaza_a_archivos(tmp_path):
     out = tmp_path / "local"
     assert not generar.generar(EJEMPLO, out, local=True).fallos
-    for pag in [out / "index.html", *out.glob("publicaciones/*/index.html")]:
+    for pag in out.rglob("index.html"):
         for ref in analizar(pag).refs:
-            if re.match(r"(https?:|mailto:|#)", ref) or ref == "cv.pdf":
+            if re.match(r"(https?:|mailto:|#)", ref):
                 continue
             assert (pag.parent / ref.split("#")[0]).resolve().is_file(), f"{pag.relative_to(out)} → {ref}"
 
@@ -234,4 +282,4 @@ def test_titulo_largo_se_reduce(tmp_path):
     d = copia(tmp_path, "@misc{largo, title={" + "Título muy largo " * 8 + "}, author={Barberá Sáez, Oscar}, year={2020}, resumen={R}}")
     out = tmp_path / "largo"
     assert not generar.generar(d, out).fallos
-    assert '<h1 class="largo">' in (out / "publicaciones" / "largo" / "index.html").read_text(encoding="utf-8")
+    assert '<h1 class="largo">' in (out / "en" / "publications" / "largo" / "index.html").read_text(encoding="utf-8")

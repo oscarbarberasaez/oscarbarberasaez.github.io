@@ -1,21 +1,26 @@
 # Perfil de la web personal. Los textos admiten *cursiva* (sale en rojo en la presentación).
 nombre = "Oscar Barberá Sáez"
 titulo_web = "Oscar Barberá Sáez · Robótica espacial"
+titulo_web_en = "Oscar Barberá Sáez · Space robotics"
 descripcion = "Publicaciones, código y vídeos sobre percepción y control para servicio orbital."
+descripcion_en = "Publications, code and videos on perception and control for on-orbit servicing."
 # Cómo aparece Oscar en los .bib (Apellidos, Nombre). Sirve para ponerlo en negrita.
 variantes_nombre = ["Barberá Sáez, Oscar", "Barberá Sáez, O.", "Barbera Saez, O."]
 # Dirección pública de la web, con barra final (para el sitemap y Google Scholar).
 url_base = "https://ejemplo.github.io/"
 presentacion = "Doctorando en la Universidad de Alicante. Investigo cómo un robot con dos brazos puede *ver, acercarse y agarrar* un satélite que no coopera. Aquí están todos mis trabajos, con su PDF en acceso abierto, el código y los vídeos."
+presentacion_en = "PhD student at the University of Alicante. I study how a robot with two arms can *see, approach and grasp* a non-cooperative satellite. Here are all my works, with open-access PDFs, code and videos."
 ahora = "Una línea sobre en qué estoy trabajando este mes (texto de ejemplo)."
+ahora_en = "One line on what I am working on this month (example text)."
 correo = "nombre@ua.es"
 pie = "Robótica espacial · Universidad de Alicante"
+pie_en = "Space robotics · University of Alicante"
 cv = "cv.pdf"
 
 [[perfiles]]
 nombre = "Google Scholar"
 url = "https://scholar.google.com/"
-detalle = "citas"
+detalle = ""
 
 [[perfiles]]
 nombre = "ORCID"
@@ -25,22 +30,28 @@ detalle = "0000-0000-0000-0000"
 [[perfiles]]
 nombre = "GitHub"
 url = "https://github.com/"
-detalle = "código"
+detalle = "@usuario"
 
 [[proyectos]]
 titulo = "Nombre del proyecto"
 frase = "Una frase con lo que resuelve."
+titulo_en = "Project name"
+frase_en = "One sentence on what it solves."
 imagen = "img/proyecto1.png"
-enlaces = [{texto = "Página", url = "#"}, {texto = "Código", url = "#"}]
+enlaces = [{texto = "Página", texto_en = "Page", url = "#"}, {texto = "Código", texto_en = "Code", url = "#"}]
 
 [[proyectos]]
 titulo = "Simulador propio"
 frase = "Una frase con lo que hace y para quién."
+titulo_en = "In-house simulator"
+frase_en = "One sentence on what it does and for whom."
 imagen = "img/proyecto2.png"
-enlaces = [{texto = "Página", url = "#"}]
+enlaces = [{texto = "Página", texto_en = "Page", url = "#"}]
 
 [[videos]]
 titulo = "Título del vídeo"
 frase = "Vídeo explicativo · 4 min"
+titulo_en = "Video title"
+frase_en = "Explainer video · 4 min"
 imagen = "img/video1.png"
-enlaces = [{texto = "Ver", url = "#"}]
+enlaces = [{texto = "Ver", texto_en = "Watch", url = "#"}]
