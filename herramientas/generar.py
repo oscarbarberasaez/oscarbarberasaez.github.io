@@ -210,7 +210,7 @@ T = {
         "trayectoria": "Trayectoria", "formacion": "Formación", "equipos": "Equipos universitarios",
         "idiomas": "Idiomas", "actualidad": "actualidad",
         "otro_idioma": "English", "y": "y", "pags": "págs.", "codigo": "Código", "video": "Vídeo", "proyecto": "Proyecto",
-        "laminas": "Láminas", "poster": "Póster", "enlace": "Enlace",
+        "laminas": "Diapositivas", "poster": "Póster", "enlace": "Enlace",
         "tipo": {"revista": "Revista", "congreso": "Congreso", "preprint": "Preprint", "tesis": "Tesis",
                  "informe": "Informe", "libro": "Libro", "capitulo": "Capítulo", "otro": "Otro"},
         "tipos": {"revista": "Revistas", "congreso": "Congresos", "preprint": "Preprints", "tesis": "Tesis",
@@ -440,8 +440,9 @@ def portada(perfil: dict, pubs: list[Pub], lang: str, sitio: Sitio, err: Errores
         secciones.append(("trayectoria", t["trayectoria"], t["trayectoria"]))
     if perfil.get("proyectos"):
         secciones.append(("proyectos", t["proyectos"], t["proyectos"]))
-    if perfil.get("videos"):
-        secciones.append(("videos", t["videos"], t["videos_corto"]))
+    if perfil.get("videos"):   # el título se puede cambiar: titulo_videos / titulo_videos_en (p. ej. «Charlas»)
+        tv = tr(perfil, "titulo_videos", lang)
+        secciones.append(("videos", tv or t["videos"], tv or t["videos_corto"]))
     nav = "".join(f'<a href="#{i}">{corto}</a>' for i, _, corto in secciones)
     if tr(perfil, "cv", lang):
         nav += f'<a href="{raiz}{e(tr(perfil, "cv", lang))}">CV</a>'

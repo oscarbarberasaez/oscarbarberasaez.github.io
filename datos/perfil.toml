@@ -25,6 +25,8 @@ cv_en = "cv-en.pdf"
 # Vista previa al compartir (la genera herramientas/cv.py).
 tarjeta = "tarjeta.png"
 tarjeta_en = "tarjeta-en.png"
+titulo_videos = "Charlas"
+titulo_videos_en = "Talks"
 
 # El detalle de cada perfil es opcional; sin detalle sale una flecha de enlace.
 [[perfiles]]
@@ -50,13 +52,13 @@ url = "https://github.com/oscarbarberasaez"
 detalle = "@oscarbarberasaez"
 
 
-# ---------------------------------------------------------------- charlas (sección «Vídeos y charlas»)
+# ---------------------------------------------------------------- charlas (sección «Charlas»; con vídeos, cambia titulo_videos)
 [[videos]]
 titulo = "Resilient power pointing for CubeSats"
 frase = "Charla en iSpaRo 2026, Colonia, noviembre de 2026."
 frase_en = "Talk at iSpaRo 2026, Cologne, November 2026."
 imagen = "img/isparo2026-laminas.png"
-enlaces = [{texto = "Láminas", texto_en = "Slides", url = "material/isparo2026-laminas.pdf"}]
+enlaces = [{texto = "Diapositivas", texto_en = "Slides", url = "material/isparo2026-laminas.pdf"}]
 
 # ---------------------------------------------------------------- trayectoria (sección y CV)
 # fin = "" significa «actualidad». detalle es opcional.

@@ -378,3 +378,16 @@ def test_icono_vista_previa_y_material(tmp_path):
     assert 'property="og:url" content="https://ejemplo.github.io/en/"' in en
     assert 'href="material/laminas.pdf"' in es and 'href="../material/laminas.pdf"' in en
     assert (out / "material" / "laminas.pdf").is_file() and (out / "tarjeta.png").is_file()
+
+
+def test_titulo_de_la_seccion_de_videos(tmp_path):
+    d = copia(tmp_path)
+    cabecera = 'titulo_videos = "Charlas"\ntitulo_videos_en = "Talks"\n'
+    (d / "perfil.toml").write_text(cabecera + (d / "perfil.toml").read_text(encoding="utf-8"), encoding="utf-8")
+    out = tmp_path / "s"
+    assert not generar.generar(d, out).fallos
+    es = (out / "index.html").read_text(encoding="utf-8")
+    en = (out / "en" / "index.html").read_text(encoding="utf-8")
+    assert "Charlas</h2>" in es and ">Charlas</a>" in es and "Vídeos y charlas" not in es
+    assert "Talks</h2>" in en and "Videos and talks" not in en
+    assert ">Diapositivas<" in (out / "publicaciones" / "barbera2026congreso" / "index.html").read_text(encoding="utf-8")
