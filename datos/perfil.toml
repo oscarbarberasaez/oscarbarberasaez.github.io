@@ -91,8 +91,8 @@ rol = "Estructura e integración"
 rol_en = "Structures and integration"
 inicio = "2022"
 fin = "2023"
-frase = "CubeSat que ejecuta un chatbot de IA en órbita. Diseñé toda la estructura del satélite e integré su electrónica. La ESA invitó al equipo a pasar una semana en ESTEC."
-frase_en = "A CubeSat that runs an AI chatbot in orbit. I designed the whole satellite structure and integrated its electronics. ESA invited the team to spend a week at ESTEC."
+frase = "Equipo universitario de la UPV que diseña, fabrica y opera un CubeSat capaz de ejecutar un chatbot de inteligencia artificial en órbita, con fines educativos y de divulgación científica."
+frase_en = "Student team at UPV that designs, builds and operates a CubeSat able to run an artificial-intelligence chatbot in orbit, for education and science outreach."
 url = "https://pluton.webs.upv.es/"
 
 [[equipos]]
@@ -101,8 +101,8 @@ rol = "Aerodinámica"
 rol_en = "Aerodynamics"
 inicio = "2021"
 fin = "2022"
-frase = "Avión radiocontrol para competiciones internacionales. Optimicé los winglets del prototipo Favara, cuarto en la Air Cargo Challenge 2022 de Múnich, el mejor resultado de una universidad española."
-frase_en = "A radio-controlled aircraft for international competitions. I optimised the winglets of the Favara prototype, fourth at the 2022 Air Cargo Challenge in Munich, the best result by a Spanish university."
+frase = "Equipo universitario de la UPV que diseña y fabrica aviones radiocontrol para competiciones internacionales de diseño aeronáutico, como la Air Cargo Challenge."
+frase_en = "Student team at UPV that designs and builds radio-controlled aircraft for international aircraft-design competitions such as the Air Cargo Challenge."
 url = "https://www.xtra2upv.com/"
 
 [[idiomas]]
