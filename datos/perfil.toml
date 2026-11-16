@@ -5,8 +5,9 @@ titulo_web = "Oscar Barberá Sáez · Robótica espacial"
 descripcion = "Publicaciones, código y vídeos sobre percepción y control para el servicio orbital."
 variantes_nombre = ["Barberá Sáez, Oscar", "Barberá Sáez, Óscar", "Barberá Sáez, O.", "Barbera Saez, O."]
 
-# Cuando tengas el dominio: dominio = "tudominio.es" y url_base = "https://tudominio.es/"
-url_base = ""
+# Dirección pública (GitHub Pages del usuario). Con dominio propio: dominio = "tudominio.es"
+# y url_base = "https://tudominio.es/".
+url_base = "https://oscarbarberasaez.github.io/"
 
 presentacion = "Doctorando en la Universidad de Alicante. Investigo cómo un robot con dos brazos puede *ver, acercarse y agarrar* un satélite que no coopera, con una cámara, un LiDAR y el modelo CAD del objetivo como única referencia."
 pie = "Robótica espacial · Universidad de Alicante"

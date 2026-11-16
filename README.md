@@ -48,10 +48,10 @@ Las rutas de los comandos de arriba, en este repositorio: `python herramientas/g
 El repositorio es privado y la web está sin publicar. Para abrirla:
 
 1. Rellena `datos/` con tus perfiles y trabajos reales.
-2. Haz el repositorio público (Settings → General → Danger Zone; GitHub Pages gratis solo publica repositorios públicos).
+2. Sin dominio propio, la web queda en https://oscarbarberasaez.github.io/. Haz el repositorio público (Settings → General → Danger Zone; GitHub Pages gratis solo publica repositorios públicos).
 3. Settings → Pages → Source: «GitHub Actions».
 4. Settings → Secrets and variables → Actions → Variables: crea `PUBLICAR` con valor `si`.
-5. Dominio propio: cómpralo, pon `dominio = "tudominio.es"` y `url_base = "https://tudominio.es/"` en `perfil.toml`, añade el dominio en Settings → Pages y crea en tu proveedor los registros DNS que indica GitHub (A a 185.199.108.153, .109, .110 y .111, o un CNAME a `7obs14sbo7.github.io` para `www`). Marca «Enforce HTTPS» cuando aparezca.
+5. Dominio propio: cómpralo, pon `dominio = "tudominio.es"` y `url_base = "https://tudominio.es/"` en `perfil.toml`, añade el dominio en Settings → Pages y crea en tu proveedor los registros DNS que indica GitHub (A a 185.199.108.153, .109, .110 y .111, o un CNAME a `oscarbarberasaez.github.io` para `www`). Marca «Enforce HTTPS» cuando aparezca.
 6. Da de alta la web en Google Search Console (opcional) y espera unas semanas a que Google Scholar la indexe.
 
 La plantilla original de todo esto está en la skill `identidad-doctorado` (`web/`); si mejoras el generador aquí, copia los cambios allí.
