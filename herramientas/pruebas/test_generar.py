@@ -356,3 +356,25 @@ nivel_en = "C1"
     t = (d / "perfil.toml").read_text(encoding="utf-8").replace('correo = "nombre@ua.es"', 'correo = "alguien@gmail.com"')
     (d / "perfil.toml").write_text(t, encoding="utf-8")
     assert any("dato personal" in f for f in cv.generar_cv(d))
+
+
+def test_icono_vista_previa_y_material(tmp_path):
+    d = copia(tmp_path)
+    from PIL import Image
+    Image.new("RGB", (1200, 630), "white").save(d / "tarjeta.png")
+    (d / "material").mkdir()
+    (d / "material" / "laminas.pdf").write_bytes(b"%PDF-1.4 ejemplo")
+    perfil = (d / "perfil.toml").read_text(encoding="utf-8")
+    perfil = 'tarjeta = "tarjeta.png"\n' + perfil
+    perfil = perfil.replace('enlaces = [{texto = "Ver", texto_en = "Watch", url = "#"}]',
+                            'enlaces = [{texto = "Láminas", texto_en = "Slides", url = "material/laminas.pdf"}]')
+    (d / "perfil.toml").write_text(perfil, encoding="utf-8")
+    out = tmp_path / "s"
+    assert not generar.generar(d, out).fallos
+    es = (out / "index.html").read_text(encoding="utf-8")
+    en = (out / "en" / "index.html").read_text(encoding="utf-8")
+    assert (out / "favicon.svg").is_file() and 'href="./favicon.svg"' in es and 'href="../favicon.svg"' in en
+    assert '<meta property="og:image" content="https://ejemplo.github.io/tarjeta.png">' in es
+    assert 'property="og:url" content="https://ejemplo.github.io/en/"' in en
+    assert 'href="material/laminas.pdf"' in es and 'href="../material/laminas.pdf"' in en
+    assert (out / "material" / "laminas.pdf").is_file() and (out / "tarjeta.png").is_file()

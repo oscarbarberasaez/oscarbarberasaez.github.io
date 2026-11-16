@@ -288,8 +288,29 @@ def resumen_en(p: Pub, lang: str, perfil: dict) -> tuple[str, bool]:
 
 # ---------------------------------------------------------------- piezas comunes
 
-def cabeza(lang: str, titulo: str, raiz: str, extra: str = "", descripcion: str = "") -> str:
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+           '<rect width="32" height="32" fill="#fbfaf6"/><rect x="7" y="7" width="18" height="18" fill="#e2231a"/></svg>\n')
+VISTA = {}   # la rellena generar(): {"url": ..., "tarjeta": {lang: url absoluta}, "nombre": ...}
+
+
+def open_graph(lang: str, titulo: str, descripcion: str, url: str) -> str:
+    """Vista previa al compartir el enlace (WhatsApp, LinkedIn, correo...)."""
+    tarjeta = VISTA.get("tarjeta", {}).get(lang, "")
+    m = [f'<meta property="og:type" content="website">', f'<meta property="og:title" content="{e(titulo)}">',
+         f'<meta property="og:locale" content="{"es_ES" if lang == "es" else "en_GB"}">']
+    if descripcion:
+        m.append(f'<meta property="og:description" content="{e(descripcion)}">')
+    if url:
+        m.append(f'<meta property="og:url" content="{e(url)}">')
+    if tarjeta:
+        m += [f'<meta property="og:image" content="{e(tarjeta)}">', '<meta property="og:image:width" content="1200">',
+              '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">']
+    return "\n".join(m) + "\n"
+
+
+def cabeza(lang: str, titulo: str, raiz: str, extra: str = "", descripcion: str = "", url: str = "") -> str:
     desc = f'<meta name="description" content="{e(descripcion)}">\n' if descripcion else ""
+    desc += open_graph(lang, titulo, descripcion, url) + f'<link rel="icon" href="{raiz}favicon.svg" type="image/svg+xml">\n'
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -341,7 +362,7 @@ def etiquetas(p: Pub, lang: str) -> str:
     return t
 
 
-def enlaces(p: Pub, lang: str, pdf_url: str) -> list[tuple[str, str, str]]:
+def enlaces(p: Pub, lang: str, pdf_url: str, raiz: str = "./") -> list[tuple[str, str, str]]:
     """(clase, texto, url) en el orden de lectura: primero el PDF."""
     out = []
     if p.c("pdf"):
@@ -353,7 +374,7 @@ def enlaces(p: Pub, lang: str, pdf_url: str) -> list[tuple[str, str, str]]:
     for campo, clave in (("repositorio", None), ("codigo", "codigo"), ("video", "video"), ("proyecto", "proyecto"),
                          ("laminas", "laminas"), ("poster", "poster")):
         if p.c(campo):
-            out.append(("", "RUA" if clave is None else T[lang][clave], p.c(campo)))
+            out.append(("", "RUA" if clave is None else T[lang][clave], relativa(p.c(campo), raiz)))
     if not p.c("doi") and p.c("url"):
         out.append(("", T[lang]["enlace"], p.c("url")))
     return out
@@ -428,7 +449,7 @@ def portada(perfil: dict, pubs: list[Pub], lang: str, sitio: Sitio, err: Errores
     nav += cambio_idioma(lang, sitio.rel(aqui, sitio.portada(otro)))
     extra = alternas(sitio, {l: sitio.portada(l) for l in IDIOMAS})
     s = [cabeza(lang, tr(perfil, "titulo_web", lang) or perfil["nombre"], raiz, extra,
-                tr(perfil, "descripcion", lang, err, "perfil.toml"))]
+                tr(perfil, "descripcion", lang, err, "perfil.toml"), sitio.absoluta(aqui))]
     s.append(f'<header>\n  <a class="nombre" href="./">{e(perfil["nombre"])}<i class="q"></i></a>\n'
              f'  <nav aria-label="{t["secciones"]}">{nav}</nav>\n</header>\n<main>\n<div class="intro">\n'
              f'  <p>{cursivas(tr(perfil, "presentacion", lang, err, "perfil.toml"))}</p>\n'
@@ -436,7 +457,7 @@ def portada(perfil: dict, pubs: list[Pub], lang: str, sitio: Sitio, err: Errores
     for pr in perfil.get("perfiles", []):
         det = tr(pr, "detalle", lang)
         det = f"<span>{e(det)}</span>" if det else '<span aria-hidden="true">↗</span>'
-        s.append(f'    <a href="{e(pr["url"])}"><b>{e(pr["nombre"])}</b>{det}</a>\n')
+        s.append(f'    <a href="{e(tr(pr, "url", lang))}"><b>{e(tr(pr, "nombre", lang))}</b>{det}</a>\n')
     s.append("  </div>\n")
     if perfil.get("ahora"):
         s.append(f'  <div class="ahora"><b>{t["ahora"]}</b><span>{cursivas(tr(perfil, "ahora", lang, err, "perfil.toml"))}</span></div>\n')
@@ -457,13 +478,21 @@ def portada(perfil: dict, pubs: list[Pub], lang: str, sitio: Sitio, err: Errores
             donde = f"perfil.toml {clave_sec}[{i}]"
             img = (f'<div class="mini"><img src="{raiz}img/{e(Path(it["imagen"]).name)}" alt="" loading="lazy"></div>'
                    if it.get("imagen") else "")
-            enl = "".join(f'<a href="{e(x["url"])}">{e(tr(x, "texto", lang, err, donde))}</a>' for x in it.get("enlaces", []))
+            enl = "".join(f'<a href="{e(relativa(tr(x, "url", lang), raiz))}">{e(tr(x, "texto", lang, err, donde))}</a>'
+                          for x in it.get("enlaces", []))
             enl = f'<div class="enlaces">{enl}</div>' if enl else ""
             s.append(f'    <div class="fila">{img}<h4>{e(tr(it, "titulo", lang, err, donde))}</h4>'
                      f'<p>{cursivas(tr(it, "frase", lang, err, donde))}</p>{enl}</div>\n')
         s.append("  </div>\n</section>\n")
     s.append("</main>\n" + pie(perfil, lang, err) + "</div>\n" + script_portada(lang) + "</body>\n</html>\n")
     return "".join(s)
+
+
+def relativa(url: str, raiz: str) -> str:
+    """Las direcciones del propio sitio (material/..., cv.pdf) se escriben desde la raíz; aquí se ajustan."""
+    if not url or url.startswith(("http:", "https:", "mailto:", "#", "/")):
+        return url
+    return raiz + url if raiz != "./" else url
 
 
 def hay_trayectoria(perfil: dict) -> bool:
@@ -532,7 +561,7 @@ def seccion_pubs(pubs: list[Pub], perfil: dict, lang: str, sitio: Sitio, err: Er
                     if p.c("miniatura") else "")
             cls = "pub" + (" destacada" if p.destacada else "") + ("" if mini else " sin-mini")
             enl = "".join(f'<a{" class=" + chr(34) + c + chr(34) if c else ""} href="{e(u)}">{x}</a>'
-                          for c, x, u in enlaces(p, lang, pdf))
+                          for c, x, u in enlaces(p, lang, pdf, sitio.rel(aqui, "")))
             enl += '<button type="button" class="vbib" aria-expanded="false">BibTeX</button>'
             llano = tr(p.campos, "llano", lang, err, p.clave)
             llano = f'<p class="llano">{e(llano)}</p>' if llano else ""
@@ -617,7 +646,7 @@ def pagina(p: Pub, perfil: dict, lang: str, sitio: Sitio, err: Errores) -> str:
 
     resumen, es_trad = resumen_en(p, lang, perfil)
     llano = tr(p.campos, "llano", lang)
-    s = [cabeza(lang, f"{p.titulo} · {perfil['nombre']}", raiz, extra, llano or resumen[:200])]
+    s = [cabeza(lang, f"{p.titulo} · {perfil['nombre']}", raiz, extra, llano or resumen[:200], sitio.absoluta(aqui))]
     otro = "en" if lang == "es" else "es"
     s.append(f'<header>\n  <a class="nombre" href="{sitio.rel(aqui, sitio.portada(lang))}">{e(perfil["nombre"])}<i class="q"></i></a>\n'
              f'  <nav><a class="volver" href="{sitio.rel(aqui, sitio.portada(lang))}#publicaciones">{t["volver"]}</a>'
@@ -625,7 +654,7 @@ def pagina(p: Pub, perfil: dict, lang: str, sitio: Sitio, err: Errores) -> str:
     estado = tr(p.campos, "estado", lang, err, p.clave)
     tipo = e(t["tipo"][p.tipo] + (f" · {estado.lower()}" if estado else "") + (f" · {t['abierto'].lower()}" if p.c("pdf") else ""))
     bot = "".join(f'<a{" class=" + chr(34) + c + chr(34) if c else ""} href="{e(u)}">{x}</a>'
-                  for c, x, u in enlaces(p, lang, pdf_rel))
+                  for c, x, u in enlaces(p, lang, pdf_rel, raiz))
     h1 = ' class="largo"' if len(p.titulo) > 90 else ""
     s.append(f'<main class="art">\n  <div class="cabeza">\n    <div class="tipo">{tipo}</div>\n    <h1{h1}>{e(p.titulo)}</h1>\n'
              f'    <p class="autores">{autores_html(p)}</p>\n    <p class="lugar">{e(lugar_texto(p, lang))}</p>\n'
@@ -695,11 +724,28 @@ def generar(datos: Path, salida: Path, local: bool = False) -> Errores:
         return err
 
     sitio = Sitio(perfil, url_base)
+    VISTA.clear()
+    VISTA["tarjeta"] = {}
+    for l in IDIOMAS:
+        tarjeta = tr(perfil, "tarjeta", l)
+        if tarjeta and not (datos / tarjeta).is_file():
+            err.fallo(f"perfil.toml: no existe la tarjeta {tarjeta}")
+        elif tarjeta and url_base:
+            VISTA["tarjeta"][l] = url_base + Path(tarjeta).name
+        elif tarjeta:
+            err.aviso("la tarjeta de vista previa necesita url_base para funcionar al compartir")
+    if err.fallos:
+        return err
     if salida.exists():
         shutil.rmtree(salida)
     (salida / "img").mkdir(parents=True)
     shutil.copy(AQUI / "estilo.css", salida / "estilo.css")
     (salida / ".nojekyll").write_text("", encoding="utf-8")
+    (salida / "favicon.svg").write_text(FAVICON, encoding="utf-8")
+    for tarjeta in {tr(perfil, "tarjeta", l) for l in IDIOMAS} - {""}:
+        shutil.copy(datos / tarjeta, salida / Path(tarjeta).name)
+    if (datos / "material").is_dir():   # archivos públicos tal cual (láminas, pósteres...)
+        shutil.copytree(datos / "material", salida / "material")
     for sec in ("proyectos", "videos"):
         for it in perfil.get(sec, []):
             if it.get("imagen"):

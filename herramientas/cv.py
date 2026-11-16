@@ -1,6 +1,9 @@
 """Genera el CV académico de Oscar en PDF (español e inglés) con su marca.
 
-    python cv.py <carpeta de datos>          # -> <datos>/cv.pdf y <datos>/cv-en.pdf
+    python cv.py <carpeta de datos>          # -> <datos>/cv.pdf, cv-en.pdf, tarjeta.png y tarjeta-en.png
+
+Además del CV, hace la tarjeta de vista previa (1200x630) que se ve al compartir la web por
+WhatsApp, LinkedIn o correo (perfil.toml: tarjeta = "tarjeta.png", tarjeta_en = "tarjeta-en.png").
 
 Usa los mismos datos que la web (perfil.toml: formación, equipos, idiomas, perfiles, correo;
 publicaciones.bib), así que el CV y la web nunca se contradicen. Lo imprime Chrome (A4) y
@@ -111,6 +114,43 @@ def html_cv(perfil: dict, pubs: list, lang: str, err) -> str:
     return "".join(s)
 
 
+TARJETA = """<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
+<link rel="stylesheet" href="{fuentes}"><style>
+html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#fbfaf6;color:#111}}
+.t{{position:relative;width:1200px;height:630px}}
+.regla{{position:absolute;left:72px;right:72px;top:56px;height:12px;background:#111}}
+.cuadro{{position:absolute;right:72px;top:96px;width:120px;height:120px;background:#e2231a}}
+.fn{{position:absolute;left:72px;top:250px;font:620 92px/1 "Source Serif 4",Georgia,serif;font-variation-settings:"opsz" 60;letter-spacing:-.02em;white-space:nowrap}}
+.q{{display:inline-block;width:.2em;height:.2em;background:#e2231a;margin-left:.07em}}
+.fl{{position:absolute;left:76px;top:372px;font:650 21px/1.2 "Archivo",Arial,sans-serif;font-stretch:88%;text-transform:uppercase;letter-spacing:.14em}}
+.filete{{position:absolute;left:72px;right:72px;top:452px;height:2px;background:#111}}
+.d{{position:absolute;left:72px;right:72px;top:478px;font:400 30px/1.3 "Source Serif 4",Georgia,serif;color:#3c3b38}}
+</style></head><body><div class="t"><div class="regla"></div><div class="cuadro"></div>
+<div class="fn">{nombre}<i class="q"></i></div><div class="fl">{etiqueta}</div><div class="filete"></div>
+<div class="d">{descripcion}</div></div></body></html>"""
+
+
+def generar_tarjetas(datos: Path, perfil: dict) -> list[str]:
+    fallos = []
+    for lang, nombre in (("es", "tarjeta.png"), ("en", "tarjeta-en.png")):
+        with tempfile.TemporaryDirectory() as tmp:
+            h = Path(tmp) / "t.html"
+            h.write_text(TARJETA.format(lang=lang, fuentes=g.FUENTES, nombre=g.e(perfil["nombre"]),
+                                        etiqueta=g.e(g.tr(perfil, "pie", lang)),
+                                        descripcion=g.e(g.tr(perfil, "descripcion", lang))), encoding="utf-8")
+            png = datos / nombre
+            subprocess.run([chrome(), "--headless=new", "--hide-scrollbars", "--window-size=1200,630",
+                            "--virtual-time-budget=8000", f"--screenshot={png}", h.as_uri()], capture_output=True, timeout=120)
+        if not png.exists():
+            fallos.append(f"{nombre}: Chrome no la generó")
+            continue
+        from PIL import Image
+        with Image.open(png) as im:
+            if im.size != (1200, 630):
+                fallos.append(f"{nombre}: mide {im.size}, no 1200x630")
+    return fallos
+
+
 def chrome() -> str:
     for c in CHROME:
         if Path(c).exists():
@@ -155,11 +195,13 @@ def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__)
         return 2
-    fallos = generar_cv(Path(sys.argv[1]).resolve())
+    datos = Path(sys.argv[1]).resolve()
+    fallos = generar_cv(datos)
+    fallos += generar_tarjetas(datos, tomllib.loads((datos / "perfil.toml").read_text(encoding="utf-8")))
     if fallos:
         print("FALLOS:\n  - " + "\n  - ".join(fallos))
         return 1
-    print("cv.pdf y cv-en.pdf generados y comprobados")
+    print("cv.pdf, cv-en.pdf, tarjeta.png y tarjeta-en.png generados y comprobados")
     return 0
 
 
