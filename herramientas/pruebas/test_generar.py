@@ -283,3 +283,18 @@ def test_titulo_largo_se_reduce(tmp_path):
     out = tmp_path / "largo"
     assert not generar.generar(d, out).fallos
     assert '<h1 class="largo">' in (out / "en" / "publications" / "largo" / "index.html").read_text(encoding="utf-8")
+
+
+def test_estado_actas_pendientes_sin_pdf(tmp_path):
+    d = copia(tmp_path, "@inproceedings{pend, title={Aceptado}, author={Barberá Sáez, Oscar}, booktitle={Congreso}, "
+                        "year={2026}, resumen={R}, estado={Aceptado · actas pendientes}, "
+                        "estado_en={Accepted · proceedings forthcoming}}")
+    out = tmp_path / "pend"
+    assert not generar.generar(d, out).fallos
+    es = (out / "index.html").read_text(encoding="utf-8")
+    en = (out / "en" / "index.html").read_text(encoding="utf-8")
+    trozo_es = es.split('data-dest="0">', 1)[0] if False else es[es.index("Aceptado</a>"):][:900]
+    assert "Aceptado · actas pendientes" in trozo_es and "Acceso abierto" not in trozo_es and ">PDF<" not in trozo_es
+    assert "Accepted · proceedings forthcoming" in en
+    art = (out / "en" / "publications" / "pend" / "index.html").read_text(encoding="utf-8")
+    assert "citation_pdf_url" not in art and "proceedings forthcoming" in art

@@ -12,7 +12,8 @@ La carpeta de datos tiene:
 
 Campos propios del .bib (además de los estándar): resumen (abstract completo), llano (una frase
 para no especialistas), pdf, miniatura, figura, pie, codigo, video, proyecto, laminas, poster,
-repositorio, destacada = {si}, version, licencia, idioma (del trabajo: «en» por defecto).
+repositorio, destacada = {si}, version, licencia, idioma (del trabajo: «en» por defecto),
+estado (p. ej. «Aceptado · actas pendientes», con estado_en; sale como etiqueta).
 
 Bilingüe: la web sale en español y en inglés (el idioma_principal de perfil.toml en la raíz,
 el otro en /en/ o /es/). Cada texto de perfil.toml y del .bib tiene su versión inglesa en
@@ -328,6 +329,9 @@ def lugar_texto(p: Pub, lang: str) -> str:
 
 def etiquetas(p: Pub, lang: str) -> str:
     t = f'<span class="etq">{T[lang]["tipo"][p.tipo]}</span>'
+    estado = tr(p.campos, "estado", lang)
+    if estado:  # p. ej. «Aceptado · actas pendientes»
+        t += f'<span class="etq estado">{e(estado)}</span>'
     if p.c("pdf"):
         t += f'<span class="etq ab">{T[lang]["abierto"]}</span>'
     return t
@@ -566,7 +570,8 @@ def pagina(p: Pub, perfil: dict, lang: str, sitio: Sitio, err: Errores) -> str:
     s.append(f'<header>\n  <a class="nombre" href="{sitio.rel(aqui, sitio.portada(lang))}">{e(perfil["nombre"])}<i class="q"></i></a>\n'
              f'  <nav><a class="volver" href="{sitio.rel(aqui, sitio.portada(lang))}#publicaciones">{t["volver"]}</a>'
              f'{cambio_idioma(lang, sitio.rel(aqui, sitio.pub(otro, p.clave)))}</nav>\n</header>\n')
-    tipo = t["tipo"][p.tipo] + (f" · {t['abierto'].lower()}" if p.c("pdf") else "")
+    estado = tr(p.campos, "estado", lang, err, p.clave)
+    tipo = e(t["tipo"][p.tipo] + (f" · {estado.lower()}" if estado else "") + (f" · {t['abierto'].lower()}" if p.c("pdf") else ""))
     bot = "".join(f'<a{" class=" + chr(34) + c + chr(34) if c else ""} href="{e(u)}">{x}</a>'
                   for c, x, u in enlaces(p, lang, pdf_rel))
     h1 = ' class="largo"' if len(p.titulo) > 90 else ""
