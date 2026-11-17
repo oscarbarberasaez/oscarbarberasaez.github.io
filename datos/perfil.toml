@@ -1,9 +1,9 @@
 # Perfil de la web. Los textos admiten *cursiva* (sale en rojo en la presentación).
 # Cada texto tiene su versión inglesa en <campo>_en. Plantilla completa: herramientas/ejemplo/perfil.toml
-nombre = "Oscar Barberá Sáez"
+nombre = "Óscar Barberá Sáez"
 idioma_principal = "es"            # español en la raíz; inglés en /en/
-titulo_web = "Oscar Barberá Sáez · Robótica espacial"
-titulo_web_en = "Oscar Barberá Sáez · Space robotics"
+titulo_web = "Óscar Barberá Sáez · Robótica espacial"
+titulo_web_en = "Óscar Barberá Sáez · Space robotics"
 descripcion = "Publicaciones, código y vídeos sobre autonomía y robótica espacial."
 descripcion_en = "Publications, code and videos on autonomy and space robotics."
 variantes_nombre = ["Barberá Sáez, Oscar", "Barberá Sáez, Óscar", "Barberá Sáez, O.", "Barbera Saez, O."]
@@ -135,9 +135,3 @@ nombre = "Inglés"
 nombre_en = "English"
 nivel = "C1"
 nivel_en = "C1"
-
-[[idiomas]]
-nombre = "Valenciano"
-nombre_en = "Valencian"
-nivel = "C1 comprensión, B1–B2 expresión"
-nivel_en = "C1 comprehension, B1–B2 production"
