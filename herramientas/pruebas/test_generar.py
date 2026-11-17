@@ -391,3 +391,19 @@ def test_titulo_de_la_seccion_de_videos(tmp_path):
     assert "Charlas</h2>" in es and ">Charlas</a>" in es and "Vídeos y charlas" not in es
     assert "Talks</h2>" in en and "Videos and talks" not in en
     assert ">Diapositivas<" in (out / "publicaciones" / "barbera2026congreso" / "index.html").read_text(encoding="utf-8")
+
+
+def test_tema_oscuro_segun_el_sistema(sitio):
+    import re as _re
+    css = (sitio / "estilo.css").read_text(encoding="utf-8")
+    claro = css.split("@media (prefers-color-scheme:dark)")[0]
+    oscuro = css.split("@media (prefers-color-scheme:dark)")[1].split("}")[0]
+    tokens = set(_re.findall(r"--([a-z-]+):#", claro))
+    redefinidos = set(_re.findall(r"--([a-z-]+):#", oscuro))
+    # todos los colores que cambian de tema están redefinidos (salvo los que se quedan igual a propósito)
+    assert tokens - redefinidos <= {"sobre-rojo", "fondo-figura"}, tokens - redefinidos
+    assert "color-scheme:dark" in oscuro
+    # fuera de las variables no quedan colores escritos a mano, salvo dentro de :root
+    cuerpo = _re.sub(r":root\{.*?\}", "", css, flags=_re.S)
+    assert not _re.findall(r"#[0-9a-fA-F]{3,6}", cuerpo)
+    assert '<meta name="color-scheme" content="light dark">' in (sitio / "index.html").read_text(encoding="utf-8")
