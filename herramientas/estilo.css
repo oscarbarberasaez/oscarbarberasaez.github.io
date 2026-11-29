@@ -172,7 +172,7 @@ main.art.proy{display:block}
 .tabla table{width:100%;border-collapse:collapse;font:400 14.5px/1.4 var(--estructura);font-variant-numeric:tabular-nums}
 .tabla thead th{border-top:2px solid var(--tinta);border-bottom:1px solid var(--tinta);padding:9px 16px 8px 0;text-align:left;vertical-align:bottom;font-weight:800;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--gris-texto)}
 .tabla tbody th,.tabla td{border-bottom:1px solid var(--rejilla);padding:9px 16px 9px 0;text-align:left;vertical-align:top}
-.tabla tbody th{font-weight:700;white-space:nowrap}
+.tabla tbody th{font-weight:700;min-width:11ch;max-width:26ch}
 .tabla td{color:var(--texto-2)}
 .tabla tr>:last-child{padding-right:0}
 

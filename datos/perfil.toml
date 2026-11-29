@@ -63,9 +63,9 @@ imagen = "img/orbital-earth-jason3.jpg"
 enlaces = [{texto = "Código en GitHub", texto_en = "Code on GitHub", url = "https://github.com/oscarbarberasaez/orbital-earth"}]
 figuras = [
   {imagen = "img/orbital-earth-oeste.jpg", pie = "El oeste americano desde una órbita a 420 km de altura, con las nubes del 22 de septiembre de 2026. Fotograma de un vídeo en 4K a la velocidad real de la órbita.", pie_en = "The American West from an orbit 420 km high, with the clouds of 22 September 2026. A frame of a 4K video at the real speed of the orbit."},
-  {imagen = "img/orbital-earth-celdas.jpg", pie = "Nubes en celdas sobre el mar, junto a la costa: son un volumen y se dan sombra entre ellas.", pie_en = "Cellular clouds over the sea, off the coast: they are a volume and shadow each other."},
+  {imagen = "img/orbital-earth-celdas.jpg", pie = "Nubes en celdas sobre el mar, junto a la costa: se integran como volumen, con sombra propia y sombra sobre el mar.", pie_en = "Cellular clouds over the sea, off the coast: integrated as a volume, self-shadowed and casting shadows on the sea."},
   {imagen = "img/orbital-earth-reflejo.jpg", pie = "El reflejo del Sol en el mar (modelo de Cox–Munk), entre las nubes.", pie_en = "The sun glint on the sea (Cox–Munk model), among the clouds."},
-  {imagen = "img/orbital-earth-amanecer.jpg", pie = "Amanecer en órbita: el Sol asoma sobre el limbo.", pie_en = "Sunrise in orbit: the Sun comes up over the limb."},
+  {imagen = "img/orbital-earth-amanecer.jpg", pie = "Amanecer en órbita: el Sol asoma sobre el limbo de la Tierra.", pie_en = "Sunrise in orbit: the Sun comes up over the Earth's limb."},
   {imagen = "img/orbital-earth-noche.jpg", pie = "Noche sobre el norte de África, iluminada por la Luna, con las luces de sus ciudades.", pie_en = "Night over North Africa, lit by the Moon, with its city lights."},
 ]
 datos = [
@@ -78,144 +78,158 @@ datos = [
 [[proyectos.cifras]]
 valor = "0,26 s"
 valor_en = "0.26 s"
-texto = "una vista de día de 1920 × 1080 en una RTX 5080"
-texto_en = "a 1920 × 1080 day view on an RTX 5080"
+texto = "una vista de día de 1920 × 1080 en una RTX 5080 (Linux, núcleos compilados; sin compilar, ~2,5 s)"
+texto_en = "a 1920 × 1080 day view on an RTX 5080 (Linux, compiled kernels; ~2.5 s without them)"
 
 [[proyectos.cifras]]
 valor = "490 m"
-texto = "resolución de las nubes y del suelo en todo el globo"
-texto_en = "resolution of the clouds and the ground over the whole globe"
+texto = "tamaño de píxel de las imágenes de nubes y suelo, en todo el globo"
+texto_en = "pixel size of the cloud and ground imagery, over the whole globe"
 
 [[proyectos.cifras]]
 valor = "−4 %"
-texto = "error medio de la radiancia frente a un Monte Carlo independiente"
-texto_en = "mean radiance error against an independent Monte Carlo"
+texto = "luz que da el aire sin nubes, de media, respecto a una simulación de Monte Carlo de la misma atmósfera: un 4 % menos"
+texto_en = "light given by the cloud-free air, on average, against a Monte Carlo simulation of the same atmosphere: 4 % less"
 
 [[proyectos.cifras]]
 valor = "25 fps"
-texto = "una cámara de 256 × 256 en movimiento"
-texto_en = "a moving 256 × 256 camera"
+texto = "la Tierra sola a 256 × 256 con la cámara en movimiento (RTX 5080)"
+texto_en = "the Earth alone at 256 × 256 with a moving camera (RTX 5080)"
 
 [[proyectos.secciones]]
 titulo = "Modelo físico"
 titulo_en = "Physical model"
 texto = """
-El rayo de cada píxel se traza contra el elipsoide WGS84 y recoge cuatro cosas: la luz de la superficie despejada, la de las nubes como volumen, la de un velo de cirros y la que dispersa el aire que tiene delante.
+El rayo de cada píxel se traza contra el elipsoide WGS84 y recoge cuatro cosas: la luz de la superficie sin nubes, la de las nubes como volumen, la de un velo de cirros y la que dispersa el aire que hay entre la cámara y todo ello.
 
-Trabaja en unidades radiométricas absolutas, ligadas a la luz de la escena: la Tierra y el objeto que se pone delante comparten una misma exposición.
+La radiancia sale lineal y referida al Sol del motor de render: la unidad es lo que vale en él un panel blanco mate de cara al Sol. Así, la Tierra y el objeto que se pone delante comparten exposición sin ajuste a mano.
 """
 texto_en = """
-Each pixel's ray is traced against the WGS84 ellipsoid and gathers four things: the light of the clear surface, that of the clouds as a volume, that of a cirrus veil and the light scattered by the air in front of them.
+Each pixel's ray is traced against the WGS84 ellipsoid and gathers four things: the light of the cloud-free surface, that of the clouds as a volume, that of a cirrus veil and the light scattered by the air between the camera and all of them.
 
-It works in absolute radiometric units tied to the light of the scene: the Earth and the object placed in front of it share one exposure.
+The radiance is linear and referred to the render engine's Sun: the unit is what a matte white panel facing the Sun reads there. So the Earth and the object placed in front of it share one exposure with no manual matching.
 """
 
 [proyectos.secciones.tabla]
 cabecera = ["Parte", "Modelo", "Parámetros"]
 cabecera_en = ["Part", "Model", "Parameters"]
 filas = [
-  ["Geometría", "Elipsoide WGS84, como esfera en un espacio estirado", "Distorsión de longitudes ≤ 0,34 %"],
-  ["Rayleigh", "Dispersión molecular con altura de escala de 8 km", "τ = 0,061 / 0,106 / 0,197 a 620 / 540 / 465 nm"],
-  ["Aerosol", "Capa límite marina y fondo troposférico; fase de Henyey–Greenstein", "τ ≈ 0,08 + 0,04 a 550 nm; g = 0,8; ω₀ = 0,93"],
-  ["Ozono", "Banda de Chappuis, perfil en torno a 25 km", "300 DU"],
-  ["Dispersión simple", "Integración a lo largo del rayo; transmitancia al Sol por el rayo refractado", "32 muestras por rayo y 16 hacia el Sol"],
-  ["Órdenes superiores", "Tabla de dispersión múltiple de Hillaire (2020), con escalado delta del aerosol", "24 pasos por dirección"],
-  ["Nubes", "Volumen sobre la cima medida por VIIRS; espesor óptico por inversión de dos flujos", "τ = 2r / ((1 − g)(1 − r)), g = 0,85"],
-  ["Mar", "Reflejo del Sol de Cox–Munk según el viento W a 10 m", "σ² = 0,003 + 0,00512 W"],
-  ["Sol", "Cuerpo negro con oscurecimiento del limbo y refracción", "5772 K"],
-  ["Cámara", "Curva ACES, balance de blancos de día y exposición automática", "Ajustada con fotografías de la ISS"],
+  ["Geometría", "Elipsoide WGS84, resuelto como esfera tras escalar el eje polar", "Corte con el suelo exacto; recorridos en el aire deformados ≤ 0,34 %"],
+  ["Rayleigh", "Dispersión molecular con altura de escala de 8 km", "Espesor óptico vertical τ = 0,061 / 0,106 / 0,197 en rojo / verde / azul (≈ 620 / 540 / 465 nm)"],
+  ["Aerosol", "Capa límite marina y fondo troposférico; fase de Henyey–Greenstein", "τ ≈ 0,08 (capa límite) + 0,04 (fondo) a 550 nm; asimetría g = 0,8; albedo de dispersión simple ω₀ = 0,93"],
+  ["Ozono", "Absorción en la banda de Chappuis, perfil en torno a 25 km", "Columna de 300 DU"],
+  ["Dispersión simple", "Integración a lo largo del rayo; transmitancia al Sol por el rayo refractado", "32 muestras por rayo; desde cada una, 16 hacia el Sol"],
+  ["Dispersión múltiple", "Tabla precalculada de Hillaire (2020); el pico frontal del aerosol cuenta como luz no dispersada (escalado delta)", "Tabla integrada con 24 pasos por dirección; sin dependencia del acimut"],
+  ["Nubes", "Volumen bajo la altura de cima que da VIIRS; espesor óptico a partir de la reflectancia r de la nube (modelo de dos flujos)", "τ = 2r / ((1 − g)(1 − r)), con g = 0,85"],
+  ["Mar", "Reflejo del Sol con la distribución de pendientes de las olas de Cox–Munk", "Varianza de la pendiente σ² = 0,003 + 0,00512 W; W, viento a 10 m en m/s (GFS)"],
+  ["Sol", "Cuerpo negro; disco con oscurecimiento hacia el borde, deformado por la refracción del aire", "5772 K"],
+  ["Cámara", "Curva de tono ACES, balance de blancos de luz día y exposición automática", "Exposición ajustada con fotografías de la ISS (criterio estético)"],
 ]
 filas_en = [
-  ["Geometry", "WGS84 ellipsoid, as a sphere in a stretched space", "Path lengths distorted by ≤ 0.34 %"],
-  ["Rayleigh", "Molecular scattering with an 8 km scale height", "τ = 0.061 / 0.106 / 0.197 at 620 / 540 / 465 nm"],
-  ["Aerosol", "Marine boundary layer and tropospheric background; Henyey–Greenstein phase", "τ ≈ 0.08 + 0.04 at 550 nm; g = 0.8; ω₀ = 0.93"],
-  ["Ozone", "Chappuis band, profile around 25 km", "300 DU"],
-  ["Single scattering", "Integration along the ray; transmittance to the Sun along the refracted ray", "32 samples per ray and 16 towards the Sun"],
-  ["Higher orders", "Multiple-scattering table of Hillaire (2020), with delta scaling of the aerosol", "24 steps per direction"],
-  ["Clouds", "A volume on the cloud top retrieved by VIIRS; optical depth by two-stream inversion", "τ = 2r / ((1 − g)(1 − r)), g = 0.85"],
-  ["Sea", "Cox–Munk sun glint for the wind W at 10 m", "σ² = 0.003 + 0.00512 W"],
-  ["Sun", "Blackbody with limb darkening and refraction", "5772 K"],
-  ["Camera", "ACES curve, daylight white balance and automatic exposure", "Fitted on ISS photographs"],
+  ["Geometry", "WGS84 ellipsoid, solved as a sphere after scaling the polar axis", "Ground intersection exact; paths in the air distorted by ≤ 0.34 %"],
+  ["Rayleigh", "Molecular scattering with an 8 km scale height", "Vertical optical depth τ = 0.061 / 0.106 / 0.197 in red / green / blue (≈ 620 / 540 / 465 nm)"],
+  ["Aerosol", "Marine boundary layer and tropospheric background; Henyey–Greenstein phase", "τ ≈ 0.08 (boundary layer) + 0.04 (background) at 550 nm; asymmetry g = 0.8; single-scattering albedo ω₀ = 0.93"],
+  ["Ozone", "Chappuis-band absorption, profile around 25 km", "300 DU column"],
+  ["Single scattering", "Integration along the ray; transmittance to the Sun along the refracted ray", "32 samples per ray; from each, 16 towards the Sun"],
+  ["Multiple scattering", "Precomputed table of Hillaire (2020); the aerosol's forward peak counts as unscattered light (delta scaling)", "Table integrated with 24 steps per direction; no azimuth dependence"],
+  ["Clouds", "A volume below the cloud-top height given by VIIRS; optical depth from the cloud's reflectance r (two-stream model)", "τ = 2r / ((1 − g)(1 − r)), with g = 0.85"],
+  ["Sea", "Sun glint with the Cox–Munk distribution of wave slopes", "Slope variance σ² = 0.003 + 0.00512 W; W, wind at 10 m in m/s (GFS)"],
+  ["Sun", "Blackbody; disc with limb darkening, distorted by the refraction of the air", "5772 K"],
+  ["Camera", "ACES tone curve, daylight white balance and automatic exposure", "Exposure fitted on ISS photographs (an aesthetic choice)"],
 ]
 
 [[proyectos.secciones]]
 titulo = "Validación"
 titulo_en = "Validation"
-texto = "Cada parte del modelo se contrasta con una referencia independiente, y sus aproximaciones están declaradas y medidas en la documentación del repositorio."
-texto_en = "Each part of the model is checked against an independent reference, and its approximations are declared and measured in the repository's documentation."
+texto = """
+La comprobación principal es la de la luz que dispersa el aire, que el renderizador calcula con aproximaciones. La referencia es una simulación de Monte Carlo: un programa escrito aparte que sigue 16 millones de fotones por vista y canal a través de la misma atmósfera, sin nubes y sobre un suelo uniforme, y suma todas las dispersiones sin esas aproximaciones.
+
+Se compara la radiancia que sale por lo alto de la atmósfera en 162 casos. El renderizador da, de media, un 4 % menos de luz que la referencia, cuyo ruido es ≤ 0,1 %. Comprueba el cálculo, no los parámetros de la atmósfera, que son los mismos en los dos.
+
+Quedan sin referencia el sombreado de las nubes y la exposición de la cámara, que es provisional.
+"""
+texto_en = """
+The main check is that of the light scattered by the air, which the renderer computes with approximations. The reference is a Monte Carlo simulation: a program written separately that follows 16 million photons per view and channel through the same atmosphere, cloud-free and over a uniform ground, and adds up every scattering without those approximations.
+
+The radiance leaving the top of the atmosphere is compared in 162 cases. The renderer gives, on average, 4 % less light than the reference, whose noise is ≤ 0.1 %. It checks the computation, not the parameters of the atmosphere, which are the same in both.
+
+The shading of the clouds and the exposure of the camera, which is provisional, have no reference.
+"""
 
 [proyectos.secciones.tabla]
 cabecera = ["Comprobación", "Referencia", "Resultado"]
 cabecera_en = ["Check", "Reference", "Result"]
 filas = [
-  ["Radiancia en lo alto de la atmósfera", "Monte Carlo inverso escrito aparte, desde 420 km: Sol a 30° y 60°, vistas de 0° a 65°", "Error medio de −3,5 a −4,3 %; 18 % en el peor caso"],
-  ["Corte del rayo con el elipsoide", "Elipsoide exacto en float64, de LEO a GEO", "Punto del suelo a menos de 0,1 mm"],
-  ["Nubes movidas por el viento", "Las mismas nubes vistas por NOAA-21 y NOAA-20 con 44–56 min de diferencia, en 339 teselas", "Error mediano de 7,1 km para un desplazamiento de 26,5 km"],
-  ["Rayos a media resolución", "La misma vista a resolución completa", "0,2–0,3 % de luminancia en bloques de 4 × 4"],
-  ["Luz de la Tierra sobre el objeto", "El mapa de luz terrestre del renderizador", "±0,4 % en Blender, ±2,5 % en Isaac Sim, 8 % en el peor panel de MuJoCo"],
+  ["Radiancia del aire sin nubes en lo alto de la atmósfera", "Monte Carlo de la misma atmósfera, con los fotones seguidos desde la cámara, a 420 km: Sol a 30° y 60° del cenit, vistas a 0°, 40° y 65° de la vertical en tres acimuts, suelo de albedo 0, 0,05 y 0,15, tres canales", "De media, de −3,5 a −4,3 % según el albedo (el renderizador da menos luz); −18 % en el peor caso: canal rojo, vista a 65° hacia el Sol a 60°"],
+  ["Corte del rayo con el elipsoide", "Elipsoide exacto en doble precisión, con cámaras de órbita baja a geoestacionaria", "Punto del suelo a menos de 0,1 mm"],
+  ["Nubes llevadas con el viento GFS de la hora de la imagen al instante de la escena", "Imagen de NOAA-21 llevada a la hora de la de NOAA-20, 44–56 min después, y comparada con ella en 339 zonas", "Error mediano de posición de 7,1 km; en ese tiempo las nubes se habían desplazado 26,5 km"],
+  ["Vista con un rayo por cada 2 × 2 píxeles, ampliada después", "La misma vista con un rayo por píxel", "Diferencia media de luminancia de 0,6–1,4 % por píxel y de 0,2–0,3 % en bloques de 4 × 4"],
+  ["Mapa de la luz solar que la Tierra refleja hacia el objeto", "Integral directa sobre una Tierra gris uniforme y sin aire, a 400 km", "Irradiancia sobre un panel dentro de 0,5–1 %"],
+  ["Esa luz, reproducida en cada motor", "La irradiancia que da el mapa sobre paneles en varias orientaciones", "Dentro de 0,4 % en Blender y de 2,5 % en Isaac Sim (8–14 % menos al atardecer); 8 % en el peor panel de MuJoCo"],
 ]
 filas_en = [
-  ["Top-of-atmosphere radiance", "A backward Monte Carlo written independently, from 420 km: Sun at 30° and 60°, views from 0° to 65°", "Mean error of −3.5 to −4.3 %; 18 % at worst"],
-  ["Ray–ellipsoid intersection", "The true ellipsoid in float64, from LEO to GEO", "Ground point within 0.1 mm"],
-  ["Clouds moved by the wind", "The same clouds seen by NOAA-21 and NOAA-20 44–56 min apart, in 339 tiles", "Median error of 7.1 km for a 26.5 km shift"],
-  ["Rays at half resolution", "The same view at full resolution", "0.2–0.3 % of luminance over 4 × 4 blocks"],
-  ["Earthshine on the object", "The renderer's earthshine map", "±0.4 % in Blender, ±2.5 % in Isaac Sim, 8 % on MuJoCo's worst panel"],
+  ["Top-of-atmosphere radiance of the cloud-free air", "A Monte Carlo of the same atmosphere, with the photons followed from the camera, at 420 km: Sun 30° and 60° from the zenith, views 0°, 40° and 65° from the vertical in three azimuths, ground albedo 0, 0.05 and 0.15, three channels", "On average, −3.5 to −4.3 % depending on the albedo (the renderer gives less light); −18 % at worst: red channel, a 65° view towards a Sun at 60°"],
+  ["Ray–ellipsoid intersection", "The true ellipsoid in double precision, with cameras from low to geostationary orbit", "Ground point within 0.1 mm"],
+  ["Clouds carried by the GFS wind from the time of the image to the instant of the scene", "NOAA-21's image carried to the time of NOAA-20's, 44–56 min later, and compared with it in 339 regions", "Median position error of 7.1 km; in that time the clouds had moved 26.5 km"],
+  ["A view with one ray per 2 × 2 pixels, upscaled afterwards", "The same view with one ray per pixel", "Mean luminance difference of 0.6–1.4 % per pixel and 0.2–0.3 % over 4 × 4 blocks"],
+  ["Map of the sunlight the Earth reflects onto the object", "Direct integral over a uniform grey Earth with no air, at 400 km", "Irradiance on a panel within 0.5–1 %"],
+  ["That light, reproduced in each engine", "The irradiance the map gives on panels in several orientations", "Within 0.4 % in Blender and 2.5 % in Isaac Sim (8–14 % low at sunset); 8 % on MuJoCo's worst panel"],
 ]
 
 [[proyectos.secciones]]
 titulo = "Datos"
 titulo_en = "Data"
 texto = """
-El repositorio no contiene datos: descarga los de la fecha elegida y construye con ellos sus productos.
+El repositorio no contiene datos: descarga los de la fecha elegida y construye con ellos las texturas del globo (superficie, nubes, relieve y luces) que lee el renderizador.
 
-Todas las fuentes son abiertas: VIIRS, Blue Marble y Black Marble (NASA GIBS), el relieve ETOPO 2022 y los vientos GFS (NOAA) y el hielo marino de OSI SAF (EUMETSAT).
+Fuentes, todas públicas: de NASA GIBS, las imágenes diarias de VIIRS (nubes y suelo), Blue Marble (superficie) y Black Marble (luces nocturnas); de NOAA, el relieve ETOPO 2022 y los vientos GFS; de EUMETSAT, el hielo marino de OSI SAF. Tiempos de construcción en un i7-14700KF, sin contar la descarga.
 """
 texto_en = """
-The repository holds no data: it downloads those of the chosen date and builds its products from them.
+The repository holds no data: it downloads those of the chosen date and builds from them the textures of the globe (surface, clouds, relief and lights) the renderer reads.
 
-All the sources are open: VIIRS, Blue Marble and Black Marble (NASA GIBS), the ETOPO 2022 relief and the GFS winds (NOAA) and the OSI SAF sea ice (EUMETSAT).
+Sources, all public: from NASA GIBS, the daily VIIRS imagery (clouds and ground), Blue Marble (surface) and Black Marble (night lights); from NOAA, the ETOPO 2022 relief and the GFS winds; from EUMETSAT, the OSI SAF sea ice. Build times on an i7-14700KF, download excluded.
 """
 
 [proyectos.secciones.tabla]
-cabecera = ["Producto", "Tamaño", "Resolución", "En disco", "Construcción"]
-cabecera_en = ["Product", "Size", "Resolution", "On disk", "Build"]
+cabecera = ["Texturas", "Píxeles", "Tamaño de píxel", "En disco", "Construcción"]
+cabecera_en = ["Textures", "Pixels", "Pixel size", "On disk", "Build"]
 filas = [
-  ["Global", "15 360 × 7 680", "~2,6 km", "280 MB", "6,5–9,5 min"],
-  ["Teselado, todo el globo", "81 920 × 40 960", "~490 m", "18 GB", "25–30 min"],
-  ["Parche regional", "7 680 × 6 656", "~490 m", "620 MB", "2,3 min"],
+  ["Globo entero, de fondo en cualquier vista", "15 360 × 7 680", "~2,6 km", "280 MB", "6,5–9,5 min"],
+  ["Globo entero en teselas, cargadas alrededor de cada vista", "81 920 × 40 960", "~490 m", "18 GB", "25–30 min"],
+  ["Parche regional (ejemplo de 34° × 29°)", "7 680 × 6 656", "~490 m", "620 MB", "2,3 min"],
 ]
 filas_en = [
-  ["Global", "15,360 × 7,680", "~2.6 km", "280 MB", "6.5–9.5 min"],
-  ["Tiled, the whole globe", "81,920 × 40,960", "~490 m", "18 GB", "25–30 min"],
-  ["Regional patch", "7,680 × 6,656", "~490 m", "620 MB", "2.3 min"],
+  ["Whole globe, the background of any view", "15,360 × 7,680", "~2.6 km", "280 MB", "6.5–9.5 min"],
+  ["Whole globe in tiles, loaded around each view", "81,920 × 40,960", "~490 m", "18 GB", "25–30 min"],
+  ["Regional patch (a 34° × 29° example)", "7,680 × 6,656", "~490 m", "620 MB", "2.3 min"],
 ]
 
 [[proyectos.secciones]]
 titulo = "Rendimiento"
 titulo_en = "Performance"
 texto = """
-Medido en una RTX 5080 con vistas de 1920 × 1080, el producto global y un parche de 51 Mpx.
+Medido en una RTX 5080 (Linux, núcleos compilados con Triton) con vistas de 1920 × 1080, la textura del globo entero y el parche de 51 Mpx de la tabla anterior. Sin compilar, la vista de día tarda ~2,5 s.
 
-El renderizador se ciñe al presupuesto de memoria de GPU que se le dé: reduce primero los bits de las texturas, después la resolución de la capa global y, por último, los rayos por llamada.
+El renderizador se ciñe al límite de memoria de GPU que se le dé: baja las texturas de 16 a 8 bits y, si no basta, la del globo entero a 1/2 o 1/4 de su resolución. Con la memoria que queda fija cuántos rayos traza por lote, y de ahí sale el tiempo: por eso con 4 GB tarda más que con 3 GB.
 """
 texto_en = """
-Measured on an RTX 5080 with 1920 × 1080 views, the global product and a 51 Mpx patch.
+Measured on an RTX 5080 (Linux, kernels compiled with Triton) with 1920 × 1080 views, the whole-globe texture and the 51 Mpx patch of the table above. Without compilation the day view takes ~2.5 s.
 
-The renderer keeps within the GPU memory budget it is given: it lowers first the texture bits, then the resolution of the global layer and last the rays per call.
+The renderer keeps within the GPU memory limit it is given: it lowers the textures from 16 to 8 bits and, if that is not enough, the whole-globe one to 1/2 or 1/4 of its resolution. The memory left sets how many rays it traces per batch, and hence the time: that is why 4 GB is slower than 3 GB.
 """
 
 [proyectos.secciones.tabla]
-cabecera = ["Presupuesto", "Texturas", "Capa global", "Memoria pico", "Vista de día", "Vista de noche"]
-cabecera_en = ["Budget", "Textures", "Global layer", "Peak memory", "Day view", "Night view"]
+cabecera = ["Límite de memoria", "Texturas", "Globo entero", "Pico de memoria", "Vista de día", "Vista de noche"]
+cabecera_en = ["Memory limit", "Textures", "Whole globe", "Peak memory", "Day view", "Night view"]
 filas = [
-  ["Libre (14,6 GB)", "16 bits", "completa", "5,9 GB", "0,26 s", "0,67 s"],
+  ["Sin límite (14,6 GB libres)", "16 bits", "completa", "5,9 GB", "0,26 s", "0,67 s"],
   ["6 GB", "8 bits", "completa", "4,4 GB", "0,31 s", "0,76 s"],
   ["4 GB", "8 bits", "completa", "3,4 GB", "0,54 s", "1,25 s"],
   ["3 GB", "8 bits", "1/2", "2,5 GB", "0,42 s", "0,94 s"],
   ["2,5 GB", "8 bits", "1/4", "2,0 GB", "0,45 s", "1,08 s"],
 ]
 filas_en = [
-  ["Free (14.6 GB)", "16 bits", "full", "5.9 GB", "0.26 s", "0.67 s"],
+  ["None (14.6 GB free)", "16 bits", "full", "5.9 GB", "0.26 s", "0.67 s"],
   ["6 GB", "8 bits", "full", "4.4 GB", "0.31 s", "0.76 s"],
   ["4 GB", "8 bits", "full", "3.4 GB", "0.54 s", "1.25 s"],
   ["3 GB", "8 bits", "1/2", "2.5 GB", "0.42 s", "0.94 s"],
@@ -226,34 +240,34 @@ filas_en = [
 titulo = "Blender, MuJoCo e Isaac Sim"
 titulo_en = "Blender, MuJoCo and Isaac Sim"
 texto = """
-Solo se dibuja la Tierra. El satélite, el brazo robótico o el fragmento de basura espacial los dibuja el motor, con fondo transparente, y se componen encima con la misma cámara, el mismo instante y la misma luz.
+El renderizador solo dibuja la Tierra. El satélite, el brazo robótico o el fragmento de basura espacial los dibuja el motor (Blender, MuJoCo o Isaac Sim) con fondo transparente, y se componen sobre la Tierra dibujada con la misma cámara, el mismo instante y la misma luz.
 
-La simulación va fuera: en cada paso envía el estado (instante, posición, velocidad y actitud del objetivo, y la cámara) y el motor dibuja ese estado, así que sirve en bucle cerrado.
+La dinámica y el control se simulan fuera. En cada paso, la simulación envía el estado (instante; posición, velocidad y actitud del objeto; pose de la cámara) y recibe la imagen de ese estado, con la que puede decidir el paso siguiente: bucle cerrado.
 """
 texto_en = """
-Only the Earth is rendered. The satellite, the robot arm or the debris fragment is rendered by the engine, with a transparent background, and composed on top with the same camera, instant and light.
+The renderer draws only the Earth. The satellite, the robot arm or the debris fragment is rendered by the engine (Blender, MuJoCo or Isaac Sim) with a transparent background, and composed over the Earth rendered with the same camera, instant and light.
 
-The simulation runs outside: at every step it sends the state (the instant, the target's position, velocity and attitude, and the camera) and the engine renders that state, so it works in closed loop.
+Dynamics and control are simulated outside. At every step the simulation sends the state (instant; the object's position, velocity and attitude; the camera pose) and gets back the image of that state, with which it can decide the next step: closed loop.
 """
 figuras = [
-  {imagen = "img/orbital-earth-jason3.jpg", pie = "Un modelo del satélite Jason-3 renderizado en Blender (Cycles) y compuesto sobre la Tierra, iluminado también por la luz que esta refleja.", pie_en = "A model of the Jason-3 satellite rendered in Blender (Cycles) and composed over the Earth, lit also by the light the Earth reflects."},
-  {imagen = "img/orbital-earth-mujoco.jpg", pie = "Un satélite que da tumbos, simulado en MuJoCo y visto desde el vehículo que se le acerca.", pie_en = "A tumbling satellite simulated in MuJoCo, seen from the chaser closing in on it."},
+  {imagen = "img/orbital-earth-jason3.jpg", pie = "Un modelo del satélite Jason-3 renderizado en Blender (Cycles) y compuesto sobre la Tierra, iluminado por el Sol y por la luz solar que refleja la Tierra.", pie_en = "A model of the Jason-3 satellite rendered in Blender (Cycles) and composed over the Earth, lit by the Sun and by the sunlight the Earth reflects."},
+  {imagen = "img/orbital-earth-mujoco.jpg", pie = "Un satélite en rotación libre, simulado en MuJoCo y visto desde el vehículo que se le aproxima.", pie_en = "A tumbling satellite simulated in MuJoCo, seen from the chaser closing in on it."},
 ]
 
 [proyectos.secciones.tabla]
 cabecera = ["", "Blender (Cycles)", "MuJoCo", "Isaac Sim (RTX)"]
 cabecera_en = ["", "Blender (Cycles)", "MuJoCo", "Isaac Sim (RTX)"]
 filas = [
-  ["Modelos", "glTF, OBJ, FBX, STL, USD, Alembic, .blend", "MJCF, OBJ, STL", "USD"],
-  ["Luz de la Tierra", "Sombreador del mundo, ±0,4 %", "7 luces y ambiente, 8 % en el peor panel", "Luz de cúpula, ±2,5 %"],
-  ["Salida", "EXR lineal en coma flotante", "8 bits lineal y profundidad", "Coma flotante de media precisión"],
-  ["Tiempo por paso, 720p / 1080p", "0,30 / 0,42 s", "0,40 / 0,83 s", "0,35 / 0,54 s"],
+  ["Formatos del modelo 3D", "glTF, OBJ, FBX, STL, USD, Alembic, .blend", "MJCF, OBJ, STL", "USD"],
+  ["Luz reflejada por la Tierra: cómo se pone y desviación", "Mapa de entorno; 0,4 %", "7 luces direccionales y una ambiente ajustadas al mapa; 8 % en el peor panel", "Mapa de entorno; 2,5 % (8–14 % al atardecer)"],
+  ["Salida", "EXR lineal en coma flotante", "8 bits lineal y mapa de profundidad", "Coma flotante de 16 bits"],
+  ["Tiempo por paso con la Tierra compuesta, 720p / 1080p (RTX 5080)", "0,30 / 0,42 s", "0,40 / 0,83 s", "0,35 / 0,54 s"],
 ]
 filas_en = [
-  ["Assets", "glTF, OBJ, FBX, STL, USD, Alembic, .blend", "MJCF, OBJ, STL", "USD"],
-  ["Earthshine", "World shader, ±0.4 %", "7 lights and ambient, 8 % on the worst panel", "Dome light, ±2.5 %"],
-  ["Output", "Linear float EXR", "8-bit linear and depth", "Half float"],
-  ["Time per step, 720p / 1080p", "0.30 / 0.42 s", "0.40 / 0.83 s", "0.35 / 0.54 s"],
+  ["3D model formats", "glTF, OBJ, FBX, STL, USD, Alembic, .blend", "MJCF, OBJ, STL", "USD"],
+  ["Light reflected by the Earth: how it is set and deviation", "Environment map; 0.4 %", "7 directional lights and an ambient one fitted to the map; 8 % on the worst panel", "Environment map; 2.5 % (8–14 % at sunset)"],
+  ["Output", "Linear float EXR", "8-bit linear and depth map", "16-bit float"],
+  ["Time per step with the Earth composed, 720p / 1080p (RTX 5080)", "0.30 / 0.42 s", "0.40 / 0.83 s", "0.35 / 0.54 s"],
 ]
 
 # ---------------------------------------------------------------- ponencias (sección «Ponencias»; con vídeos, cambia titulo_videos)
