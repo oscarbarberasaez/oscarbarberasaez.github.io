@@ -95,14 +95,14 @@ texto_en = "the Earth alone at 256 × 256 with a moving camera (RTX 5080)"
 titulo = "Modelo físico"
 titulo_en = "Physical model"
 texto = """
-El rayo de cada píxel se traza contra el elipsoide WGS84 y recoge cuatro cosas: la luz de la superficie sin nubes, la de las nubes como volumen, la de un velo de cirros y la que dispersa el aire que hay entre la cámara y todo ello.
+Por cada píxel de la imagen se lanza un rayo desde la cámara hacia la Tierra (elipsoide WGS84). El color del píxel es la suma de cuatro aportaciones: el suelo o el mar, las nubes, los cirros altos y el aire, que dispersa luz y atenúa lo que tiene detrás.
 
-La radiancia sale lineal y referida al Sol del motor de render: la unidad es lo que vale en él un panel blanco mate de cara al Sol. Así, la Tierra y el objeto que se pone delante comparten exposición sin ajuste a mano.
+El brillo de la imagen está en la misma escala que usa para el Sol el motor que dibuja el satélite. Por eso la Tierra y el satélite que se pone delante quedan igual de expuestos sin ajustar nada a mano.
 """
 texto_en = """
-Each pixel's ray is traced against the WGS84 ellipsoid and gathers four things: the light of the cloud-free surface, that of the clouds as a volume, that of a cirrus veil and the light scattered by the air between the camera and all of them.
+For each pixel of the image a ray is cast from the camera towards the Earth (WGS84 ellipsoid). The pixel's colour is the sum of four contributions: the ground or the sea, the clouds, the high cirrus and the air, which scatters light and dims what lies behind it.
 
-The radiance is linear and referred to the render engine's Sun: the unit is what a matte white panel facing the Sun reads there. So the Earth and the object placed in front of it share one exposure with no manual matching.
+The brightness of the image is on the same scale the engine that renders the satellite uses for the Sun. That is why the Earth and the satellite placed in front of it come out equally exposed with nothing to match by hand.
 """
 
 [proyectos.secciones.tabla]
