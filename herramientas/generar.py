@@ -701,8 +701,23 @@ def pagina(p: Pub, perfil: dict, lang: str, sitio: Sitio, err: Errores) -> str:
 
 # ---------------------------------------------------------------- página de un proyecto
 
+def figuras_de(it: dict) -> list[dict]:
+    """Todas las figuras de un proyecto, en el orden en que salen: las suyas y las de sus secciones."""
+    return list(it.get("figuras", [])) + [f for sec in it.get("secciones", []) for f in sec.get("figuras", [])]
+
+
+def tabla_html(tb: dict, lang: str, err: Errores, donde: str) -> str:
+    """Tabla de datos: la primera columna nombra la fila; las celdas admiten *cursiva*."""
+    cab = "".join(f'<th scope="col">{cursivas(c)}</th>' for c in tr(tb, "cabecera", lang, err, donde))
+    filas = "".join('<tr>' + "".join(f'<th scope="row">{cursivas(c)}</th>' if i == 0 else f"<td>{cursivas(c)}</td>"
+                                     for i, c in enumerate(fila)) + "</tr>"
+                    for fila in tr(tb, "filas", lang, err, donde))
+    return f'<div class="tabla"><table><thead><tr>{cab}</tr></thead><tbody>{filas}</tbody></table></div>'
+
+
 def pagina_proyecto(it: dict, perfil: dict, lang: str, sitio: Sitio, err: Errores) -> str:
-    """Página propia de un proyecto de perfil.toml que lleva «clave»: qué es, figuras, ficha y enlaces."""
+    """Página propia de un proyecto de perfil.toml que lleva «clave»: título y ficha, figura principal,
+    cifras, texto, galería y secciones numeradas con texto, tabla y figuras."""
     t = T[lang]
     clave = it["clave"]
     donde = f"perfil.toml proyecto {clave}"
@@ -721,36 +736,58 @@ def pagina_proyecto(it: dict, perfil: dict, lang: str, sitio: Sitio, err: Errore
     bot = "".join(f'<a{chr(32) + "class=" + chr(34) + "pdf" + chr(34) if i == 0 else ""} '
                   f'href="{e(relativa(tr(x, "url", lang), raiz))}">{e(tr(x, "texto", lang, err, donde))}</a>'
                   for i, x in enumerate(it.get("enlaces", [])))
-    bot = f'    <div class="botones">{bot}</div>\n' if bot else ""
-    s.append(f'<main class="art proy">\n  <div class="cabeza">\n    <div class="tipo">{e(tipo)}</div>\n    <h1>{e(titulo)}</h1>\n'
-             f'    <p class="entradilla">{cursivas(frase)}</p>\n{bot}  </div>\n  <div class="cuerpo">\n')
+    bot = f'      <div class="botones">{bot}</div>\n' if bot else ""
+    datos_html = "".join(f'<div class="dato"><b>{e(tr(d, "nombre", lang, err, donde))}</b>{e(tr(d, "valor", lang))}</div>'
+                         for d in it.get("datos", []))
+    ficha = f'    <div class="ficha" aria-label="{t["ficha"]}">{datos_html}</div>\n' if datos_html else ""
+    s.append(f'<main class="art proy">\n  <div class="cabeza{"" if ficha else " sola"}">\n    <div>\n      <div class="tipo">{e(tipo)}</div>\n'
+             f'      <h1>{e(titulo)}</h1>\n      <p class="entradilla">{cursivas(frase)}</p>\n{bot}    </div>\n{ficha}  </div>\n')
 
-    def figura(n: int, f: dict) -> str:
+    orden = {id(f): n for n, f in enumerate(figuras_de(it), start=1)}   # la numeración recorre toda la página
+
+    def figura(f: dict, clase: str = "") -> str:
+        n = orden[id(f)]
         pie_fig = tr(f, "pie", lang, err, f"{donde}, figura {n}")
         cap = f"<figcaption><b>Fig. {n}</b>{cursivas(pie_fig)}</figcaption>" if pie_fig else ""
         perezosa = ' loading="lazy"' if n > 1 else ""
-        return (f'    <figure><img src="{raiz}img/{e(Path(f["imagen"]).name)}" alt="{e(pie_fig.replace("*", ""))}"'
+        cl = f' class="{clase}"' if clase else ""
+        return (f'  <figure{cl}><img src="{raiz}img/{e(Path(f["imagen"]).name)}" alt="{e(pie_fig.replace("*", ""))}"'
                 f'{perezosa}>{cap}</figure>\n')
+
+    def galeria(figs: list[dict]) -> str:
+        if not figs:
+            return ""
+        return f'  <div class="galeria g{min(len(figs), 3) if len(figs) != 4 else 2}">\n' + "".join(figura(f) for f in figs) + "  </div>\n"
+
+    def parrafos(texto: str) -> str:
+        return "".join(f'<p>{cursivas(" ".join(p.split()))}</p>' for p in re.split(r"\n\s*\n", texto.strip()) if p.strip())
 
     figuras = it.get("figuras", [])
     if figuras:
-        s.append(figura(1, figuras[0]))
-    for parrafo in re.split(r"\n\s*\n", tr(it, "texto", lang, err, donde).strip()):
-        if parrafo.strip():
-            s.append(f'    <p class="abstract">{cursivas(" ".join(parrafo.split()))}</p>\n')
-    for n, f in enumerate(figuras[1:], start=2):
-        s.append(figura(n, f))
-    datos_html = "".join(f'<div class="dato"><b>{e(tr(d, "nombre", lang, err, donde))}</b>{e(tr(d, "valor", lang))}</div>'
-                         for d in it.get("datos", []))
-    s.append("  </div>\n" + (f'  <aside>\n    <h2>{t["ficha"]}</h2>\n    {datos_html}\n  </aside>\n' if datos_html else "")
-             + "</main>\n")
-    s.append(pie(perfil, lang, err) + "</div>\n</body>\n</html>\n")
+        s.append(figura(figuras[0], "principal"))
+    cifras = "".join(f'<div class="cifra"><b>{e(tr(c, "valor", lang))}</b><span>{cursivas(tr(c, "texto", lang, err, donde))}</span></div>'
+                     for c in it.get("cifras", []))
+    if cifras:
+        s.append(f'  <div class="cifras">{cifras}</div>\n')
+    texto = tr(it, "texto", lang, err, donde) if it.get("texto") else ""
+    if texto:
+        s.append(f'  <div class="texto">{parrafos(texto)}</div>\n')
+    s.append(galeria(figuras[1:]))
+    for n, sec in enumerate(it.get("secciones", []), start=1):
+        aqui_sec = f"{donde}, sección {n}"
+        txt = tr(sec, "texto", lang, err, aqui_sec) if sec.get("texto") else ""
+        txt = f'<div class="texto">{parrafos(txt)}</div>' if txt else ""
+        tabla = tabla_html(sec["tabla"], lang, err, aqui_sec) if sec.get("tabla") else ""
+        cuerpo = f'  <div class="bloque{" doble" if txt and tabla else ""}">{txt}{tabla}</div>\n' if txt or tabla else ""
+        s.append(f'<section>\n  <div class="cab-sec"><h2><span class="n">{n:02d}</span>{e(tr(sec, "titulo", lang, err, aqui_sec))}</h2></div>\n'
+                 f'{cuerpo}{galeria(sec.get("figuras", []))}</section>\n')
+    s.append("</main>\n" + pie(perfil, lang, err) + "</div>\n</body>\n</html>\n")
     return "".join(s)
 
 
 def imagenes_de(it: dict) -> list[str]:
     """La imagen de la tarjeta y, en un proyecto con página, las de sus figuras."""
-    return ([it["imagen"]] if it.get("imagen") else []) + [f["imagen"] for f in it.get("figuras", []) if f.get("imagen")]
+    return ([it["imagen"]] if it.get("imagen") else []) + [f["imagen"] for f in figuras_de(it) if f.get("imagen")]
 
 
 def script_articulo(lang: str) -> str:
@@ -791,7 +828,7 @@ def generar(datos: Path, salida: Path, local: bool = False) -> Errores:
     for it in perfil.get("proyectos", []):
         clave = it.get("clave")
         if not clave:   # sin clave no tiene página propia
-            if it.get("texto") or it.get("figuras") or it.get("datos"):
+            if any(it.get(k) for k in ("texto", "figuras", "datos", "cifras", "secciones")):
                 err.fallo(f"perfil.toml: el proyecto «{it.get('titulo')}» tiene texto, figuras o datos pero no clave "
                           "(la URL de su página)")
             continue
@@ -801,11 +838,26 @@ def generar(datos: Path, salida: Path, local: bool = False) -> Errores:
         if clave in claves_proy:
             err.fallo(f"perfil.toml: la clave de proyecto «{clave}» está repetida")
         claves_proy.add(clave)
-        if not it.get("titulo") or not it.get("texto"):
+        if not it.get("titulo") or not (it.get("texto") or it.get("secciones")):
             err.fallo(f"perfil.toml: al proyecto «{clave}» le falta titulo o texto (lo que cuenta su página)")
-        for f in it.get("figuras", []):
+        for f in figuras_de(it):
             if not f.get("imagen") or not (datos / f["imagen"]).is_file():
                 err.fallo(f"perfil.toml: no existe la figura {f.get('imagen')} (proyecto {clave})")
+        for n, sec in enumerate(it.get("secciones", []), start=1):
+            if not sec.get("titulo"):
+                err.fallo(f"perfil.toml: a la sección {n} del proyecto «{clave}» le falta titulo")
+            tb = sec.get("tabla")
+            if tb is None:
+                continue
+            ancho = len(tb.get("cabecera", []))
+            for campo in ("filas", "filas_en"):
+                if campo in tb and any(len(fila) != ancho for fila in tb[campo]):
+                    err.fallo(f"perfil.toml: en la tabla de la sección {n} del proyecto «{clave}», todas las filas de "
+                              f"{campo} deben tener {ancho} celdas, como la cabecera")
+            if not ancho or not tb.get("filas") or len(tb.get("cabecera_en", tb["cabecera"])) != ancho \
+                    or len(tb.get("filas_en", tb["filas"])) != len(tb["filas"]):
+                err.fallo(f"perfil.toml: la tabla de la sección {n} del proyecto «{clave}» necesita cabecera y filas, "
+                          "y su versión inglesa, las mismas filas y columnas")
     for cv in sorted({tr(perfil, "cv", l) for l in IDIOMAS} - {""}):
         if not (datos / cv).is_file():
             err.fallo(f"perfil.toml: no existe el CV {cv}")

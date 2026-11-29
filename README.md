@@ -35,12 +35,14 @@ Cada `[[proyectos]]` de `perfil.toml` es una tarjeta de la sección «Proyectos�
 |---|---|
 | `clave` | La URL de la página (letras, números, `-` y `_`) |
 | `tipo` | La etiqueta roja sobre el título, p. ej. «Código abierto» (por defecto, «Proyecto») |
-| `texto` | La explicación; los párrafos se separan con una línea en blanco y admiten *cursiva* |
-| `figuras` | Lista de `{imagen, pie}`; salen numeradas, la primera sobre el texto |
-| `datos` | Lista de `{nombre, valor}` para la ficha lateral (licencia, lenguaje…) |
 | `enlaces` | Los botones de la página (el primero, en rojo) y los enlaces de la tarjeta |
+| `datos` | Lista de `{nombre, valor}` para la ficha, a la derecha del título (licencia, lenguaje…) |
+| `figuras` | Lista de `{imagen, pie}`: la primera, a todo el ancho; las demás, en galería |
+| `[[proyectos.cifras]]` | Cifras grandes en rojo: `valor` y `texto` (qué mide) |
+| `texto` | Una explicación breve; los párrafos se separan con una línea en blanco y admiten *cursiva* |
+| `[[proyectos.secciones]]` | Secciones numeradas: `titulo`, `texto`, `figuras` y una `[proyectos.secciones.tabla]` con `cabecera` y `filas` |
 
-Cada texto lleva su versión inglesa en `<campo>_en`. El generador **para** si una clave se repite o no vale para una URL, si falta el título o el texto, o si una figura no existe. Ejemplo completo en `herramientas/ejemplo/perfil.toml`.
+Las figuras se numeran de corrido en toda la página. Cada texto lleva su versión inglesa en `<campo>_en` (también `cabecera_en` y `filas_en`, con las mismas filas y columnas). El generador **para** si una clave se repite o no vale para una URL, si faltan el título o el contenido (un texto o una sección), si una figura no existe o si una tabla tiene filas de distinto ancho que su cabecera. Ejemplo completo en `herramientas/ejemplo/perfil.toml`.
 
 ## Lo que sale
 

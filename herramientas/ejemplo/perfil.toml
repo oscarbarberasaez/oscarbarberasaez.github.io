@@ -33,8 +33,10 @@ url = "https://github.com/"
 detalle = "@usuario"
 
 # Un proyecto con «clave» tiene página propia (proyectos/<clave>/): el título y la imagen de la tarjeta
-# llevan a ella. La página muestra la frase, el texto (párrafos separados por una línea en blanco),
-# las figuras numeradas, la ficha (datos) y los enlaces como botones. Sin clave, solo sale la tarjeta.
+# llevan a ella. La página muestra, por este orden: título, frase, enlaces (botones) y ficha (datos);
+# la primera figura a todo el ancho; las cifras; el texto; el resto de figuras en galería; y las
+# secciones numeradas, cada una con texto, tabla y figuras. Todo salvo clave, titulo y un texto o una
+# sección es opcional. Sin clave, solo sale la tarjeta.
 [[proyectos]]
 clave = "nombre-del-proyecto"
 titulo = "Nombre del proyecto"
@@ -63,6 +65,36 @@ datos = [
   {nombre = "Licencia", nombre_en = "License", valor = "Apache-2.0"},
   {nombre = "Lenguaje", nombre_en = "Language", valor = "Python"},
 ]
+
+[[proyectos.cifras]]
+valor = "0,26 s"
+valor_en = "0.26 s"
+texto = "lo que mide la cifra"
+texto_en = "what the figure measures"
+
+[[proyectos.cifras]]
+valor = "490 m"
+texto = "otra cifra clave"
+texto_en = "another key figure"
+
+[[proyectos.secciones]]
+titulo = "Resultados"
+titulo_en = "Results"
+texto = "Qué se midió y cómo leer la tabla."
+texto_en = "What was measured and how to read the table."
+figuras = [{imagen = "img/proyecto2.png", pie = "Una figura de la sección.", pie_en = "A figure of the section."}]
+
+[proyectos.secciones.tabla]
+cabecera = ["Caso", "Memoria", "Tiempo"]
+cabecera_en = ["Case", "Memory", "Time"]
+filas = [["Completo", "5,9 GB", "0,26 s"], ["Reducido", "2,0 GB", "0,45 s"]]
+filas_en = [["Full", "5.9 GB", "0.26 s"], ["Reduced", "2.0 GB", "0.45 s"]]
+
+[[proyectos.secciones]]
+titulo = "Una sección solo con texto"
+titulo_en = "A section with text only"
+texto = "Las secciones se numeran solas."
+texto_en = "Sections number themselves."
 
 [[proyectos]]
 titulo = "Simulador propio"
