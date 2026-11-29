@@ -174,7 +174,7 @@ def test_todos_los_enlaces_internos_existen(sitio):
 
 def test_sitemap_y_robots(sitio):
     mapa = (sitio / "sitemap.xml").read_text(encoding="utf-8")
-    assert mapa.count("<loc>") == 2 * (1 + len(entradas()))
+    assert mapa.count("<loc>") == 2 * (1 + len(entradas()) + 1)   # portada, trabajos y el proyecto con página
     assert "Sitemap: https://ejemplo.github.io/sitemap.xml" in (sitio / "robots.txt").read_text(encoding="utf-8")
     assert (sitio / ".nojekyll").exists()
 
@@ -407,3 +407,55 @@ def test_tema_oscuro_segun_el_sistema(sitio):
     cuerpo = _re.sub(r":root\{.*?\}", "", css, flags=_re.S)
     assert not _re.findall(r"#[0-9a-fA-F]{3,6}", cuerpo)
     assert '<meta name="color-scheme" content="light dark">' in (sitio / "index.html").read_text(encoding="utf-8")
+
+
+def perfil_con(tmp_path, cambiar):
+    d = copia(tmp_path)
+    t = (d / "perfil.toml").read_text(encoding="utf-8")
+    nuevo = cambiar(t)
+    assert nuevo != t
+    (d / "perfil.toml").write_text(nuevo, encoding="utf-8")
+    return d
+
+
+def test_proyecto_con_pagina_propia(sitio):
+    """Con «clave», la tarjeta lleva a una página del proyecto en cada idioma, y esta al repositorio."""
+    for portada, pag, volver in ((sitio / "index.html", sitio / "proyectos/nombre-del-proyecto/index.html", "Todos los proyectos"),
+                                 (sitio / "en/index.html", sitio / "en/projects/nombre-del-proyecto/index.html", "All projects")):
+        html = portada.read_text(encoding="utf-8")
+        carpeta = pag.parent.relative_to(sitio).as_posix() + "/"
+        assert len(re.findall(rf'href="(?:\.\./)*{carpeta}"', html)) == 2   # la imagen y el título
+        assert "Simulador propio</h4>" in html or "In-house simulator</h4>" in html   # sin clave, sin enlace
+        p = pag.read_text(encoding="utf-8")
+        assert volver in p and '#proyectos"' in p
+        assert p.count("<figure>") == 2 and "<b>Fig. 1</b>" in p and "<b>Fig. 2</b>" in p
+        assert p.count('<p class="abstract">') == 2 and "<em>" in p
+        assert p.count('<div class="dato">') == 2 and "Apache-2.0" in p
+        assert '<div class="botones"><a class="pdf" href="#">' in p
+        assert "citation_title" not in p                        # no es un artículo
+        for ref in analizar(pag).refs:                          # sus imágenes y la hoja de estilo existen
+            if not re.match(r"(https?:|mailto:|#)", ref) and not ref.split("#")[0].endswith("/"):
+                assert (pag.parent / ref).resolve().is_file(), ref
+    es = (sitio / "proyectos/nombre-del-proyecto/index.html").read_text(encoding="utf-8")
+    en = (sitio / "en/projects/nombre-del-proyecto/index.html").read_text(encoding="utf-8")
+    assert "Código abierto" in es and "Open source" in en and "First paragraph" in en and "Primer párrafo" in es
+    assert 'hreflang="en" href="https://ejemplo.github.io/en/projects/nombre-del-proyecto/"' in es
+    mapa = (sitio / "sitemap.xml").read_text(encoding="utf-8")
+    assert "/proyectos/nombre-del-proyecto/" in mapa and "/en/projects/nombre-del-proyecto/" in mapa
+    assert not (sitio / "proyectos/simulador-propio").exists()
+    assert len(list((sitio / "proyectos").iterdir())) == 1
+
+
+def test_proyecto_mal_definido_para(tmp_path):
+    casos = [
+        (lambda t: t.replace('clave = "nombre-del-proyecto"', 'clave = "con espacios"'), "solo puede tener letras"),
+        (lambda t: t.replace("img/proyecto2.png\", pie", "img/no-existe.png\", pie"), "no existe la figura"),
+        (lambda t: t.replace('titulo = "Simulador propio"', 'titulo = "Simulador propio"\nclave = "nombre-del-proyecto"\ntexto = "x"'),
+         "repetida"),
+        (lambda t: t.replace('titulo = "Simulador propio"', 'titulo = "Simulador propio"\ntexto = "x"'), "pero no clave"),
+        (lambda t: t.replace('titulo = "Simulador propio"', 'titulo = "Simulador propio"\nclave = "simulador"'), "le falta titulo o texto"),
+    ]
+    for i, (cambiar, mensaje) in enumerate(casos):
+        base = tmp_path / str(i)
+        base.mkdir()
+        falla_con(base, perfil_con(base, cambiar), mensaje)

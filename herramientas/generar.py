@@ -192,6 +192,7 @@ def revisar_pdf(ruta: Path, clave: str, err: Errores) -> None:
 
 IDIOMAS = ("es", "en")
 CARPETA_PUBS = {"es": "publicaciones", "en": "publications"}
+CARPETA_PROY = {"es": "proyectos", "en": "projects"}
 MESES_LARGOS = {
     "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
            "noviembre", "diciembre"],
@@ -206,7 +207,8 @@ T = {
         "actualizado": "Actualizado", "resumen": "Resumen",
         "resumen_trad": "Resumen (traducción; el original está en inglés)", "citar": "Cómo citarlo",
         "copiar": "Copiar BibTeX", "copiado": "Copiado", "bib_copiado": "BibTeX copiado", "descargar": "Descargar .bib",
-        "version": "Versión", "licencia": "Licencia", "volver": "← Todas las publicaciones", "fig": "Figura principal del trabajo",
+        "version": "Versión", "licencia": "Licencia", "volver": "← Todas las publicaciones",
+        "volver_proy": "← Todos los proyectos", "ficha": "Ficha", "fig": "Figura principal del trabajo",
         "trayectoria": "Trayectoria", "formacion": "Formación", "equipos": "Equipos universitarios",
         "idiomas": "Idiomas", "actualidad": "actualidad",
         "otro_idioma": "English", "y": "y", "pags": "págs.", "codigo": "Código", "video": "Vídeo", "proyecto": "Proyecto",
@@ -223,7 +225,8 @@ T = {
         "actualizado": "Updated", "resumen": "Abstract",
         "resumen_trad": "Abstract (translation; the original is in Spanish)", "citar": "How to cite",
         "copiar": "Copy BibTeX", "copiado": "Copied", "bib_copiado": "BibTeX copied", "descargar": "Download .bib",
-        "version": "Version", "licencia": "License", "volver": "← All publications", "fig": "Main figure of the work",
+        "version": "Version", "licencia": "License", "volver": "← All publications",
+        "volver_proy": "← All projects", "ficha": "At a glance", "fig": "Main figure of the work",
         "trayectoria": "Background", "formacion": "Education", "equipos": "Student teams",
         "idiomas": "Languages", "actualidad": "present",
         "otro_idioma": "Español", "y": "&", "pags": "pp.", "codigo": "Code", "video": "Video", "proyecto": "Project",
@@ -251,6 +254,9 @@ class Sitio:
 
     def pub(self, lang: str, clave: str) -> str:
         return f"{self.prefijo(lang)}{CARPETA_PUBS[lang]}/{clave}/"
+
+    def proy(self, lang: str, clave: str) -> str:
+        return f"{self.prefijo(lang)}{CARPETA_PROY[lang]}/{clave}/"
 
     def rel(self, desde: str, hasta: str) -> str:
         """Enlace relativo entre dos rutas de carpeta del sitio (terminan en / o son '')."""
@@ -480,12 +486,18 @@ def portada(perfil: dict, pubs: list[Pub], lang: str, sitio: Sitio, err: Errores
         s.append(f'<section id="{clave_sec}">\n  <div class="cab-sec"><h2><span class="n">{n:02d}</span>{titulo_sec}</h2></div>\n  <div class="filas">\n')
         for i, it in enumerate(perfil[clave_sec]):
             donde = f"perfil.toml {clave_sec}[{i}]"
-            img = (f'<div class="mini"><img src="{raiz}img/{e(Path(it["imagen"]).name)}" alt="" loading="lazy"></div>'
-                   if it.get("imagen") else "")
+            titulo = e(tr(it, "titulo", lang, err, donde))
+            img = f'<img src="{raiz}img/{e(Path(it["imagen"]).name)}" alt="" loading="lazy">' if it.get("imagen") else ""
+            if clave_sec == "proyectos" and it.get("clave"):   # tiene página propia
+                ir = e(sitio.rel(aqui, sitio.proy(lang, it["clave"])))
+                img = f'<a class="mini" href="{ir}" tabindex="-1" aria-hidden="true">{img}</a>' if img else ""
+                titulo = f'<a href="{ir}">{titulo}</a>'
+            elif img:
+                img = f'<div class="mini">{img}</div>'
             enl = "".join(f'<a href="{e(relativa(tr(x, "url", lang), raiz))}">{e(tr(x, "texto", lang, err, donde))}</a>'
                           for x in it.get("enlaces", []))
             enl = f'<div class="enlaces">{enl}</div>' if enl else ""
-            s.append(f'    <div class="fila">{img}<h4>{e(tr(it, "titulo", lang, err, donde))}</h4>'
+            s.append(f'    <div class="fila">{img}<h4>{titulo}</h4>'
                      f'<p>{cursivas(tr(it, "frase", lang, err, donde))}</p>{enl}</div>\n')
         s.append("  </div>\n</section>\n")
     s.append("</main>\n" + pie(perfil, lang, err) + "</div>\n" + script_portada(lang) + "</body>\n</html>\n")
@@ -687,6 +699,60 @@ def pagina(p: Pub, perfil: dict, lang: str, sitio: Sitio, err: Errores) -> str:
     return "".join(s)
 
 
+# ---------------------------------------------------------------- página de un proyecto
+
+def pagina_proyecto(it: dict, perfil: dict, lang: str, sitio: Sitio, err: Errores) -> str:
+    """Página propia de un proyecto de perfil.toml que lleva «clave»: qué es, figuras, ficha y enlaces."""
+    t = T[lang]
+    clave = it["clave"]
+    donde = f"perfil.toml proyecto {clave}"
+    aqui = sitio.proy(lang, clave)
+    raiz = sitio.rel(aqui, "")
+    otro = "en" if lang == "es" else "es"
+    titulo = tr(it, "titulo", lang, err, donde)
+    frase = tr(it, "frase", lang, err, donde)
+    extra = f'<link rel="canonical" href="{e(sitio.absoluta(aqui))}">\n' if sitio.url_base else ""
+    extra += alternas(sitio, {l: sitio.proy(l, clave) for l in IDIOMAS})
+    s = [cabeza(lang, f"{titulo} · {perfil['nombre']}", raiz, extra, frase.replace("*", ""), sitio.absoluta(aqui))]
+    s.append(f'<header>\n  <a class="nombre" href="{sitio.rel(aqui, sitio.portada(lang))}">{e(perfil["nombre"])}<i class="q"></i></a>\n'
+             f'  <nav><a class="volver" href="{sitio.rel(aqui, sitio.portada(lang))}#proyectos">{t["volver_proy"]}</a>'
+             f'{cambio_idioma(lang, sitio.rel(aqui, sitio.proy(otro, clave)))}</nav>\n</header>\n')
+    tipo = tr(it, "tipo", lang, err, donde) or t["proyecto"]
+    bot = "".join(f'<a{chr(32) + "class=" + chr(34) + "pdf" + chr(34) if i == 0 else ""} '
+                  f'href="{e(relativa(tr(x, "url", lang), raiz))}">{e(tr(x, "texto", lang, err, donde))}</a>'
+                  for i, x in enumerate(it.get("enlaces", [])))
+    bot = f'    <div class="botones">{bot}</div>\n' if bot else ""
+    s.append(f'<main class="art proy">\n  <div class="cabeza">\n    <div class="tipo">{e(tipo)}</div>\n    <h1>{e(titulo)}</h1>\n'
+             f'    <p class="entradilla">{cursivas(frase)}</p>\n{bot}  </div>\n  <div class="cuerpo">\n')
+
+    def figura(n: int, f: dict) -> str:
+        pie_fig = tr(f, "pie", lang, err, f"{donde}, figura {n}")
+        cap = f"<figcaption><b>Fig. {n}</b>{cursivas(pie_fig)}</figcaption>" if pie_fig else ""
+        perezosa = ' loading="lazy"' if n > 1 else ""
+        return (f'    <figure><img src="{raiz}img/{e(Path(f["imagen"]).name)}" alt="{e(pie_fig.replace("*", ""))}"'
+                f'{perezosa}>{cap}</figure>\n')
+
+    figuras = it.get("figuras", [])
+    if figuras:
+        s.append(figura(1, figuras[0]))
+    for parrafo in re.split(r"\n\s*\n", tr(it, "texto", lang, err, donde).strip()):
+        if parrafo.strip():
+            s.append(f'    <p class="abstract">{cursivas(" ".join(parrafo.split()))}</p>\n')
+    for n, f in enumerate(figuras[1:], start=2):
+        s.append(figura(n, f))
+    datos_html = "".join(f'<div class="dato"><b>{e(tr(d, "nombre", lang, err, donde))}</b>{e(tr(d, "valor", lang))}</div>'
+                         for d in it.get("datos", []))
+    s.append("  </div>\n" + (f'  <aside>\n    <h2>{t["ficha"]}</h2>\n    {datos_html}\n  </aside>\n' if datos_html else "")
+             + "</main>\n")
+    s.append(pie(perfil, lang, err) + "</div>\n</body>\n</html>\n")
+    return "".join(s)
+
+
+def imagenes_de(it: dict) -> list[str]:
+    """La imagen de la tarjeta y, en un proyecto con página, las de sus figuras."""
+    return ([it["imagen"]] if it.get("imagen") else []) + [f["imagen"] for f in it.get("figuras", []) if f.get("imagen")]
+
+
 def script_articulo(lang: str) -> str:
     return """<script>
 document.getElementById('copiar').addEventListener('click',function(){
@@ -721,6 +787,25 @@ def generar(datos: Path, salida: Path, local: bool = False) -> Errores:
         for it in perfil.get(sec, []):
             if it.get("imagen") and not (datos / it["imagen"]).is_file():
                 err.fallo(f"perfil.toml: no existe {it['imagen']} ({sec}: {it.get('titulo')})")
+    claves_proy = set()
+    for it in perfil.get("proyectos", []):
+        clave = it.get("clave")
+        if not clave:   # sin clave no tiene página propia
+            if it.get("texto") or it.get("figuras") or it.get("datos"):
+                err.fallo(f"perfil.toml: el proyecto «{it.get('titulo')}» tiene texto, figuras o datos pero no clave "
+                          "(la URL de su página)")
+            continue
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", clave):
+            err.fallo(f"perfil.toml: la clave de proyecto «{clave}» solo puede tener letras, números, - y _ "
+                      "(es la URL de su página)")
+        if clave in claves_proy:
+            err.fallo(f"perfil.toml: la clave de proyecto «{clave}» está repetida")
+        claves_proy.add(clave)
+        if not it.get("titulo") or not it.get("texto"):
+            err.fallo(f"perfil.toml: al proyecto «{clave}» le falta titulo o texto (lo que cuenta su página)")
+        for f in it.get("figuras", []):
+            if not f.get("imagen") or not (datos / f["imagen"]).is_file():
+                err.fallo(f"perfil.toml: no existe la figura {f.get('imagen')} (proyecto {clave})")
     for cv in sorted({tr(perfil, "cv", l) for l in IDIOMAS} - {""}):
         if not (datos / cv).is_file():
             err.fallo(f"perfil.toml: no existe el CV {cv}")
@@ -752,8 +837,8 @@ def generar(datos: Path, salida: Path, local: bool = False) -> Errores:
         shutil.copytree(datos / "material", salida / "material")
     for sec in ("proyectos", "videos"):
         for it in perfil.get(sec, []):
-            if it.get("imagen"):
-                shutil.copy(datos / it["imagen"], salida / "img" / Path(it["imagen"]).name)
+            for img in imagenes_de(it):
+                shutil.copy(datos / img, salida / "img" / Path(img).name)
     for cv in {tr(perfil, "cv", l) for l in IDIOMAS} - {""}:
         shutil.copy(datos / cv, salida / Path(cv).name)
     arch = datos / "archivos"
@@ -772,6 +857,11 @@ def generar(datos: Path, salida: Path, local: bool = False) -> Errores:
                 shutil.copy(arch / p.c("figura"), dp / ("figura" + Path(p.c("figura")).suffix))
             (dp / f"{p.clave}.bib").write_text(bibtex(p) + "\n", encoding="utf-8")
             (dp / "index.html").write_text(pagina(p, perfil, lang, sitio, err), encoding="utf-8")
+        for it in perfil.get("proyectos", []):
+            if it.get("clave"):
+                dp = salida / sitio.proy(lang, it["clave"])
+                dp.mkdir(parents=True)
+                (dp / "index.html").write_text(pagina_proyecto(it, perfil, lang, sitio, err), encoding="utf-8")
     # cada aviso de traducción, una vez
     err.avisos = list(dict.fromkeys(err.avisos))
     if perfil.get("dominio"):  # dominio propio en GitHub Pages
@@ -781,6 +871,8 @@ def generar(datos: Path, salida: Path, local: bool = False) -> Errores:
     if url_base:
         urls = [sitio.absoluta(sitio.portada(l)) for l in IDIOMAS]
         urls += [sitio.absoluta(sitio.pub(l, p.clave)) for p in pubs for l in IDIOMAS]
+        urls += [sitio.absoluta(sitio.proy(l, it["clave"])) for it in perfil.get("proyectos", []) if it.get("clave")
+                 for l in IDIOMAS]
         (salida / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"  <url><loc>{e(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")

@@ -52,12 +52,45 @@ detalle = "@oscarbarberasaez"
 
 # ---------------------------------------------------------------- proyectos (sección «Proyectos»: repositorios y código abierto)
 [[proyectos]]
-titulo = "orbital-earth"
-titulo_en = "orbital-earth"
-frase = "La Tierra vista desde órbita, renderizada en GPU (PyTorch) con base física: las nubes reales de un día (NASA VIIRS), atmósfera con dispersión múltiple y luces de ciudades en el lado nocturno. Se compone detrás de objetos renderizados en Blender, MuJoCo o Isaac Sim. Código abierto (Apache-2.0)."
-frase_en = "A physically based Earth seen from orbit, rendered on the GPU (PyTorch): the real clouds of a chosen day (NASA VIIRS), an atmosphere with multiple scattering and city lights on the night side. Composed behind objects rendered in Blender, MuJoCo or Isaac Sim. Open source (Apache-2.0)."
+clave = "tierra-desde-orbita"
+titulo = "La Tierra desde órbita"
+titulo_en = "The Earth from orbit"
+tipo = "Código abierto"
+tipo_en = "Open source"
+frase = "Un renderizador físico en GPU (PyTorch) de la Tierra vista desde órbita: las nubes reales de un día (NASA VIIRS), atmósfera con dispersión múltiple y luces de ciudades en el lado nocturno. Se compone detrás de objetos renderizados en Blender, MuJoCo o Isaac Sim."
+frase_en = "A physically based GPU renderer (PyTorch) of the Earth seen from orbit: the real clouds of a chosen day (NASA VIIRS), an atmosphere with multiple scattering and city lights on the night side. Composed behind objects rendered in Blender, MuJoCo or Isaac Sim."
 imagen = "img/orbital-earth.jpg"
-enlaces = [{texto = "Código", texto_en = "Code", url = "https://github.com/oscarbarberasaez/orbital-earth"}]
+enlaces = [{texto = "Código en GitHub", texto_en = "Code on GitHub", url = "https://github.com/oscarbarberasaez/orbital-earth"}]
+texto = """
+La cámara de un satélite que se acerca a otro ve casi siempre la Tierra de fondo. *orbital-earth* la dibuja con base física: traza el rayo de cada píxel contra el elipsoide WGS84 en la GPU y trabaja en unidades radiométricas absolutas, ligadas a la luz de la escena, de modo que la Tierra y el objeto que se pone delante comparten una misma exposición.
+
+Las nubes son las de un día concreto, tomadas de las imágenes VIIRS de la NASA y dibujadas como un volumen: se dan sombra entre ellas y sobre el suelo, y muestran su relieve cuando el Sol está bajo. La superficie sale de un mes de días despejados, del Blue Marble y del relieve ETOPO. La atmósfera incluye la dispersión de Rayleigh, los aerosoles y el ozono, con dispersión múltiple, la refracción del Sol bajo, el limbo del crepúsculo y el reflejo del Sol en el mar. En el lado nocturno, iluminado por la Luna, se ven las luces de las ciudades.
+
+Solo dibuja la Tierra. El satélite, el brazo robótico o el fragmento de basura espacial los dibuja el motor que ya se use (Blender, MuJoCo, Isaac Sim o cualquiera que dé una imagen con transparencia y la pose de la cámara) y se componen encima, con la misma cámara, el mismo instante y la misma luz. La simulación va fuera: en cada paso envía el estado y el motor dibuja ese estado, así que sirve también en bucle cerrado.
+
+Una vista de 1920 × 1080 tarda unos 0,26 s en una RTX 5080, y una de 256 × 256, unos 0,04 s, dentro del presupuesto de memoria de GPU que se le dé.
+"""
+texto_en = """
+The camera of a satellite closing in on another almost always sees the Earth behind it. *orbital-earth* renders it on a physical basis: it traces each pixel's ray against the WGS84 ellipsoid on the GPU and works in absolute radiometric units tied to the light of the scene, so the Earth and the object placed in front of it share one exposure.
+
+The clouds are those of a chosen day, taken from NASA VIIRS imagery and drawn as a volume: they shadow each other and the ground, and show their relief when the Sun is low. The surface comes from a month of cloud-free days, the Blue Marble and the ETOPO relief. The atmosphere includes Rayleigh scattering, aerosols and ozone, with multiple scattering, the refraction of a low Sun, the twilight limb and the sun glint on the sea. On the night side, lit by the Moon, the city lights show.
+
+It renders only the Earth. The satellite, the robot arm or the debris fragment is rendered by the engine already in use (Blender, MuJoCo, Isaac Sim or any that gives an image with transparency and the camera pose) and composed on top, with the same camera, instant and light. The simulation runs outside: at every step it sends the state and the engine renders that state, so it also works in closed loop.
+
+A 1920 × 1080 view takes about 0.26 s on an RTX 5080, and a 256 × 256 one about 0.04 s, within the GPU memory budget it is given.
+"""
+figuras = [
+  {imagen = "img/orbital-earth.jpg", pie = "Fotograma de una órbita a 420 km de altura, con las nubes del 22 de septiembre de 2026. El brillo del centro es el reflejo del Sol en el mar.", pie_en = "A frame of an orbit 420 km high, with the clouds of 22 September 2026. The bright patch in the centre is the sun glint on the sea."},
+  {imagen = "img/orbital-earth-blender.jpg", pie = "Un satélite renderizado en Blender (Cycles) y compuesto sobre la Tierra, iluminado también por la luz que esta refleja.", pie_en = "A satellite rendered in Blender (Cycles) and composed over the Earth, lit also by the light the Earth reflects."},
+  {imagen = "img/orbital-earth-noche.jpg", pie = "Noche sobre el norte de África, iluminada por la Luna, con las luces de sus ciudades.", pie_en = "Night over North Africa, lit by the Moon, with its city lights."},
+]
+datos = [
+  {nombre = "Licencia", nombre_en = "License", valor = "Apache-2.0"},
+  {nombre = "Lenguaje", nombre_en = "Language", valor = "Python 3.10+ · PyTorch (CUDA)"},
+  {nombre = "Motores", nombre_en = "Engines", valor = "Blender · MuJoCo · Isaac Sim"},
+  {nombre = "Datos", nombre_en = "Data", valor = "NASA GIBS (VIIRS, Blue Marble) · NOAA ETOPO 2022", valor_en = "NASA GIBS (VIIRS, Blue Marble) · NOAA ETOPO 2022"},
+  {nombre = "Velocidad", nombre_en = "Speed", valor = "1080p en ~0,26 s (RTX 5080)", valor_en = "1080p in ~0.26 s (RTX 5080)"},
+]
 
 # ---------------------------------------------------------------- ponencias (sección «Ponencias»; con vídeos, cambia titulo_videos)
 [[videos]]

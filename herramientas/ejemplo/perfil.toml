@@ -32,13 +32,37 @@ nombre = "GitHub"
 url = "https://github.com/"
 detalle = "@usuario"
 
+# Un proyecto con «clave» tiene página propia (proyectos/<clave>/): el título y la imagen de la tarjeta
+# llevan a ella. La página muestra la frase, el texto (párrafos separados por una línea en blanco),
+# las figuras numeradas, la ficha (datos) y los enlaces como botones. Sin clave, solo sale la tarjeta.
 [[proyectos]]
+clave = "nombre-del-proyecto"
 titulo = "Nombre del proyecto"
 frase = "Una frase con lo que resuelve."
 titulo_en = "Project name"
 frase_en = "One sentence on what it solves."
+tipo = "Código abierto"
+tipo_en = "Open source"
 imagen = "img/proyecto1.png"
-enlaces = [{texto = "Página", texto_en = "Page", url = "#"}, {texto = "Código", texto_en = "Code", url = "#"}]
+enlaces = [{texto = "Código", texto_en = "Code", url = "#"}]
+texto = """
+Primer párrafo: qué es y para qué sirve, con alguna palabra en *cursiva*.
+
+Segundo párrafo: cómo funciona, en pocas líneas.
+"""
+texto_en = """
+First paragraph: what it is and what it is for, with a word in *italics*.
+
+Second paragraph: how it works, in a few lines.
+"""
+figuras = [
+  {imagen = "img/proyecto1.png", pie = "Qué muestra la primera figura.", pie_en = "What the first figure shows."},
+  {imagen = "img/proyecto2.png", pie = "Qué muestra la segunda.", pie_en = "What the second one shows."},
+]
+datos = [
+  {nombre = "Licencia", nombre_en = "License", valor = "Apache-2.0"},
+  {nombre = "Lenguaje", nombre_en = "Language", valor = "Python"},
+]
 
 [[proyectos]]
 titulo = "Simulador propio"

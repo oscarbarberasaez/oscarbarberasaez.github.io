@@ -27,9 +27,25 @@ El generador **para** si falta título, autores o año, si una clave se repite o
 
 Para verlo sin servidor, añade `--local` y abre `sitio/index.html`.
 
+## Añadir un proyecto
+
+Cada `[[proyectos]]` de `perfil.toml` es una tarjeta de la sección «Proyectos»: `titulo`, `frase`, `imagen` (en `img/`) y `enlaces`. Si además lleva `clave`, tiene **página propia** en `proyectos/<clave>/` (`en/projects/<clave>/` en inglés) y el título y la imagen de la tarjeta llevan a ella en lugar de salir de la web. La página se rellena con:
+
+| Campo | Qué es |
+|---|---|
+| `clave` | La URL de la página (letras, números, `-` y `_`) |
+| `tipo` | La etiqueta roja sobre el título, p. ej. «Código abierto» (por defecto, «Proyecto») |
+| `texto` | La explicación; los párrafos se separan con una línea en blanco y admiten *cursiva* |
+| `figuras` | Lista de `{imagen, pie}`; salen numeradas, la primera sobre el texto |
+| `datos` | Lista de `{nombre, valor}` para la ficha lateral (licencia, lenguaje…) |
+| `enlaces` | Los botones de la página (el primero, en rojo) y los enlaces de la tarjeta |
+
+Cada texto lleva su versión inglesa en `<campo>_en`. El generador **para** si una clave se repite o no vale para una URL, si falta el título o el texto, o si una figura no existe. Ejemplo completo en `herramientas/ejemplo/perfil.toml`.
+
 ## Lo que sale
 
 - `index.html`: presentación, perfiles (Scholar, ORCID, GitHub, CV), publicaciones por año con filtro y BibTeX que se copia al pulsar, proyectos y vídeos.
+- `proyectos/<clave>/`: la página de cada proyecto que lleva `clave`.
 - `publicaciones/<clave>/`: `index.html` con las etiquetas `citation_*` y JSON-LD, resumen visible, cita APA y BibTeX; el PDF `<clave>.pdf` en la misma carpeta (como pide Google Scholar); `<clave>.bib`; la miniatura y la figura.
 - `estilo.css` (la marca), `robots.txt`, `sitemap.xml`, `.nojekyll`.
 

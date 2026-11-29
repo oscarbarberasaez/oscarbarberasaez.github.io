@@ -105,6 +105,9 @@ section{margin-top:72px;border-top:8px solid var(--tinta);padding-top:16px}
 .fila h4{margin:0 0 4px;font:800 19px/1.15 var(--estructura);font-stretch:92%;letter-spacing:-.01em}
 .fila p{margin:0;font-size:15.5px;line-height:1.45;color:var(--texto-2)}
 .fila .enlaces{margin-top:8px}
+a.mini{display:block}
+.fila h4 a{text-decoration:none}
+.fila h4 a:hover{color:var(--rojo-texto)}
 
 footer{margin-top:96px;border-top:1px solid var(--tinta);padding:14px 0 48px;display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;font-size:15px;color:var(--gris-texto)}
 footer b{font:700 14px/1.3 var(--estructura);color:var(--tinta)}
@@ -138,6 +141,12 @@ main.art{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0 56
 .dato:first-child{border-top:0}
 .dato b{display:block;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris-texto);margin-bottom:2px}
 
+/* página de un proyecto: la del artículo, con entradilla, figuras numeradas y ficha */
+.entradilla{margin:0;max-width:62ch;font-size:21px;line-height:1.42;color:var(--texto-2);font-variation-settings:"opsz" 28;text-wrap:pretty}
+.proy .cuerpo>figure:first-child{margin-top:6px}
+.proy .abstract{margin:22px 0 0}
+.art figcaption b{font:800 13px/1 var(--estructura);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--rojo-texto);margin-right:8px}
+
 @media (max-width:760px){
   .intro{grid-template-columns:minmax(0,1fr)}
   .intro>p{font-size:22px}
@@ -151,4 +160,5 @@ main.art{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0 56
   main.art{grid-template-columns:minmax(0,1fr)}
   .art h1{font-size:32px}
   .art h1.largo{font-size:26px}
+  .entradilla{font-size:19px}
 }
