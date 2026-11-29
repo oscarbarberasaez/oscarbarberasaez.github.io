@@ -63,7 +63,6 @@ imagen = "img/orbital-earth.jpg"
 enlaces = [{texto = "Código en GitHub", texto_en = "Code on GitHub", url = "https://github.com/oscarbarberasaez/orbital-earth"}]
 figuras = [
   {imagen = "img/orbital-earth.jpg", pie = "Fotograma de una órbita a 420 km de altura y 50° de inclinación, con las nubes del 22 de septiembre de 2026. El brillo del centro es el reflejo del Sol en el mar.", pie_en = "A frame of an orbit 420 km high and inclined 50°, with the clouds of 22 September 2026. The bright patch in the centre is the sun glint on the sea."},
-  {imagen = "img/orbital-earth-pacifico.jpg", pie = "Cúmulos sobre el Pacífico: las nubes son un volumen y se dan sombra entre ellas.", pie_en = "Cumulus over the Pacific: the clouds are a volume and shadow each other."},
   {imagen = "img/orbital-earth-reflejo.jpg", pie = "Reflejo del Sol en el océano Austral (modelo de Cox–Munk).", pie_en = "Sun glint on the Southern Ocean (Cox–Munk model)."},
   {imagen = "img/orbital-earth-atardecer.jpg", pie = "Atardecer sobre el este de Canadá: el relieve de las cimas de las nubes con el Sol bajo.", pie_en = "Dusk over eastern Canada: the relief of the cloud tops under a low Sun."},
   {imagen = "img/orbital-earth-noche.jpg", pie = "Noche sobre el norte de África, iluminada por la Luna, con las luces de sus ciudades.", pie_en = "Night over North Africa, lit by the Moon, with its city lights."},
@@ -238,7 +237,6 @@ The simulation runs outside: at every step it sends the state (the instant, the 
 figuras = [
   {imagen = "img/orbital-earth-blender.jpg", pie = "Un satélite renderizado en Blender (Cycles), iluminado también por la luz que refleja la Tierra.", pie_en = "A satellite rendered in Blender (Cycles), lit also by the light the Earth reflects."},
   {imagen = "img/orbital-earth-mujoco.jpg", pie = "Un satélite que da tumbos, simulado en MuJoCo y visto desde el vehículo que se le acerca.", pie_en = "A tumbling satellite simulated in MuJoCo, seen from the chaser closing in on it."},
-  {imagen = "img/orbital-earth-isaac.jpg", pie = "Un objetivo renderizado en Isaac Sim sobre la Tierra.", pie_en = "A target rendered in Isaac Sim over the Earth."},
 ]
 
 [proyectos.secciones.tabla]
