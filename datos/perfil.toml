@@ -50,6 +50,15 @@ url = "https://github.com/oscarbarberasaez"
 detalle = "@oscarbarberasaez"
 
 
+# ---------------------------------------------------------------- proyectos (sección «Proyectos»: repositorios y código abierto)
+[[proyectos]]
+titulo = "orbital-earth"
+titulo_en = "orbital-earth"
+frase = "La Tierra vista desde órbita, renderizada en GPU (PyTorch) con base física: las nubes reales de un día (NASA VIIRS), atmósfera con dispersión múltiple y luces de ciudades en el lado nocturno. Se compone detrás de objetos renderizados en Blender, MuJoCo o Isaac Sim. Código abierto (Apache-2.0)."
+frase_en = "A physically based Earth seen from orbit, rendered on the GPU (PyTorch): the real clouds of a chosen day (NASA VIIRS), an atmosphere with multiple scattering and city lights on the night side. Composed behind objects rendered in Blender, MuJoCo or Isaac Sim. Open source (Apache-2.0)."
+imagen = "img/orbital-earth.jpg"
+enlaces = [{texto = "Código", texto_en = "Code", url = "https://github.com/oscarbarberasaez/orbital-earth"}]
+
 # ---------------------------------------------------------------- ponencias (sección «Ponencias»; con vídeos, cambia titulo_videos)
 [[videos]]
 titulo = "Resilient power pointing for CubeSats"
