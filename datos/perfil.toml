@@ -59,12 +59,13 @@ tipo = "Código abierto"
 tipo_en = "Open source"
 frase = "Un renderizador físico en GPU (PyTorch) de la Tierra vista desde órbita: las nubes reales de un día (NASA VIIRS), atmósfera con dispersión múltiple y luces de ciudades en el lado nocturno. Se compone detrás de objetos renderizados en Blender, MuJoCo o Isaac Sim."
 frase_en = "A physically based GPU renderer (PyTorch) of the Earth seen from orbit: the real clouds of a chosen day (NASA VIIRS), an atmosphere with multiple scattering and city lights on the night side. Composed behind objects rendered in Blender, MuJoCo or Isaac Sim."
-imagen = "img/orbital-earth.jpg"
+imagen = "img/orbital-earth-jason3.jpg"
 enlaces = [{texto = "Código en GitHub", texto_en = "Code on GitHub", url = "https://github.com/oscarbarberasaez/orbital-earth"}]
 figuras = [
-  {imagen = "img/orbital-earth.jpg", pie = "Fotograma de una órbita a 420 km de altura y 50° de inclinación, con las nubes del 22 de septiembre de 2026. El brillo del centro es el reflejo del Sol en el mar.", pie_en = "A frame of an orbit 420 km high and inclined 50°, with the clouds of 22 September 2026. The bright patch in the centre is the sun glint on the sea."},
-  {imagen = "img/orbital-earth-reflejo.jpg", pie = "Reflejo del Sol en el océano Austral (modelo de Cox–Munk).", pie_en = "Sun glint on the Southern Ocean (Cox–Munk model)."},
-  {imagen = "img/orbital-earth-atardecer.jpg", pie = "Atardecer sobre el este de Canadá: el relieve de las cimas de las nubes con el Sol bajo.", pie_en = "Dusk over eastern Canada: the relief of the cloud tops under a low Sun."},
+  {imagen = "img/orbital-earth-oeste.jpg", pie = "El oeste americano desde una órbita a 420 km de altura, con las nubes del 22 de septiembre de 2026. Fotograma de un vídeo en 4K a la velocidad real de la órbita.", pie_en = "The American West from an orbit 420 km high, with the clouds of 22 September 2026. A frame of a 4K video at the real speed of the orbit."},
+  {imagen = "img/orbital-earth-celdas.jpg", pie = "Nubes en celdas sobre el mar, junto a la costa: son un volumen y se dan sombra entre ellas.", pie_en = "Cellular clouds over the sea, off the coast: they are a volume and shadow each other."},
+  {imagen = "img/orbital-earth-reflejo.jpg", pie = "El reflejo del Sol en el mar (modelo de Cox–Munk), entre las nubes.", pie_en = "The sun glint on the sea (Cox–Munk model), among the clouds."},
+  {imagen = "img/orbital-earth-amanecer.jpg", pie = "Amanecer en órbita: el Sol asoma sobre el limbo.", pie_en = "Sunrise in orbit: the Sun comes up over the limb."},
   {imagen = "img/orbital-earth-noche.jpg", pie = "Noche sobre el norte de África, iluminada por la Luna, con las luces de sus ciudades.", pie_en = "Night over North Africa, lit by the Moon, with its city lights."},
 ]
 datos = [
@@ -235,7 +236,7 @@ Only the Earth is rendered. The satellite, the robot arm or the debris fragment 
 The simulation runs outside: at every step it sends the state (the instant, the target's position, velocity and attitude, and the camera) and the engine renders that state, so it works in closed loop.
 """
 figuras = [
-  {imagen = "img/orbital-earth-blender.jpg", pie = "Un satélite renderizado en Blender (Cycles), iluminado también por la luz que refleja la Tierra.", pie_en = "A satellite rendered in Blender (Cycles), lit also by the light the Earth reflects."},
+  {imagen = "img/orbital-earth-jason3.jpg", pie = "Un modelo del satélite Jason-3 renderizado en Blender (Cycles) y compuesto sobre la Tierra, iluminado también por la luz que esta refleja.", pie_en = "A model of the Jason-3 satellite rendered in Blender (Cycles) and composed over the Earth, lit also by the light the Earth reflects."},
   {imagen = "img/orbital-earth-mujoco.jpg", pie = "Un satélite que da tumbos, simulado en MuJoCo y visto desde el vehículo que se le acerca.", pie_en = "A tumbling satellite simulated in MuJoCo, seen from the chaser closing in on it."},
 ]
 
