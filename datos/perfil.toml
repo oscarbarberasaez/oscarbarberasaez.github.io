@@ -87,11 +87,6 @@ texto = "tamaño de píxel de las imágenes de nubes y suelo, en todo el globo"
 texto_en = "pixel size of the cloud and ground imagery, over the whole globe"
 
 [[proyectos.cifras]]
-valor = "−4 %"
-texto = "luz que da el aire sin nubes, de media, respecto a una simulación de Monte Carlo de la misma atmósfera: un 4 % menos"
-texto_en = "light given by the cloud-free air, on average, against a Monte Carlo simulation of the same atmosphere: 4 % less"
-
-[[proyectos.cifras]]
 valor = "25 fps"
 texto = "la Tierra sola a 256 × 256 con la cámara en movimiento (RTX 5080)"
 texto_en = "the Earth alone at 256 × 256 with a moving camera (RTX 5080)"
