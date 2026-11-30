@@ -50,6 +50,217 @@ url = "https://github.com/oscarbarberasaez"
 detalle = "@oscarbarberasaez"
 
 
+# ---------------------------------------------------------------- proyectos (sección «Proyectos»: repositorios y código abierto)
+[[proyectos]]
+clave = "tierra-desde-orbita"
+titulo = "La Tierra desde órbita"
+titulo_en = "The Earth from orbit"
+tipo = "Código abierto"
+tipo_en = "Open source"
+frase = "Un programa que dibuja la Tierra tal como se ve desde órbita, calculando la física de la luz en la tarjeta gráfica: las nubes reales de un día concreto, la atmósfera y las luces de las ciudades de noche. Sirve de fondo realista para satélites y robots simulados en Blender, MuJoCo o Isaac Sim."
+frase_en = "A program that draws the Earth as it looks from orbit, computing the physics of light on the graphics card: the real clouds of a given day, the atmosphere and the city lights at night. It is a realistic background for satellites and robots simulated in Blender, MuJoCo or Isaac Sim."
+imagen = "img/orbital-earth-jason3.jpg"
+enlaces = [{texto = "Código en GitHub", texto_en = "Code on GitHub", url = "https://github.com/oscarbarberasaez/orbital-earth"}]
+figuras = [
+  {imagen = "img/orbital-earth-oeste.jpg", pie = "El oeste de Estados Unidos desde una órbita a 420 km de altura, con las nubes del 22 de septiembre de 2026. Fotograma de un vídeo en 4K a la velocidad real de la órbita.", pie_en = "The western United States from an orbit 420 km high, with the clouds of 22 September 2026. A frame of a 4K video at the real speed of the orbit."},
+  {imagen = "img/orbital-earth-celdas.jpg", pie = "Nubes sobre el mar, junto a la costa: tienen volumen y proyectan sombra.", pie_en = "Clouds over the sea, off the coast: they have volume and cast shadows."},
+  {imagen = "img/orbital-earth-reflejo.jpg", pie = "El reflejo del Sol en el mar, entre las nubes.", pie_en = "The reflection of the Sun on the sea, among the clouds."},
+  {imagen = "img/orbital-earth-amanecer.jpg", pie = "Amanecer en órbita: el Sol asoma sobre el borde de la Tierra.", pie_en = "Sunrise in orbit: the Sun comes up over the edge of the Earth."},
+  {imagen = "img/orbital-earth-noche.jpg", pie = "Noche sobre el norte de África, iluminada por la Luna, con las luces de sus ciudades.", pie_en = "Night over North Africa, lit by the Moon, with its city lights."},
+]
+datos = [
+  {nombre = "Licencia", nombre_en = "License", valor = "Apache-2.0"},
+  {nombre = "Lenguaje", nombre_en = "Language", valor = "Python 3.10+ · PyTorch (CUDA)"},
+  {nombre = "Motores", nombre_en = "Engines", valor = "Blender · MuJoCo · Isaac Sim"},
+  {nombre = "Datos", nombre_en = "Data", valor = "NASA (satélites VIIRS, Blue Marble) · NOAA", valor_en = "NASA (VIIRS satellites, Blue Marble) · NOAA"},
+]
+
+[[proyectos.cifras]]
+valor = "0,26 s"
+valor_en = "0.26 s"
+texto = "lo que tarda una imagen de día en Full HD, en una RTX 5080"
+texto_en = "the time a Full HD day image takes on an RTX 5080"
+
+[[proyectos.cifras]]
+valor = "490 m"
+texto = "detalle de las nubes y del suelo, en todo el planeta"
+texto_en = "detail of the clouds and the ground, over the whole planet"
+
+[[proyectos.cifras]]
+valor = "25 fps"
+texto = "imágenes por segundo a 256 × 256 con la cámara en movimiento"
+texto_en = "frames per second at 256 × 256 with a moving camera"
+
+[[proyectos.secciones]]
+titulo = "Qué se simula"
+titulo_en = "What is simulated"
+texto = """
+Por cada píxel de la imagen se lanza un rayo desde la cámara hacia la Tierra. El color del píxel es la suma de lo que ese rayo encuentra: el suelo o el mar, las nubes y el aire, que añade luz propia y atenúa lo que tiene detrás.
+
+El brillo de la imagen está en la misma escala que usa para el Sol el motor que dibuja el satélite. Por eso la Tierra y el satélite que se pone delante quedan igual de expuestos sin ajustar nada a mano.
+"""
+texto_en = """
+For each pixel of the image a ray is cast from the camera towards the Earth. The pixel's colour is the sum of what that ray meets: the ground or the sea, the clouds and the air, which adds light of its own and dims what lies behind it.
+
+The brightness of the image is on the same scale the engine that renders the satellite uses for the Sun. That is why the Earth and the satellite placed in front of it come out equally exposed with nothing to match by hand.
+"""
+
+[proyectos.secciones.tabla]
+cabecera = ["Elemento", "Cómo se simula"]
+cabecera_en = ["Element", "How it is simulated"]
+filas = [
+  ["Forma de la Tierra", "Achatada por los polos (elipsoide WGS84), no una esfera"],
+  ["Aire", "Dispersa la luz del Sol: da el azul del cielo y el halo del borde del planeta"],
+  ["Bruma", "Partículas en suspensión que velan el suelo, sobre todo hacia el horizonte"],
+  ["Ozono", "Absorbe parte de la luz, a unos 25 km de altura"],
+  ["Luz rebotada varias veces en el aire", "Con un método rápido (Hillaire, 2020) en vez de seguir cada rebote"],
+  ["Nubes", "Con volumen: su altura la mide el satélite y su grosor se deduce de su brillo"],
+  ["Mar", "El reflejo del Sol es más ancho cuanto más riza el viento el agua (modelo de Cox–Munk)"],
+  ["Sol", "Un disco, más oscuro en el borde, que el aire deforma al ponerse"],
+  ["Noche", "Luces de las ciudades y luz de la Luna"],
+  ["Cámara", "Convierte la luz en imagen como una cámara de fotos, con exposición automática"],
+]
+filas_en = [
+  ["Shape of the Earth", "Flattened at the poles (WGS84 ellipsoid), not a sphere"],
+  ["Air", "Scatters sunlight: it gives the blue of the sky and the halo at the planet's edge"],
+  ["Haze", "Suspended particles that veil the ground, mostly towards the horizon"],
+  ["Ozone", "Absorbs part of the light, some 25 km up"],
+  ["Light bounced several times in the air", "With a fast method (Hillaire, 2020) instead of following every bounce"],
+  ["Clouds", "With volume: the satellite measures their height, and their thickness follows from their brightness"],
+  ["Sea", "The Sun's reflection widens as the wind ruffles the water (Cox–Munk model)"],
+  ["Sun", "A disc, darker at its edge, distorted by the air as it sets"],
+  ["Night", "City lights and moonlight"],
+  ["Camera", "Turns light into an image as a photo camera does, with automatic exposure"],
+]
+
+[[proyectos.secciones]]
+titulo = "Cómo se ha comprobado"
+titulo_en = "How it has been checked"
+texto = """
+Cada parte que admite comprobación se compara con una referencia y se mide la diferencia.
+
+Dos cosas no tienen referencia y son provisionales: el sombreado de las nubes y la exposición de la cámara.
+"""
+texto_en = """
+Every part that can be checked is compared with a reference, and the difference is measured.
+
+Two things have no reference and are provisional: the shading of the clouds and the exposure of the camera.
+"""
+
+[proyectos.secciones.tabla]
+cabecera = ["Qué se comprueba", "Con qué se compara", "Diferencia"]
+cabecera_en = ["What is checked", "What it is compared with", "Difference"]
+filas = [
+  ["La luz que dispersa el aire", "Un cálculo lento y exacto, programado aparte, que sigue millones de fotones uno a uno (Monte Carlo)", "De media, un 4 % menos de luz; 18 % en el peor caso, mirando muy de lado hacia el Sol"],
+  ["Dónde cae cada píxel en el suelo", "El cálculo geométrico exacto", "Menos de 0,1 mm"],
+  ["El movimiento de las nubes con el viento", "Dos satélites que fotografían las mismas nubes con unos 50 minutos de diferencia", "7 km de error; en ese tiempo las nubes se habían movido 26 km"],
+  ["El modo rápido, que calcula uno de cada cuatro píxeles", "La misma imagen calculada entera", "Entre 0,6 y 1,4 % de brillo por píxel"],
+  ["La luz que la Tierra refleja sobre el satélite", "El cálculo directo en un caso sencillo: una Tierra gris y sin aire", "Menos del 1 %"],
+  ["Esa misma luz, ya dentro de cada motor", "La que calcula el programa", "0,4 % en Blender; 2,5 % en Isaac Sim (hasta 14 % al atardecer); 8 % en el peor caso de MuJoCo"],
+]
+filas_en = [
+  ["The light scattered by the air", "A slow, exact computation, programmed separately, that follows millions of photons one by one (Monte Carlo)", "On average, 4 % less light; 18 % at worst, looking far sideways towards the Sun"],
+  ["Where each pixel lands on the ground", "The exact geometric computation", "Less than 0.1 mm"],
+  ["The motion of the clouds with the wind", "Two satellites that photograph the same clouds about 50 minutes apart", "An error of 7 km; in that time the clouds had moved 26 km"],
+  ["The fast mode, which computes one pixel in four", "The same image computed in full", "Between 0.6 and 1.4 % of brightness per pixel"],
+  ["The light the Earth reflects onto the satellite", "The direct computation in a simple case: a grey Earth with no air", "Less than 1 %"],
+  ["That same light, once inside each engine", "The one the program computes", "0.4 % in Blender; 2.5 % in Isaac Sim (up to 14 % at sunset); 8 % in MuJoCo's worst case"],
+]
+
+[[proyectos.secciones]]
+titulo = "Datos de partida"
+titulo_en = "Input data"
+texto = """
+El repositorio no trae datos: descarga los del día que se elija y prepara con ellos los mapas del planeta. Todos son públicos.
+
+De la NASA salen las imágenes diarias de los satélites VIIRS (nubes y suelo), el mapa de la superficie y el de las luces nocturnas; de la NOAA, el relieve y el viento; de EUMETSAT, el hielo marino.
+"""
+texto_en = """
+The repository ships no data: it downloads those of the chosen day and prepares the maps of the planet from them. All of them are public.
+
+From NASA come the daily images of the VIIRS satellites (clouds and ground), the map of the surface and that of the night lights; from NOAA, the relief and the wind; from EUMETSAT, the sea ice.
+"""
+
+[proyectos.secciones.tabla]
+cabecera = ["Mapa", "Detalle", "Ocupa en disco", "Se prepara en"]
+cabecera_en = ["Map", "Detail", "Size on disk", "Prepared in"]
+filas = [
+  ["Planeta entero, detalle medio", "2,6 km", "280 MB", "6,5–9,5 min"],
+  ["Planeta entero, detalle máximo", "490 m", "18 GB", "25–30 min"],
+  ["Solo una región (por ejemplo, de 34° × 29°), detalle máximo", "490 m", "620 MB", "2,3 min"],
+]
+filas_en = [
+  ["Whole planet, medium detail", "2.6 km", "280 MB", "6.5–9.5 min"],
+  ["Whole planet, full detail", "490 m", "18 GB", "25–30 min"],
+  ["One region only (for example, 34° × 29°), full detail", "490 m", "620 MB", "2.3 min"],
+]
+
+[[proyectos.secciones]]
+titulo = "Rendimiento"
+titulo_en = "Performance"
+texto = """
+Tiempo por imagen en Full HD (1920 × 1080) en una RTX 5080, con Linux. En Windows, donde no se puede compilar el cálculo, la imagen de día tarda unos 2,5 s.
+
+Si la tarjeta gráfica tiene poca memoria libre, el programa se adapta: usa mapas más ligeros y reparte el cálculo en trozos más pequeños, a costa de tardar algo más.
+"""
+texto_en = """
+Time per Full HD image (1920 × 1080) on an RTX 5080, under Linux. On Windows, where the computation cannot be compiled, the day image takes about 2.5 s.
+
+If the graphics card has little free memory, the program adapts: it uses lighter maps and splits the computation into smaller pieces, at the cost of taking somewhat longer.
+"""
+
+[proyectos.secciones.tabla]
+cabecera = ["Memoria que se le deja", "Memoria que usa", "Imagen de día", "Imagen de noche"]
+cabecera_en = ["Memory it is allowed", "Memory it uses", "Day image", "Night image"]
+filas = [
+  ["Sin límite", "5,9 GB", "0,26 s", "0,67 s"],
+  ["6 GB", "4,4 GB", "0,31 s", "0,76 s"],
+  ["4 GB", "3,4 GB", "0,54 s", "1,25 s"],
+  ["3 GB", "2,5 GB", "0,42 s", "0,94 s"],
+  ["2,5 GB", "2,0 GB", "0,45 s", "1,08 s"],
+]
+filas_en = [
+  ["No limit", "5.9 GB", "0.26 s", "0.67 s"],
+  ["6 GB", "4.4 GB", "0.31 s", "0.76 s"],
+  ["4 GB", "3.4 GB", "0.54 s", "1.25 s"],
+  ["3 GB", "2.5 GB", "0.42 s", "0.94 s"],
+  ["2.5 GB", "2.0 GB", "0.45 s", "1.08 s"],
+]
+
+[[proyectos.secciones]]
+titulo = "Con Blender, MuJoCo e Isaac Sim"
+titulo_en = "With Blender, MuJoCo and Isaac Sim"
+texto = """
+El programa solo dibuja la Tierra. El satélite, el brazo robótico o el fragmento de basura espacial los dibuja el motor de simulación, y después se pegan sobre la Tierra con la misma cámara, el mismo instante y la misma luz.
+
+Funciona paso a paso: la simulación dice dónde están el satélite y la cámara en cada instante y recibe la imagen que vería esa cámara. Así puede usar la imagen para decidir el movimiento siguiente.
+"""
+texto_en = """
+The program draws only the Earth. The satellite, the robot arm or the piece of space debris is drawn by the simulation engine, and then they are laid over the Earth with the same camera, the same instant and the same light.
+
+It works step by step: the simulation says where the satellite and the camera are at each instant and gets back the image that camera would see. So it can use the image to decide the next move.
+"""
+figuras = [
+  {imagen = "img/orbital-earth-jason3.jpg", pie = "Un modelo del satélite Jason-3 dibujado en Blender y colocado sobre la Tierra. Lo iluminan el Sol y la luz que refleja la Tierra.", pie_en = "A model of the Jason-3 satellite drawn in Blender and placed over the Earth. It is lit by the Sun and by the light the Earth reflects."},
+  {imagen = "img/orbital-earth-mujoco.jpg", pie = "Un satélite girando sin control, simulado en MuJoCo y visto desde el vehículo que se le acerca.", pie_en = "A satellite tumbling out of control, simulated in MuJoCo and seen from the vehicle approaching it."},
+]
+
+[proyectos.secciones.tabla]
+cabecera = ["", "Blender", "MuJoCo", "Isaac Sim"]
+cabecera_en = ["", "Blender", "MuJoCo", "Isaac Sim"]
+filas = [
+  ["Modelos 3D que admite", "glTF, OBJ, FBX, STL, USD, Alembic, .blend", "MJCF, OBJ, STL", "USD"],
+  ["Error en la luz que refleja la Tierra", "0,4 %", "8 % en el peor caso", "2,5 %"],
+  ["Tiempo por imagen a 1280 × 720, con la Tierra", "0,30 s", "0,40 s", "0,35 s"],
+  ["Tiempo por imagen a 1920 × 1080, con la Tierra", "0,42 s", "0,83 s", "0,54 s"],
+]
+filas_en = [
+  ["3D models it accepts", "glTF, OBJ, FBX, STL, USD, Alembic, .blend", "MJCF, OBJ, STL", "USD"],
+  ["Error in the light the Earth reflects", "0.4 %", "8 % in the worst case", "2.5 %"],
+  ["Time per image at 1280 × 720, Earth included", "0.30 s", "0.40 s", "0.35 s"],
+  ["Time per image at 1920 × 1080, Earth included", "0.42 s", "0.83 s", "0.54 s"],
+]
+
 # ---------------------------------------------------------------- ponencias (sección «Ponencias»; con vídeos, cambia titulo_videos)
 [[videos]]
 titulo = "Resilient power pointing for CubeSats"

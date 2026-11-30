@@ -174,7 +174,7 @@ def test_todos_los_enlaces_internos_existen(sitio):
 
 def test_sitemap_y_robots(sitio):
     mapa = (sitio / "sitemap.xml").read_text(encoding="utf-8")
-    assert mapa.count("<loc>") == 2 * (1 + len(entradas()))
+    assert mapa.count("<loc>") == 2 * (1 + len(entradas()) + 1)   # portada, trabajos y el proyecto con página
     assert "Sitemap: https://ejemplo.github.io/sitemap.xml" in (sitio / "robots.txt").read_text(encoding="utf-8")
     assert (sitio / ".nojekyll").exists()
 
@@ -407,3 +407,67 @@ def test_tema_oscuro_segun_el_sistema(sitio):
     cuerpo = _re.sub(r":root\{.*?\}", "", css, flags=_re.S)
     assert not _re.findall(r"#[0-9a-fA-F]{3,6}", cuerpo)
     assert '<meta name="color-scheme" content="light dark">' in (sitio / "index.html").read_text(encoding="utf-8")
+
+
+def perfil_con(tmp_path, cambiar):
+    d = copia(tmp_path)
+    t = (d / "perfil.toml").read_text(encoding="utf-8")
+    nuevo = cambiar(t)
+    assert nuevo != t
+    (d / "perfil.toml").write_text(nuevo, encoding="utf-8")
+    return d
+
+
+def test_proyecto_con_pagina_propia(sitio):
+    """Con «clave», la tarjeta lleva a una página del proyecto en cada idioma, y esta al repositorio."""
+    for portada, pag, volver in ((sitio / "index.html", sitio / "proyectos/nombre-del-proyecto/index.html", "Todos los proyectos"),
+                                 (sitio / "en/index.html", sitio / "en/projects/nombre-del-proyecto/index.html", "All projects")):
+        html = portada.read_text(encoding="utf-8")
+        carpeta = pag.parent.relative_to(sitio).as_posix() + "/"
+        assert len(re.findall(rf'href="(?:\.\./)*{carpeta}"', html)) == 2   # la imagen y el título
+        assert "Simulador propio</h4>" in html or "In-house simulator</h4>" in html   # sin clave, sin enlace
+        p = pag.read_text(encoding="utf-8")
+        assert volver in p and '#proyectos"' in p
+        # figuras numeradas de corrido: la principal, la galería y la de la sección
+        assert re.findall(r"<b>Fig\. (\d)</b>", p) == ["1", "2", "3"] and p.count("<figure") == 3
+        assert p.index('<figure class="principal">') < p.index('class="cifras"') < p.index('class="galeria g1"') < p.index("<section>")
+        assert p.count('<div class="cifra">') == 2 and "490 m" in p
+        assert p.count('<div class="dato">') == 2 and "Apache-2.0" in p and 'class="ficha"' in p
+        assert '<div class="botones"><a class="pdf" href="#">' in p
+        # dos secciones numeradas; la primera, con texto y tabla a dos columnas
+        assert p.count("<section>") == 2 and '<span class="n">01</span>' in p and '<span class="n">02</span>' in p
+        assert p.count('<div class="bloque doble">') == 1 and p.count("<table>") == 1
+        assert p.count('<th scope="col">') == 3 and p.count('<th scope="row">') == 2 and p.count("<td>") == 4
+        assert "citation_title" not in p                        # no es un artículo
+        for ref in analizar(pag).refs:                          # sus imágenes y la hoja de estilo existen
+            if not re.match(r"(https?:|mailto:|#)", ref) and not ref.split("#")[0].endswith("/"):
+                assert (pag.parent / ref).resolve().is_file(), ref
+    es = (sitio / "proyectos/nombre-del-proyecto/index.html").read_text(encoding="utf-8")
+    en = (sitio / "en/projects/nombre-del-proyecto/index.html").read_text(encoding="utf-8")
+    assert "Código abierto" in es and "Open source" in en and "First paragraph" in en and "Primer párrafo" in es
+    assert "0,26 s" in es and "0.26 s" in en and "0,26 s" not in en
+    assert '<th scope="row">Completo</th><td>5,9 GB</td>' in es and '<th scope="row">Full</th><td>5.9 GB</td>' in en
+    assert "Resultados</h2>" in es and "Results</h2>" in en
+    assert 'hreflang="en" href="https://ejemplo.github.io/en/projects/nombre-del-proyecto/"' in es
+    mapa = (sitio / "sitemap.xml").read_text(encoding="utf-8")
+    assert "/proyectos/nombre-del-proyecto/" in mapa and "/en/projects/nombre-del-proyecto/" in mapa
+    assert len(list((sitio / "proyectos").iterdir())) == 1
+
+
+def test_proyecto_mal_definido_para(tmp_path):
+    casos = [
+        (lambda t: t.replace('clave = "nombre-del-proyecto"', 'clave = "con espacios"'), "solo puede tener letras"),
+        (lambda t: t.replace("img/proyecto2.png\", pie = \"Qué", "img/no-existe.png\", pie = \"Qué"), "no existe la figura"),
+        (lambda t: t.replace("img/proyecto2.png\", pie = \"Una figura", "img/no-existe.png\", pie = \"Una figura"), "no existe la figura"),
+        (lambda t: t.replace('titulo = "Simulador propio"', 'titulo = "Simulador propio"\nclave = "nombre-del-proyecto"\ntexto = "x"'),
+         "repetida"),
+        (lambda t: t.replace('titulo = "Simulador propio"', 'titulo = "Simulador propio"\ntexto = "x"'), "pero no clave"),
+        (lambda t: t.replace('titulo = "Simulador propio"', 'titulo = "Simulador propio"\nclave = "simulador"'), "le falta titulo o texto"),
+        (lambda t: t.replace('["Reducido", "2,0 GB", "0,45 s"]', '["Reducido", "2,0 GB"]'), "deben tener 3 celdas"),
+        (lambda t: t.replace(', ["Reduced", "2.0 GB", "0.45 s"]', ""), "las mismas filas y columnas"),
+        (lambda t: t.replace('titulo = "Resultados"\n', ""), "le falta titulo"),
+    ]
+    for i, (cambiar, mensaje) in enumerate(casos):
+        base = tmp_path / str(i)
+        base.mkdir()
+        falla_con(base, perfil_con(base, cambiar), mensaje)

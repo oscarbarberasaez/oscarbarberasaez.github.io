@@ -105,6 +105,9 @@ section{margin-top:72px;border-top:8px solid var(--tinta);padding-top:16px}
 .fila h4{margin:0 0 4px;font:800 19px/1.15 var(--estructura);font-stretch:92%;letter-spacing:-.01em}
 .fila p{margin:0;font-size:15.5px;line-height:1.45;color:var(--texto-2)}
 .fila .enlaces{margin-top:8px}
+a.mini{display:block}
+.fila h4 a{text-decoration:none}
+.fila h4 a:hover{color:var(--rojo-texto)}
 
 footer{margin-top:96px;border-top:1px solid var(--tinta);padding:14px 0 48px;display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;font-size:15px;color:var(--gris-texto)}
 footer b{font:700 14px/1.3 var(--estructura);color:var(--tinta)}
@@ -138,6 +141,41 @@ main.art{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0 56
 .dato:first-child{border-top:0}
 .dato b{display:block;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris-texto);margin-bottom:2px}
 
+/* página de un proyecto: a todo el ancho. Título y ficha arriba, figura principal, cifras,
+   y secciones numeradas con el texto a la izquierda y su tabla a la derecha */
+main.art.proy{display:block}
+.entradilla{margin:0;max-width:62ch;font-size:21px;line-height:1.42;color:var(--texto-2);font-variation-settings:"opsz" 28;text-wrap:pretty}
+.proy .cabeza{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 64px;align-items:end}
+.proy .cabeza.sola{grid-template-columns:minmax(0,1fr)}
+.ficha{border-top:2px solid var(--tinta)}
+.ficha .dato:first-child{border-top:0}
+.art figcaption b{font:800 13px/1 var(--estructura);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--rojo-texto);margin-right:8px}
+.proy figure.principal{margin-top:44px}
+.proy figure.principal img{border-top:8px solid var(--tinta)}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 24px;margin-top:36px}
+.cifra{border-top:2px solid var(--tinta);padding:12px 0 4px}
+.cifra b{display:block;font:900 54px/1 var(--estructura);font-stretch:85%;letter-spacing:-.03em;color:var(--rojo-texto);white-space:nowrap}
+.cifra span{display:block;margin-top:8px;font-size:15.5px;line-height:1.4;color:var(--texto-2);max-width:26ch}
+.proy .texto p{margin:0 0 14px;font-size:17.5px;line-height:1.55;max-width:68ch;text-wrap:pretty}
+.proy .texto p:last-child{margin-bottom:0}
+.proy>.texto{margin-top:36px}
+.proy>.texto p{font-size:19px}
+.galeria{display:grid;gap:0 24px;margin-top:8px}
+.galeria.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.galeria.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.galeria figure{margin-top:28px;min-width:0}
+.galeria figure img{aspect-ratio:16/9;object-fit:cover}
+.proy .cab-sec h2{margin:0;font:800 30px/1 var(--estructura);font-stretch:92%;letter-spacing:-.02em}
+.bloque{margin-top:20px}
+.bloque.doble{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 40px;align-items:start}
+.tabla{overflow-x:auto;min-width:0}
+.tabla table{width:100%;border-collapse:collapse;font:400 14.5px/1.4 var(--estructura);font-variant-numeric:tabular-nums}
+.tabla thead th{border-top:2px solid var(--tinta);border-bottom:1px solid var(--tinta);padding:9px 16px 8px 0;text-align:left;vertical-align:bottom;font-weight:800;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--gris-texto)}
+.tabla tbody th,.tabla td{border-bottom:1px solid var(--rejilla);padding:9px 16px 9px 0;text-align:left;vertical-align:top}
+.tabla tbody th{font-weight:700;min-width:11ch;max-width:26ch}
+.tabla td{color:var(--texto-2)}
+.tabla tr>:last-child{padding-right:0}
+
 @media (max-width:760px){
   .intro{grid-template-columns:minmax(0,1fr)}
   .intro>p{font-size:22px}
@@ -151,4 +189,9 @@ main.art{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0 56
   main.art{grid-template-columns:minmax(0,1fr)}
   .art h1{font-size:32px}
   .art h1.largo{font-size:26px}
+  .entradilla{font-size:19px}
+  .proy .cabeza,.bloque.doble,.galeria.g2,.galeria.g3{grid-template-columns:minmax(0,1fr)}
+  .cifra b{font-size:44px}
+  .tabla tbody th{white-space:normal}
+  .tabla table{min-width:520px}
 }
