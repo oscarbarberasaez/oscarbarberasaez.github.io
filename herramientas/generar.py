@@ -444,14 +444,16 @@ def portada(perfil: dict, pubs: list[Pub], lang: str, sitio: Sitio, err: Errores
     t = T[lang]
     aqui = sitio.portada(lang)
     raiz = sitio.rel(aqui, "")
-    secciones = [("publicaciones", t["publicaciones"], t["publicaciones"])] if pubs else []
-    if hay_trayectoria(perfil):
-        secciones.append(("trayectoria", t["trayectoria"], t["trayectoria"]))
+    secciones = []   # en el orden en que se leen: proyectos, publicaciones, vídeos y trayectoria
     if perfil.get("proyectos"):
         secciones.append(("proyectos", t["proyectos"], t["proyectos"]))
+    if pubs:
+        secciones.append(("publicaciones", t["publicaciones"], t["publicaciones"]))
     if perfil.get("videos"):   # el título se puede cambiar: titulo_videos / titulo_videos_en (p. ej. «Charlas»)
         tv = tr(perfil, "titulo_videos", lang)
         secciones.append(("videos", tv or t["videos"], tv or t["videos_corto"]))
+    if hay_trayectoria(perfil):
+        secciones.append(("trayectoria", t["trayectoria"], t["trayectoria"]))
     nav = "".join(f'<a href="#{i}">{corto}</a>' for i, _, corto in secciones)
     if tr(perfil, "cv", lang):
         nav += f'<a href="{raiz}{e(tr(perfil, "cv", lang))}">CV</a>'
@@ -472,14 +474,10 @@ def portada(perfil: dict, pubs: list[Pub], lang: str, sitio: Sitio, err: Errores
     if perfil.get("ahora"):
         s.append(f'  <div class="ahora"><b>{t["ahora"]}</b><span>{cursivas(tr(perfil, "ahora", lang, err, "perfil.toml"))}</span></div>\n')
     s.append("</div>\n")
-    n = 0
-    if pubs:
-        n = 1
-        s.append(seccion_pubs(pubs, perfil, lang, sitio, err))
-    for clave_sec, titulo_sec, _ in secciones:
+    for n, (clave_sec, titulo_sec, _) in enumerate(secciones, 1):
         if clave_sec == "publicaciones":
+            s.append(seccion_pubs(pubs, perfil, lang, sitio, err, n))
             continue
-        n += 1
         if clave_sec == "trayectoria":
             s.append(seccion_trayectoria(perfil, lang, err, n))
             continue
@@ -554,7 +552,7 @@ def seccion_trayectoria(perfil: dict, lang: str, err: Errores, n: int) -> str:
     return "".join(s)
 
 
-def seccion_pubs(pubs: list[Pub], perfil: dict, lang: str, sitio: Sitio, err: Errores) -> str:
+def seccion_pubs(pubs: list[Pub], perfil: dict, lang: str, sitio: Sitio, err: Errores, n: int = 1) -> str:
     t = T[lang]
     aqui = sitio.portada(lang)
     hay_dest = any(p.destacada for p in pubs)
@@ -566,7 +564,7 @@ def seccion_pubs(pubs: list[Pub], perfil: dict, lang: str, sitio: Sitio, err: Er
     inicial = "destacadas" if hay_dest else "todas"
     bt = "".join(f'<button type="button" data-f="{f}" aria-pressed="{str(f == inicial).lower()}">{x}'
                  + (f"<sup>{c}</sup>" if c is not None else "") + "</button>" for f, x, c in botones)
-    s = [f'<section id="publicaciones">\n  <div class="cab-sec">\n    <h2><span class="n">01</span>{t["publicaciones"]}</h2>\n'
+    s = [f'<section id="publicaciones">\n  <div class="cab-sec">\n    <h2><span class="n">{n:02d}</span>{t["publicaciones"]}</h2>\n'
          f'    <div class="filtros" role="group" aria-label="{t["filtrar"]}">{bt}</div>\n  </div>\n']
     for anio in sorted({p.anio for p in pubs}, reverse=True):
         s.append(f'  <div class="anio"><h3>{anio}</h3><div>\n')
