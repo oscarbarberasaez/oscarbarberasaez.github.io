@@ -243,6 +243,7 @@ It works step by step: the simulation says where the satellite and the camera ar
 figuras = [
   {imagen = "img/orbital-earth-jason3.jpg", pie = "Un modelo del satélite Jason-3 dibujado en Blender y colocado sobre la Tierra. Lo iluminan el Sol y la luz que refleja la Tierra.", pie_en = "A model of the Jason-3 satellite drawn in Blender and placed over the Earth. It is lit by the Sun and by the light the Earth reflects."},
   {imagen = "img/orbital-earth-mujoco.jpg", pie = "Un satélite girando sin control, simulado en MuJoCo y visto desde el vehículo que se le acerca.", pie_en = "A satellite tumbling out of control, simulated in MuJoCo and seen from the vehicle approaching it."},
+  {imagen = "img/orbital-earth-isaac.jpg", pie = "El mismo modelo del Jason-3 dibujado en Isaac Sim sobre Bretaña y el Canal de la Mancha.", pie_en = "The same model of Jason-3 drawn in Isaac Sim over Brittany and the English Channel."},
 ]
 
 [proyectos.secciones.tabla]
