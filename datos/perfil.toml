@@ -106,31 +106,31 @@ The brightness of the image is on the same scale the engine that renders the sat
 """
 
 [proyectos.secciones.tabla]
-cabecera = ["Elemento", "Cómo se simula", "Dato"]
-cabecera_en = ["Element", "How it is simulated", "Figure"]
+cabecera = ["Elemento", "Cómo se simula"]
+cabecera_en = ["Element", "How it is simulated"]
 filas = [
-  ["Forma de la Tierra", "Achatada por los polos (elipsoide WGS84), no una esfera", "El punto del suelo que ve cada píxel, con error menor de 0,1 mm"],
-  ["Aire", "Dispersa la luz del Sol: da el azul del cielo y el halo del borde del planeta", "Dispersa el azul unas 3 veces más que el rojo"],
-  ["Bruma", "Partículas en suspensión que velan el suelo, sobre todo hacia el horizonte", "Una capa baja sobre el mar y un fondo más alto"],
-  ["Ozono", "Absorbe parte de la luz, a unos 25 km de altura", "300 unidades Dobson"],
-  ["Luz rebotada varias veces en el aire", "Con un método rápido (Hillaire, 2020) en vez de seguir cada rebote", "Un 4 % menos de luz que el cálculo exacto"],
-  ["Nubes", "Con volumen: su altura la mide el satélite y su grosor se deduce de su brillo", "Se dan sombra a sí mismas y al suelo"],
-  ["Mar", "El reflejo del Sol es más ancho cuanto más riza el viento el agua (modelo de Cox–Munk)", "Viento del pronóstico meteorológico del día"],
-  ["Sol", "Un disco, más oscuro en el borde, que el aire deforma al ponerse", "5772 K"],
-  ["Noche", "Luces de las ciudades y luz de la Luna", "Luces con detalle de unos 2 km"],
-  ["Cámara", "Convierte la luz en imagen como una cámara de fotos, con exposición automática", "Ajustada con fotografías hechas desde la Estación Espacial"],
+  ["Forma de la Tierra", "Achatada por los polos (elipsoide WGS84), no una esfera"],
+  ["Aire", "Dispersa la luz del Sol: da el azul del cielo y el halo del borde del planeta"],
+  ["Bruma", "Partículas en suspensión que velan el suelo, sobre todo hacia el horizonte"],
+  ["Ozono", "Absorbe parte de la luz, a unos 25 km de altura"],
+  ["Luz rebotada varias veces en el aire", "Con un método rápido (Hillaire, 2020) en vez de seguir cada rebote"],
+  ["Nubes", "Con volumen: su altura la mide el satélite y su grosor se deduce de su brillo"],
+  ["Mar", "El reflejo del Sol es más ancho cuanto más riza el viento el agua (modelo de Cox–Munk)"],
+  ["Sol", "Un disco, más oscuro en el borde, que el aire deforma al ponerse"],
+  ["Noche", "Luces de las ciudades y luz de la Luna"],
+  ["Cámara", "Convierte la luz en imagen como una cámara de fotos, con exposición automática"],
 ]
 filas_en = [
-  ["Shape of the Earth", "Flattened at the poles (WGS84 ellipsoid), not a sphere", "The ground point each pixel sees, within 0.1 mm"],
-  ["Air", "Scatters sunlight: it gives the blue of the sky and the halo at the planet's edge", "Scatters blue about 3 times more than red"],
-  ["Haze", "Suspended particles that veil the ground, mostly towards the horizon", "A low layer over the sea and a higher background"],
-  ["Ozone", "Absorbs part of the light, some 25 km up", "300 Dobson units"],
-  ["Light bounced several times in the air", "With a fast method (Hillaire, 2020) instead of following every bounce", "4 % less light than the exact computation"],
-  ["Clouds", "With volume: the satellite measures their height, and their thickness follows from their brightness", "They shade themselves and the ground"],
-  ["Sea", "The Sun's reflection widens as the wind ruffles the water (Cox–Munk model)", "Wind from the day's weather forecast"],
-  ["Sun", "A disc, darker at its edge, distorted by the air as it sets", "5772 K"],
-  ["Night", "City lights and moonlight", "Lights with a detail of about 2 km"],
-  ["Camera", "Turns light into an image as a photo camera does, with automatic exposure", "Tuned on photographs taken from the Space Station"],
+  ["Shape of the Earth", "Flattened at the poles (WGS84 ellipsoid), not a sphere"],
+  ["Air", "Scatters sunlight: it gives the blue of the sky and the halo at the planet's edge"],
+  ["Haze", "Suspended particles that veil the ground, mostly towards the horizon"],
+  ["Ozone", "Absorbs part of the light, some 25 km up"],
+  ["Light bounced several times in the air", "With a fast method (Hillaire, 2020) instead of following every bounce"],
+  ["Clouds", "With volume: the satellite measures their height, and their thickness follows from their brightness"],
+  ["Sea", "The Sun's reflection widens as the wind ruffles the water (Cox–Munk model)"],
+  ["Sun", "A disc, darker at its edge, distorted by the air as it sets"],
+  ["Night", "City lights and moonlight"],
+  ["Camera", "Turns light into an image as a photo camera does, with automatic exposure"],
 ]
 
 [[proyectos.secciones]]
