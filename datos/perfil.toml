@@ -70,16 +70,16 @@ figuras = [
 ]
 datos = [
   {nombre = "Licencia", nombre_en = "License", valor = "Apache-2.0"},
-  {nombre = "Lenguaje", nombre_en = "Language", valor = "Python 3.10+ · PyTorch (CUDA)"},
+  {nombre = "Lenguaje", nombre_en = "Language", valor = "Python 3.10+ · PyTorch · NVIDIA Warp (CUDA)"},
   {nombre = "Motores", nombre_en = "Engines", valor = "Blender · MuJoCo · Isaac Sim"},
   {nombre = "Datos", nombre_en = "Data", valor = "NASA (satélites VIIRS, Blue Marble) · NOAA", valor_en = "NASA (VIIRS satellites, Blue Marble) · NOAA"},
 ]
 
 [[proyectos.cifras]]
-valor = "0,26 s"
-valor_en = "0.26 s"
-texto = "lo que tarda una imagen de día en Full HD, en una RTX 5080"
-texto_en = "the time a Full HD day image takes on an RTX 5080"
+valor = "0,02 s"
+valor_en = "0.02 s"
+texto = "lo que tarda una imagen de día en Full HD con el cálculo rápido, en una RTX 5080"
+texto_en = "the time a Full HD day image takes with the fast computation, on an RTX 5080"
 
 [[proyectos.cifras]]
 valor = "490 m"
@@ -87,9 +87,9 @@ texto = "detalle de las nubes y del suelo, en todo el planeta"
 texto_en = "detail of the clouds and the ground, over the whole planet"
 
 [[proyectos.cifras]]
-valor = "25 fps"
-texto = "imágenes por segundo a 256 × 256 con la cámara en movimiento"
-texto_en = "frames per second at 256 × 256 with a moving camera"
+valor = "38 fps"
+texto = "imágenes por segundo en Full HD en un vídeo de la órbita, con la cámara en movimiento"
+texto_en = "frames per second in Full HD in a video of the orbit, with a moving camera"
 
 [[proyectos.secciones]]
 titulo = "Qué se simula"
@@ -157,6 +157,7 @@ filas = [
   ["El modo rápido, que calcula uno de cada cuatro píxeles", "La misma imagen calculada entera", "Entre 0,6 y 1,4 % de brillo por píxel"],
   ["La luz que la Tierra refleja sobre el satélite", "El cálculo directo en un caso sencillo: una Tierra gris y sin aire", "Menos del 1 %"],
   ["Esa misma luz, ya dentro de cada motor", "La que calcula el programa", "0,4 % en Blender; 2,5 % en Isaac Sim (hasta 14 % al atardecer); 8 % en el peor caso de MuJoCo"],
+  ["El cálculo en tiempo real", "El de referencia, en 25 imágenes y secuencias: día, noche, amanecer y borde del planeta", "El 95 % de los píxeles, a 2 niveles o menos de los 255 de la imagen"],
 ]
 filas_en = [
   ["The light scattered by the air", "A slow, exact computation, programmed separately, that follows millions of photons one by one (Monte Carlo)", "On average, 4 % less light; 18 % at worst, looking far sideways towards the Sun"],
@@ -165,6 +166,7 @@ filas_en = [
   ["The fast mode, which computes one pixel in four", "The same image computed in full", "Between 0.6 and 1.4 % of brightness per pixel"],
   ["The light the Earth reflects onto the satellite", "The direct computation in a simple case: a grey Earth with no air", "Less than 1 %"],
   ["That same light, once inside each engine", "The one the program computes", "0.4 % in Blender; 2.5 % in Isaac Sim (up to 14 % at sunset); 8 % in MuJoCo's worst case"],
+  ["The real-time computation", "The reference one, on 25 images and sequences: day, night, sunrise and the planet's edge", "95 % of the pixels within 2 levels of the image's 255"],
 ]
 
 [[proyectos.secciones]]
@@ -199,12 +201,12 @@ filas_en = [
 titulo = "Rendimiento"
 titulo_en = "Performance"
 texto = """
-Tiempo por imagen en Full HD (1920 × 1080) en una RTX 5080, con Linux. En Windows, donde no se puede compilar el cálculo, la imagen de día tarda unos 2,5 s.
+Tiempo por imagen en Full HD (1920 × 1080) en una RTX 5080, con Linux, con el cálculo de referencia (PyTorch). En Windows, donde ese cálculo no se puede compilar, la imagen de día tarda unos 2,5 s.
 
 Si la tarjeta gráfica tiene poca memoria libre, el programa se adapta: usa mapas más ligeros y reparte el cálculo en trozos más pequeños, a costa de tardar algo más.
 """
 texto_en = """
-Time per Full HD image (1920 × 1080) on an RTX 5080, under Linux. On Windows, where the computation cannot be compiled, the day image takes about 2.5 s.
+Time per Full HD image (1920 × 1080) on an RTX 5080, under Linux, with the reference computation (PyTorch). On Windows, where that computation cannot be compiled, the day image takes about 2.5 s.
 
 If the graphics card has little free memory, the program adapts: it uses lighter maps and splits the computation into smaller pieces, at the cost of taking somewhat longer.
 """
@@ -228,22 +230,54 @@ filas_en = [
 ]
 
 [[proyectos.secciones]]
+titulo = "Cálculo rápido, para vídeo"
+titulo_en = "Fast computation, for video"
+texto = """
+El cálculo de referencia recorre la imagen por etapas: cada etapa trabaja sobre millones de rayos a la vez. El cálculo rápido, opcional, sigue cada rayo de principio a fin en un solo programa de la tarjeta gráfica (NVIDIA Warp), con las mismas ecuaciones, y tarda unas diez veces menos.
+
+Tiene dos niveles. El primero da la misma imagen que el de referencia. El segundo, de tiempo real, lee de una tabla que se rehace en cada imagen la luz que dispersa el aire, en vez de calcularla rayo a rayo.
+"""
+texto_en = """
+The reference computation goes through the image in stages: each stage works on millions of rays at once. The optional fast computation follows each ray from start to end in a single program on the graphics card (NVIDIA Warp), with the same equations, and takes about ten times less.
+
+It has two levels. The first gives the same image as the reference. The second, for real time, reads the light scattered by the air from a table remade for each image, instead of computing it ray by ray.
+"""
+
+[proyectos.secciones.tabla]
+cabecera = ["Cálculo", "Imagen de día", "Imagen de noche", "Vídeo de la órbita en Full HD"]
+cabecera_en = ["Computation", "Day image", "Night image", "Video of the orbit in Full HD"]
+filas = [
+  ["De referencia (PyTorch)", "0,26 s", "0,52 s", "2 imágenes por segundo"],
+  ["Rápido, misma imagen", "0,022 s", "0,033 s", "31 imágenes por segundo"],
+  ["Rápido, tiempo real", "0,018 s", "0,022 s", "38 imágenes por segundo"],
+]
+filas_en = [
+  ["Reference (PyTorch)", "0.26 s", "0.52 s", "2 frames per second"],
+  ["Fast, same image", "0.022 s", "0.033 s", "31 frames per second"],
+  ["Fast, real time", "0.018 s", "0.022 s", "38 frames per second"],
+]
+
+[[proyectos.secciones]]
 titulo = "Con Blender, MuJoCo e Isaac Sim"
 titulo_en = "With Blender, MuJoCo and Isaac Sim"
 texto = """
 El programa solo dibuja la Tierra. El satélite, el brazo robótico o el fragmento de basura espacial los dibuja el motor de simulación, y después se pegan sobre la Tierra con la misma cámara, el mismo instante y la misma luz.
 
 Funciona paso a paso: la simulación dice dónde están el satélite y la cámara en cada instante y recibe la imagen que vería esa cámara. Así puede usar la imagen para decidir el movimiento siguiente.
+
+La exposición se ajusta sola a lo largo de la secuencia, como en una cámara: de día, al anochecer, de noche y al amanecer, sin saltos de brillo.
 """
 texto_en = """
 The program draws only the Earth. The satellite, the robot arm or the piece of space debris is drawn by the simulation engine, and then they are laid over the Earth with the same camera, the same instant and the same light.
 
 It works step by step: the simulation says where the satellite and the camera are at each instant and gets back the image that camera would see. So it can use the image to decide the next move.
+
+The exposure adjusts itself along the sequence, as in a camera: by day, at dusk, at night and at sunrise, with no jumps in brightness.
 """
 figuras = [
-  {imagen = "img/orbital-earth-jason3.jpg", pie = "Un modelo del satélite Jason-3 dibujado en Blender y colocado sobre la Tierra. Lo iluminan el Sol y la luz que refleja la Tierra.", pie_en = "A model of the Jason-3 satellite drawn in Blender and placed over the Earth. It is lit by the Sun and by the light the Earth reflects."},
-  {imagen = "img/orbital-earth-mujoco.jpg", pie = "Un satélite girando sin control, simulado en MuJoCo y visto desde el vehículo que se le acerca.", pie_en = "A satellite tumbling out of control, simulated in MuJoCo and seen from the vehicle approaching it."},
-  {imagen = "img/orbital-earth-isaac.jpg", pie = "El mismo modelo del Jason-3 dibujado en Isaac Sim sobre Bretaña y el Canal de la Mancha.", pie_en = "The same model of Jason-3 drawn in Isaac Sim over Brittany and the English Channel."},
+  {imagen = "img/orbital-earth-jason3.jpg", pie = "Un modelo del satélite Jason-3 (NASA/JPL-Caltech) dibujado en Blender y colocado sobre la Tierra. Lo iluminan el Sol y la luz que refleja la Tierra.", pie_en = "A model of the Jason-3 satellite (NASA/JPL-Caltech) drawn in Blender and placed over the Earth. It is lit by the Sun and by the light the Earth reflects."},
+  {imagen = "img/orbital-earth-mujoco.jpg", pie = "El mismo modelo en el mismo instante, dibujado en MuJoCo. Su dibujo es más sencillo: no tiene materiales metálicos, y el dorado sale liso.", pie_en = "The same model at the same instant, drawn in MuJoCo. Its drawing is simpler: it has no metallic materials, and the gold comes out flat."},
+  {imagen = "img/orbital-earth-isaac.jpg", pie = "El mismo modelo en el mismo instante, dibujado en Isaac Sim.", pie_en = "The same model at the same instant, drawn in Isaac Sim."},
 ]
 
 [proyectos.secciones.tabla]
@@ -252,14 +286,14 @@ cabecera_en = ["", "Blender", "MuJoCo", "Isaac Sim"]
 filas = [
   ["Modelos 3D que admite", "glTF, OBJ, FBX, STL, USD, Alembic, .blend", "MJCF, OBJ, STL", "USD"],
   ["Error en la luz que refleja la Tierra", "0,4 %", "8 % en el peor caso", "2,5 %"],
-  ["Tiempo por imagen a 1280 × 720, con la Tierra", "0,30 s", "0,40 s", "0,35 s"],
-  ["Tiempo por imagen a 1920 × 1080, con la Tierra", "0,42 s", "0,83 s", "0,54 s"],
+  ["Tiempo por imagen a 1920 × 1080, con la Tierra, en un amanecer en órbita y con los ajustes rápidos", "0,049 s", "0,024 s", "0,041 s"],
+  ["Lo mismo con el cálculo de referencia de la Tierra", "0,42 s", "0,83 s", "0,54 s"],
 ]
 filas_en = [
   ["3D models it accepts", "glTF, OBJ, FBX, STL, USD, Alembic, .blend", "MJCF, OBJ, STL", "USD"],
   ["Error in the light the Earth reflects", "0.4 %", "8 % in the worst case", "2.5 %"],
-  ["Time per image at 1280 × 720, Earth included", "0.30 s", "0.40 s", "0.35 s"],
-  ["Time per image at 1920 × 1080, Earth included", "0.42 s", "0.83 s", "0.54 s"],
+  ["Time per image at 1920 × 1080, Earth included, through a sunrise in orbit and with the fast settings", "0.049 s", "0.024 s", "0.041 s"],
+  ["The same with the reference computation of the Earth", "0.42 s", "0.83 s", "0.54 s"],
 ]
 
 # ---------------------------------------------------------------- ponencias (sección «Ponencias»; con vídeos, cambia titulo_videos)
