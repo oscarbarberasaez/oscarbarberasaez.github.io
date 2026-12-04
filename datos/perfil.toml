@@ -306,7 +306,7 @@ estado = "Próximamente"
 estado_en = "Coming soon"
 frase = "Una capa de física orbital para simular robots en la tarjeta gráfica: lleva la órbita de cada entorno en doble precisión y aplica a cada cuerpo la gravedad, las perturbaciones y los pares del espacio dentro del paso de Isaac Lab, sin salir de la GPU. Sirve para entrenar en paralelo miles de robots de servicio en órbita."
 frase_en = "An orbital physics layer for simulating robots on the graphics card: it carries each environment's orbit in double precision and applies gravity, perturbations and space torques to every body inside the Isaac Lab step, without leaving the GPU. It is for training thousands of on-orbit servicing robots in parallel."
-imagen = "img/rpolab-sobrecoste.png"
+imagen = "img/rpolab-isaac.png"
 texto = """
 Un robot que repara o reposta un satélite no vive en el suelo: él y su objetivo caen juntos alrededor de la Tierra, y lo que importa es el movimiento de uno respecto del otro. Los simuladores de robots no saben de órbitas. RPOLab les añade esa física sin cambiar el motor: lleva una órbita de referencia por entorno y, en cada paso, aplica a cada cuerpo lo que el espacio le hace.
 
@@ -318,7 +318,7 @@ A robot that repairs or refuels a satellite does not live on the ground: it and 
 Each physical law is written once and compiled twice: into a double-precision CPU reference and into the graphics card's kernel. The GPU is always checked against that reference, with tolerances fixed before measuring, and every measurement is repeated by a second reviewer before it counts. What is not met is not hidden: it is written down in the project's list of limitations, together with what is not validated yet.
 """
 figuras = [
-  {imagen = "img/rpolab-sobrecoste.png", pie = "Lo que añade RPOLab al paso del motor, con un cuerpo libre por entorno, de 1024 a 65 536 entornos en una RTX 5080. Mediana de 5 procesos por punto, repetida por el revisor independiente; los tiempos valen para la versión medida.", pie_en = "What RPOLab adds to the engine's step, with one free body per environment, from 1024 to 65 536 environments on an RTX 5080. Median of 5 processes per point, repeated by the independent reviewer; the times hold for the version measured."},
+  {imagen = "img/rpolab-isaac.png", pie = "Un brazo robótico montado en un vehículo, junto a un objetivo libre, sobre la Tierra vista desde 500 km, en Isaac Sim con la capa de RPOLab. Captura real de la simulación, sin retoque; el vehículo y el objetivo son cajas, los colores son solo para dibujar y la posición de la Tierra es un telón elegido. La Tierra la dibuja el proyecto La Tierra desde órbita.", pie_en = "A robot arm mounted on a vehicle, next to a free target, above the Earth seen from 500 km, in Isaac Sim with the RPOLab layer. A real capture of the simulation, not retouched; the vehicle and the target are boxes, the colours are only for drawing and the Earth's position is a chosen backdrop. The Earth is drawn by the project The Earth from orbit."},
 ]
 datos = [
   {nombre = "Licencia", nombre_en = "License", valor = "Apache-2.0"},
@@ -390,6 +390,10 @@ El coste se mide con el banco de pruebas del propio proyecto y no tiene umbral: 
 texto_en = """
 Cost is measured with the project's own benchmark and has no threshold: it is reported, not judged. With one free body per environment, the layer adds about 5 % to the engine's step, and that share holds from a thousand to sixty-five thousand environments.
 """
+
+figuras = [
+  {imagen = "img/rpolab-sobrecoste.png", pie = "Lo que añade RPOLab al paso del motor, con un cuerpo libre por entorno, de 1024 a 65 536 entornos en una RTX 5080. Mediana de 5 procesos por punto, repetida por el revisor independiente; los tiempos valen para la versión medida.", pie_en = "What RPOLab adds to the engine's step, with one free body per environment, from 1024 to 65 536 environments on an RTX 5080. Median of 5 processes per point, repeated by the independent reviewer; the times hold for the version measured."},
+]
 
 [proyectos.secciones.tabla]
 cabecera = ["Entornos", "Motor solo", "Con RPOLab", "Añade"]
