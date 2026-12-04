@@ -296,6 +296,118 @@ filas_en = [
   ["The same with the reference computation of the Earth", "0.42 s", "0.83 s", "0.54 s"],
 ]
 
+[[proyectos]]
+clave = "rpolab"
+titulo = "RPOLab"
+titulo_en = "RPOLab"
+tipo = "Código abierto"
+tipo_en = "Open source"
+estado = "Próximamente"
+estado_en = "Coming soon"
+frase = "Una capa de física orbital para simular robots en la tarjeta gráfica: lleva la órbita de cada entorno en doble precisión y aplica a cada cuerpo la gravedad, las perturbaciones y los pares del espacio dentro del paso de Isaac Lab, sin salir de la GPU. Sirve para entrenar en paralelo miles de robots de servicio en órbita."
+frase_en = "An orbital physics layer for simulating robots on the graphics card: it carries each environment's orbit in double precision and applies gravity, perturbations and space torques to every body inside the Isaac Lab step, without leaving the GPU. It is for training thousands of on-orbit servicing robots in parallel."
+imagen = "img/rpolab-sobrecoste.png"
+texto = """
+Un robot que repara o reposta un satélite no vive en el suelo: él y su objetivo caen juntos alrededor de la Tierra, y lo que importa es el movimiento de uno respecto del otro. Los simuladores de robots no saben de órbitas. RPOLab les añade esa física sin cambiar el motor: lleva una órbita de referencia por entorno y, en cada paso, aplica a cada cuerpo lo que el espacio le hace.
+
+Cada ley física está escrita una sola vez y se compila dos veces: en una referencia de CPU en doble precisión y en el núcleo de la tarjeta gráfica. La GPU se compara siempre con esa referencia, con tolerancias fijadas antes de medir, y cada medida la repite un segundo revisor antes de darla por buena. Lo que no se cumple no se esconde: queda escrito en la lista de limitaciones del proyecto, junto con lo que todavía no está validado.
+"""
+texto_en = """
+A robot that repairs or refuels a satellite does not live on the ground: it and its target fall together around the Earth, and what matters is how one moves relative to the other. Robot simulators know nothing about orbits. RPOLab adds that physics without changing the engine: it carries one reference orbit per environment and, at every step, applies to every body what space does to it.
+
+Each physical law is written once and compiled twice: into a double-precision CPU reference and into the graphics card's kernel. The GPU is always checked against that reference, with tolerances fixed before measuring, and every measurement is repeated by a second reviewer before it counts. What is not met is not hidden: it is written down in the project's list of limitations, together with what is not validated yet.
+"""
+figuras = [
+  {imagen = "img/rpolab-sobrecoste.png", pie = "Lo que añade RPOLab al paso del motor, con un cuerpo libre por entorno, de 1024 a 65 536 entornos en una RTX 5080. Mediana de 5 procesos por punto, repetida por el revisor independiente; los tiempos valen para la versión medida.", pie_en = "What RPOLab adds to the engine's step, with one free body per environment, from 1024 to 65 536 environments on an RTX 5080. Median of 5 processes per point, repeated by the independent reviewer; the times hold for the version measured."},
+]
+datos = [
+  {nombre = "Licencia", nombre_en = "License", valor = "Apache-2.0"},
+  {nombre = "Lenguaje", nombre_en = "Language", valor = "C++ · CUDA · Python"},
+  {nombre = "Motor", nombre_en = "Engine", valor = "Isaac Lab 3.0 · Newton (MuJoCo-Warp)"},
+  {nombre = "Estado", nombre_en = "Status", valor = "Software de investigación", valor_en = "Research software"},
+]
+
+[[proyectos.cifras]]
+valor = "≈ 5 %"
+texto = "lo que añade al paso del motor, de 1024 a 65 536 entornos"
+texto_en = "what it adds to the engine's step, from 1024 to 65 536 environments"
+
+[[proyectos.cifras]]
+valor = "65 536"
+valor_en = "65,536"
+texto = "entornos en paralelo medidos en una sola tarjeta gráfica"
+texto_en = "parallel environments measured on a single graphics card"
+
+[[proyectos.cifras]]
+valor = "0 m"
+texto = "de diferencia entre la GPU y la referencia en doble precisión tras una órbita entera, con dos vehículos a 1 km"
+texto_en = "of difference between the GPU and the double-precision reference after a whole orbit, with two vehicles 1 km apart"
+
+[[proyectos.secciones]]
+titulo = "Qué se simula"
+titulo_en = "What is simulated"
+texto = """
+La gravedad se calcula como una pequeña desviación respecto de la órbita de referencia, para que el estado de cada cuerpo quepa en la precisión simple del motor sin perder exactitud. Sobre ella se suman, si se activan, las perturbaciones y los pares que sufre un satélite real.
+
+Los sensores (giróscopo, buscador de estrellas, acelerómetro, sensor solar y magnetómetro) leen el mismo estado, con su ruido reproducible por semilla y entorno. Los contactos los resuelve el motor: RPOLab no los implementa y no los da por validados.
+"""
+texto_en = """
+Gravity is computed as a small deviation from the reference orbit, so that each body's state fits in the engine's single precision without losing accuracy. On top of it come, when switched on, the perturbations and torques a real satellite feels.
+
+The sensors (gyroscope, star tracker, accelerometer, sun sensor and magnetometer) read the same state, with noise that is reproducible per seed and environment. Contacts are solved by the engine: RPOLab does not implement them and does not claim them validated.
+"""
+
+[proyectos.secciones.tabla]
+cabecera = ["Efecto", "Cómo se simula"]
+cabecera_en = ["Effect", "How it is simulated"]
+filas = [
+  ["Gravedad de la Tierra", "Punto masa y achatamiento (J2), con armónicos de mayor orden si se piden"],
+  ["Gradiente de gravedad", "El par que gira un cuerpo alargado hacia la Tierra"],
+  ["Sol y Luna", "Atracción como terceros cuerpos, con sus posiciones calculadas"],
+  ["Aire", "Resistencia atmosférica a la altura de la órbita"],
+  ["Luz", "Presión de radiación del Sol y de la Tierra, eclipses y albedo"],
+  ["Campo magnético", "Par magnético y par de corrientes inducidas"],
+  ["A bordo", "Ruedas de reacción, propulsores, consumo de combustible, chapoteo y apéndices flexibles"],
+  ["Movimiento relativo", "Referencia lineal (Clohessy–Wiltshire y Yamanaka–Ankersen) en la GPU"],
+]
+filas_en = [
+  ["Earth's gravity", "Point mass and flattening (J2), with higher-order harmonics on request"],
+  ["Gravity gradient", "The torque that turns an elongated body towards the Earth"],
+  ["Sun and Moon", "Attraction as third bodies, with their positions computed"],
+  ["Air", "Atmospheric drag at the orbit's altitude"],
+  ["Light", "Solar and Earth radiation pressure, eclipses and albedo"],
+  ["Magnetic field", "Magnetic torque and eddy-current torque"],
+  ["On board", "Reaction wheels, thrusters, fuel consumption, slosh and flexible appendages"],
+  ["Relative motion", "Linear reference (Clohessy–Wiltshire and Yamanaka–Ankersen) on the GPU"],
+]
+
+[[proyectos.secciones]]
+titulo = "Cuánto cuesta"
+titulo_en = "What it costs"
+texto = """
+El coste se mide con el banco de pruebas del propio proyecto y no tiene umbral: se informa, no se juzga. Con un cuerpo libre por entorno, la capa añade alrededor de un 5 % al paso del motor, y esa proporción se mantiene al pasar de mil a sesenta y cinco mil entornos.
+"""
+texto_en = """
+Cost is measured with the project's own benchmark and has no threshold: it is reported, not judged. With one free body per environment, the layer adds about 5 % to the engine's step, and that share holds from a thousand to sixty-five thousand environments.
+"""
+
+[proyectos.secciones.tabla]
+cabecera = ["Entornos", "Motor solo", "Con RPOLab", "Añade"]
+cabecera_en = ["Environments", "Engine alone", "With RPOLab", "Adds"]
+filas = [
+  ["1024", "0,638 ms", "0,674 ms", "5,7 %"],
+  ["4096", "0,791 ms", "0,831 ms", "5,1 %"],
+  ["16 384", "1,584 ms", "1,663 ms", "5,0 %"],
+  ["65 536", "5,760 ms", "6,035 ms", "4,8 %"],
+]
+filas_en = [
+  ["1,024", "0.638 ms", "0.674 ms", "5.7 %"],
+  ["4,096", "0.791 ms", "0.831 ms", "5.1 %"],
+  ["16,384", "1.584 ms", "1.663 ms", "5.0 %"],
+  ["65,536", "5.760 ms", "6.035 ms", "4.8 %"],
+]
+
+
 # ---------------------------------------------------------------- ponencias (sección «Ponencias»; con vídeos, cambia titulo_videos)
 [[videos]]
 titulo = "Resilient power pointing for CubeSats"
