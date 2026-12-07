@@ -485,6 +485,7 @@ def portada(perfil: dict, pubs: list[Pub], lang: str, sitio: Sitio, err: Errores
         for i, it in enumerate(perfil[clave_sec]):
             donde = f"perfil.toml {clave_sec}[{i}]"
             titulo = e(tr(it, "titulo", lang, err, donde))
+            estado = tr(it, "estado", lang, err, donde)   # p. ej. «Próximamente»: sale como etiqueta
             img = f'<img src="{raiz}img/{e(Path(it["imagen"]).name)}" alt="" loading="lazy">' if it.get("imagen") else ""
             if clave_sec == "proyectos" and it.get("clave"):   # tiene página propia
                 ir = e(sitio.rel(aqui, sitio.proy(lang, it["clave"])))
@@ -495,6 +496,8 @@ def portada(perfil: dict, pubs: list[Pub], lang: str, sitio: Sitio, err: Errores
             enl = "".join(f'<a href="{e(relativa(tr(x, "url", lang), raiz))}">{e(tr(x, "texto", lang, err, donde))}</a>'
                           for x in it.get("enlaces", []))
             enl = f'<div class="enlaces">{enl}</div>' if enl else ""
+            if estado:
+                titulo += f' <span class="etq estado">{e(estado)}</span>'
             s.append(f'    <div class="fila">{img}<h4>{titulo}</h4>'
                      f'<p>{cursivas(tr(it, "frase", lang, err, donde))}</p>{enl}</div>\n')
         s.append("  </div>\n</section>\n")
@@ -731,6 +734,9 @@ def pagina_proyecto(it: dict, perfil: dict, lang: str, sitio: Sitio, err: Errore
              f'  <nav><a class="volver" href="{sitio.rel(aqui, sitio.portada(lang))}#proyectos">{t["volver_proy"]}</a>'
              f'{cambio_idioma(lang, sitio.rel(aqui, sitio.proy(otro, clave)))}</nav>\n</header>\n')
     tipo = tr(it, "tipo", lang, err, donde) or t["proyecto"]
+    estado = tr(it, "estado", lang, err, donde)
+    if estado:
+        tipo += f" · {estado.lower()}"
     bot = "".join(f'<a{chr(32) + "class=" + chr(34) + "pdf" + chr(34) if i == 0 else ""} '
                   f'href="{e(relativa(tr(x, "url", lang), raiz))}">{e(tr(x, "texto", lang, err, donde))}</a>'
                   for i, x in enumerate(it.get("enlaces", [])))

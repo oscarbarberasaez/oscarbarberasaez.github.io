@@ -35,6 +35,7 @@ Cada `[[proyectos]]` de `perfil.toml` es una tarjeta de la sección «Proyectos�
 |---|---|
 | `clave` | La URL de la página (letras, números, `-` y `_`) |
 | `tipo` | La etiqueta roja sobre el título, p. ej. «Código abierto» (por defecto, «Proyecto») |
+| `estado` | Opcional, p. ej. «Próximamente» (con `estado_en`): etiqueta junto al título en la tarjeta y tras el tipo en la página. Sin `enlaces`, la tarjeta no sale de la web |
 | `enlaces` | Los botones de la página (el primero, en rojo) y los enlaces de la tarjeta |
 | `datos` | Lista de `{nombre, valor}` para la ficha, a la derecha del título (licencia, lenguaje…) |
 | `figuras` | Lista de `{imagen, pie}`: la primera, a todo el ancho; las demás, en galería |

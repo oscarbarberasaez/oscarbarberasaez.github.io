@@ -471,3 +471,16 @@ def test_proyecto_mal_definido_para(tmp_path):
         base = tmp_path / str(i)
         base.mkdir()
         falla_con(base, perfil_con(base, cambiar), mensaje)
+
+
+def test_proyecto_con_estado(tmp_path):
+    """«estado» (p. ej. «Próximamente») sale como etiqueta en la tarjeta y tras el tipo en la página, en cada idioma."""
+    d = perfil_con(tmp_path, lambda t: t.replace('clave = "nombre-del-proyecto"',
+                                                 'clave = "nombre-del-proyecto"\nestado = "Próximamente"\n'
+                                                 'estado_en = "Coming soon"'))
+    out = tmp_path / "sitio"
+    generar.generar(d, out)
+    assert '<span class="etq estado">Próximamente</span></h4>' in (out / "index.html").read_text(encoding="utf-8")
+    assert '<span class="etq estado">Coming soon</span></h4>' in (out / "en/index.html").read_text(encoding="utf-8")
+    assert "Código abierto · próximamente" in (out / "proyectos/nombre-del-proyecto/index.html").read_text(encoding="utf-8")
+    assert "Open source · coming soon" in (out / "en/projects/nombre-del-proyecto/index.html").read_text(encoding="utf-8")
