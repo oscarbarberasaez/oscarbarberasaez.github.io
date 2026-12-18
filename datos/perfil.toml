@@ -133,7 +133,7 @@ fichas = [
   {valor = "0,6–1,4 %", valor_en = "0.6–1.4 %", titulo = "La imagen a media resolución", titulo_en = "The half-resolution image", texto = "de brillo por píxel, de media, al calcular uno de cada cuatro píxeles y ampliar la imagen, frente a calcularla entera. Tarda cuatro veces menos.", texto_en = "of brightness per pixel, on average, when computing one pixel in four and enlarging the image, against computing it in full. It takes four times less."},
   {valor = "< 1 %", titulo = "La luz que la Tierra refleja sobre el satélite", titulo_en = "The light the Earth reflects onto the satellite", texto = "frente al cálculo directo en un caso sencillo: una Tierra gris y sin aire.", texto_en = "against the direct computation in a simple case: a grey Earth with no air."},
   {valor = "0,4 %", valor_en = "0.4 %", titulo = "Esa misma luz, ya dentro de cada motor", titulo_en = "That same light, once inside each engine", texto = "en Blender, frente a la que calcula el programa; 2,5 % en Isaac Sim (8–14 % al atardecer) y 8 % en el peor caso de MuJoCo.", texto_en = "in Blender, against the one the program computes; 2.5 % in Isaac Sim (8–14 % at sunset) and 8 % in MuJoCo's worst case."},
-  {valor = "2 de 255", valor_en = "2 of 255", titulo = "El cálculo rápido, en sus dos niveles", titulo_en = "The fast computation, at both its levels", texto = "niveles de diferencia, como mucho, en el 95 % de los píxeles de 21 de las 22 imágenes comparadas con el cálculo de referencia; en un atardecer, 6, lo mismo que difiere el de referencia de sí mismo al cambiar su muestreo al azar. Se compararon de día, de noche, al atardecer, en el borde del planeta y al cambiar la zona de detalle, en imágenes sueltas y en 4 secuencias.", texto_en = "levels of difference at most in 95 % of the pixels of 21 of the 22 images compared with the reference computation; at one dusk, 6, as much as the reference differs from itself when its random sampling changes. They were compared by day, at night, at dusk, at the planet's edge and when the detailed area changes, in single images and in 4 sequences."},
+  {valor = "2 de 255", valor_en = "2 of 255", titulo = "El cálculo rápido, en sus dos niveles", titulo_en = "The fast computation, at both its levels", texto = "niveles de diferencia, como mucho, en el 95 % de los píxeles de 21 de las 22 imágenes comparadas con el cálculo de referencia. La otra, un atardecer, da 6: lo mismo que varía la referencia consigo misma.", texto_en = "levels of difference at most in 95 % of the pixels of 21 of the 22 images compared with the reference computation. The other one, a dusk, gives 6: as much as the reference varies from itself."},
   {valor = "Provisional", titulo = "El sombreado de las nubes", titulo_en = "The shading of the clouds", texto = "No hay una referencia con la que compararlo.", texto_en = "There is no reference to compare it with.", provisional = true},
   {valor = "Provisional", titulo = "La exposición de la cámara", titulo_en = "The exposure of the camera", texto = "Tampoco tiene referencia.", texto_en = "It has no reference either.", provisional = true},
 ]
@@ -193,23 +193,23 @@ titular_en = "More than ten times faster, for video."
 entradilla = "Sigue cada rayo de principio a fin en un solo programa de la tarjeta gráfica (NVIDIA Warp), con las mismas ecuaciones que el cálculo de referencia."
 entradilla_en = "It follows each ray from start to end in a single program on the graphics card (NVIDIA Warp), with the same equations as the reference computation."
 texto = """
-El cálculo de referencia recorre la imagen por etapas, y cada etapa trabaja sobre millones de rayos a la vez. El rápido, opcional, hace todo el camino de cada rayo de una vez.
+El cálculo original, con PyTorch, es el que sirve de referencia: recorre la imagen por etapas, y cada etapa trabaja sobre millones de rayos a la vez. El rápido, opcional, va rayo a rayo: hace todo el camino de cada uno de una vez.
 
 Tiene dos niveles. El primero da la misma imagen que el de referencia. El segundo, de tiempo real, lee de una tabla la luz que dispersa el aire, en vez de calcularla rayo a rayo; la tabla se reaprovecha de una imagen a la siguiente mientras la cámara y el Sol apenas se mueven.
 
 Las medidas son con Linux. En Windows cada imagen tarda lo mismo, con 1 ms de diferencia, y el vídeo de la órbita va a unas 52 imágenes por segundo, también con los mapas de detalle dentro de WSL.
 """
 texto_en = """
-The reference computation goes through the image in stages, and each stage works on millions of rays at once. The optional fast one makes the whole journey of each ray in one go.
+The original computation, with PyTorch, is the one used as the reference: it goes through the image in stages, and each stage works on millions of rays at once. The optional fast one goes ray by ray: it makes the whole journey of each one in one go.
 
 It has two levels. The first gives the same image as the reference. The second, for real time, reads the light scattered by the air from a table instead of computing it ray by ray; the table is reused from one image to the next while the camera and the Sun barely move.
 
 The measurements are under Linux. On Windows each image takes the same, within 1 ms, and the video of the orbit runs at about 52 frames per second, also with the detailed maps inside WSL.
 """
 graficas = [
-  {tipo = "barras", titulo = "Vídeo de la órbita en Full HD", titulo_en = "Video of the orbit in Full HD", nota = "RTX 5080 · Linux", nota_en = "RTX 5080 · Linux", unidad = "imágenes por segundo", unidad_en = "frames per second", maximo = 60, categorias = ["De referencia", "Rápido, misma imagen", "Rápido, tiempo real"], categorias_en = ["Reference", "Fast, same image", "Fast, real time"], subtitulos = ["0,26 s de día · 0,52 s de noche", "0,019 s · 0,028 s", "0,016 s · 0,020 s"], subtitulos_en = ["0.26 s by day · 0.52 s at night", "0.019 s · 0.028 s", "0.016 s · 0.020 s"], destacado = [2, 0], series = [
+  {tipo = "barras", titulo = "Vídeo de la órbita en Full HD", titulo_en = "Video of the orbit in Full HD", nota = "RTX 5080 · Linux", nota_en = "RTX 5080 · Linux", unidad = "imágenes por segundo", unidad_en = "frames per second", maximo = 60, categorias = ["Por etapas", "Rayo a rayo", "Rayo a rayo, aire en tabla"], categorias_en = ["In stages", "Ray by ray", "Ray by ray, air from a table"], subtitulos = ["el cálculo original (PyTorch)", "da la misma imagen", "el nivel de tiempo real"], subtitulos_en = ["the original computation (PyTorch)", "gives the same image", "the real-time level"], destacado = [2, 0], series = [
     {nombre = "Imágenes por segundo", nombre_en = "Frames per second", valores = [2, 48, 54]},
-  ], pie = "Debajo de cada cálculo, lo que tarda una imagen suelta de día y de noche.", pie_en = "Under each computation, the time a single image takes by day and at night."},
+  ], pie = "Una imagen suelta de día tarda 0,26 s por etapas, 0,019 s rayo a rayo y 0,016 s con el aire en tabla; de noche, 0,52, 0,028 y 0,020 s.", pie_en = "A single image by day takes 0.26 s in stages, 0.019 s ray by ray and 0.016 s with the air from a table; at night, 0.52, 0.028 and 0.020 s."},
 ]
 
 [[proyectos.secciones]]
