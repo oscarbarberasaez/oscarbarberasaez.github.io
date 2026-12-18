@@ -124,8 +124,8 @@ titulo = "Cómo se ha comprobado"
 titulo_en = "How it has been checked"
 titular = "Cada parte, frente a una referencia."
 titular_en = "Each part, against a reference."
-entradilla = "Lo que admite comprobación se compara con un cálculo independiente o con observaciones, y se mide la diferencia. Lo que no tiene referencia queda como provisional."
-entradilla_en = "What can be checked is compared with an independent computation or with observations, and the difference is measured. What has no reference stays provisional."
+entradilla = "Lo que admite comprobación se compara con un cálculo independiente o con observaciones, y se mide la diferencia."
+entradilla_en = "What can be checked is compared with an independent computation or with observations, and the difference is measured."
 fichas = [
   {valor = "4 %", titulo = "La luz que dispersa el aire", titulo_en = "The light scattered by the air", texto = "menos de media que un cálculo lento y exacto, programado aparte, que sigue millones de fotones uno a uno (Monte Carlo); 18 % en el peor caso, mirando muy de lado hacia el Sol.", texto_en = "less on average than a slow, exact computation, programmed separately, that follows millions of photons one by one (Monte Carlo); 18 % at worst, looking far sideways towards the Sun."},
   {valor = "< 0,1 mm", valor_en = "< 0.1 mm", titulo = "Dónde cae cada píxel en el suelo", titulo_en = "Where each pixel lands on the ground", texto = "de diferencia con el cálculo geométrico exacto.", texto_en = "of difference from the exact geometric computation."},
@@ -133,9 +133,9 @@ fichas = [
   {valor = "0,6–1,4 %", valor_en = "0.6–1.4 %", titulo = "La imagen a media resolución", titulo_en = "The half-resolution image", texto = "de brillo por píxel, de media, al calcular uno de cada cuatro píxeles y ampliar la imagen, frente a calcularla entera. Tarda cuatro veces menos.", texto_en = "of brightness per pixel, on average, when computing one pixel in four and enlarging the image, against computing it in full. It takes four times less."},
   {valor = "< 1 %", titulo = "La luz que la Tierra refleja sobre el satélite", titulo_en = "The light the Earth reflects onto the satellite", texto = "frente al cálculo directo en un caso sencillo: una Tierra gris y sin aire.", texto_en = "against the direct computation in a simple case: a grey Earth with no air."},
   {valor = "0,4 %", valor_en = "0.4 %", titulo = "Esa misma luz, ya dentro de cada motor", titulo_en = "That same light, once inside each engine", texto = "en Blender, frente a la que calcula el programa; 2,5 % en Isaac Sim (8–14 % al atardecer) y 8 % en el peor caso de MuJoCo.", texto_en = "in Blender, against the one the program computes; 2.5 % in Isaac Sim (8–14 % at sunset) and 8 % in MuJoCo's worst case."},
-  {valor = "2 de 255", valor_en = "2 of 255", titulo = "El cálculo rápido, en sus dos niveles", titulo_en = "The fast computation, at both its levels", texto = "niveles de diferencia, como mucho, en el 95 % de los píxeles de 21 de las 22 imágenes comparadas con el cálculo de referencia; en un atardecer, 6, lo mismo que difiere el de referencia de sí mismo al cambiar su muestreo al azar. Se compararon de día, de noche, al atardecer, en el borde del planeta y al cambiar la zona de detalle, en imágenes sueltas y en 4 secuencias.", texto_en = "levels of difference at most in 95 % of the pixels of 21 of the 22 images compared with the reference computation; at one dusk, 6, as much as the reference differs from itself when its random sampling changes. They were compared by day, at night, at dusk, at the planet's edge and when the detailed area changes, in single images and in 4 sequences."},
-  {valor = "Provisional", titulo = "El sombreado de las nubes", titulo_en = "The shading of the clouds", texto = "No hay una referencia con la que compararlo.", texto_en = "There is no reference to compare it with.", provisional = true},
-  {valor = "Provisional", titulo = "La exposición de la cámara", titulo_en = "The exposure of the camera", texto = "Tampoco tiene referencia.", texto_en = "It has no reference either.", provisional = true},
+  {valor = "2 de 255", valor_en = "2 of 255", titulo = "El cálculo rápido, en sus dos niveles", titulo_en = "The fast computation, at both its levels", texto = "niveles de diferencia, como mucho, en el 95 % de los píxeles de 21 de las 22 imágenes comparadas con el cálculo de referencia. La otra, un atardecer, da 6: lo mismo que varía la referencia consigo misma.", texto_en = "levels of difference at most in 95 % of the pixels of 21 of the 22 images compared with the reference computation. The other one, a dusk, gives 6: as much as the reference varies from itself."},
+  {valor = "3 %", titulo = "El sombreado de las nubes", titulo_en = "The shading of the clouds", texto = "de diferencia mediana con el cálculo exacto en nubes gruesas vistas desde arriba, con el Sol alto. Las finas y las vistas a contraluz se alejan mucho más.", texto_en = "median difference from the exact computation for thick clouds seen from above, with the Sun high. Thin ones, and those seen against the light, depart much further."},
+  {valor = "0,2–0,5", valor_en = "0.2–0.5", titulo = "La exposición de la cámara", titulo_en = "The exposure of the camera", texto = "pasos de diferencia con 35 fotos de la ISS del mismo día, dibujadas con el tiempo, el diafragma y el ISO de cada una. Los JPEG del catálogo no dejan fijar el nivel absoluto.", texto_en = "stops of difference from 35 ISS photographs of the same day, drawn with each one's shutter time, aperture and ISO. The catalogue's JPEGs do not pin down the absolute level."},
 ]
 
 [[proyectos.secciones]]
@@ -193,23 +193,23 @@ titular_en = "More than ten times faster, for video."
 entradilla = "Sigue cada rayo de principio a fin en un solo programa de la tarjeta gráfica (NVIDIA Warp), con las mismas ecuaciones que el cálculo de referencia."
 entradilla_en = "It follows each ray from start to end in a single program on the graphics card (NVIDIA Warp), with the same equations as the reference computation."
 texto = """
-El cálculo de referencia recorre la imagen por etapas, y cada etapa trabaja sobre millones de rayos a la vez. El rápido, opcional, hace todo el camino de cada rayo de una vez.
+El cálculo original, con PyTorch, es el que sirve de referencia: recorre la imagen por etapas, y cada etapa trabaja sobre millones de rayos a la vez. El rápido, opcional, va rayo a rayo: hace todo el camino de cada uno de una vez.
 
 Tiene dos niveles. El primero da la misma imagen que el de referencia. El segundo, de tiempo real, lee de una tabla la luz que dispersa el aire, en vez de calcularla rayo a rayo; la tabla se reaprovecha de una imagen a la siguiente mientras la cámara y el Sol apenas se mueven.
 
 Las medidas son con Linux. En Windows cada imagen tarda lo mismo, con 1 ms de diferencia, y el vídeo de la órbita va a unas 52 imágenes por segundo, también con los mapas de detalle dentro de WSL.
 """
 texto_en = """
-The reference computation goes through the image in stages, and each stage works on millions of rays at once. The optional fast one makes the whole journey of each ray in one go.
+The original computation, with PyTorch, is the one used as the reference: it goes through the image in stages, and each stage works on millions of rays at once. The optional fast one goes ray by ray: it makes the whole journey of each one in one go.
 
 It has two levels. The first gives the same image as the reference. The second, for real time, reads the light scattered by the air from a table instead of computing it ray by ray; the table is reused from one image to the next while the camera and the Sun barely move.
 
 The measurements are under Linux. On Windows each image takes the same, within 1 ms, and the video of the orbit runs at about 52 frames per second, also with the detailed maps inside WSL.
 """
 graficas = [
-  {tipo = "barras", titulo = "Vídeo de la órbita en Full HD", titulo_en = "Video of the orbit in Full HD", nota = "RTX 5080 · Linux", nota_en = "RTX 5080 · Linux", unidad = "imágenes por segundo", unidad_en = "frames per second", maximo = 60, categorias = ["De referencia", "Rápido, misma imagen", "Rápido, tiempo real"], categorias_en = ["Reference", "Fast, same image", "Fast, real time"], subtitulos = ["0,26 s de día · 0,52 s de noche", "0,019 s · 0,028 s", "0,016 s · 0,020 s"], subtitulos_en = ["0.26 s by day · 0.52 s at night", "0.019 s · 0.028 s", "0.016 s · 0.020 s"], destacado = [2, 0], series = [
+  {tipo = "barras", titulo = "Vídeo de la órbita en Full HD", titulo_en = "Video of the orbit in Full HD", nota = "RTX 5080 · Linux", nota_en = "RTX 5080 · Linux", unidad = "imágenes por segundo", unidad_en = "frames per second", maximo = 60, categorias = ["Por etapas", "Rayo a rayo", "Rayo a rayo, aire en tabla"], categorias_en = ["In stages", "Ray by ray", "Ray by ray, air from a table"], subtitulos = ["el cálculo original (PyTorch)", "da la misma imagen", "el nivel de tiempo real"], subtitulos_en = ["the original computation (PyTorch)", "gives the same image", "the real-time level"], destacado = [2, 0], series = [
     {nombre = "Imágenes por segundo", nombre_en = "Frames per second", valores = [2, 48, 54]},
-  ], pie = "Debajo de cada cálculo, lo que tarda una imagen suelta de día y de noche.", pie_en = "Under each computation, the time a single image takes by day and at night."},
+  ], pie = "Una imagen suelta de día tarda 0,25 s por etapas, 0,019 s rayo a rayo y 0,016 s con el aire en tabla; de noche, 0,54, 0,028 y 0,020 s.", pie_en = "A single image by day takes 0.25 s in stages, 0.019 s ray by ray and 0.016 s with the air from a table; at night, 0.54, 0.028 and 0.020 s."},
 ]
 
 [[proyectos.secciones]]
@@ -226,7 +226,7 @@ Funciona paso a paso: la simulación dice dónde están el satélite y la cámar
 
 La exposición se ajusta sola a lo largo de la secuencia, como en una cámara: de día, al anochecer, de noche y al amanecer, sin saltos de brillo.
 
-En Windows, el programa que dibuja la Tierra corre directamente en el sistema e intercambia las imágenes con el motor por memoria compartida. Hay dos ajustes. El de empezar dibuja cada imagen de la Tierra desde cero, con un rayo por píxel. El de resultados y vídeo reaprovecha los rayos de la Tierra de una imagen a la siguiente y lanza cuatro por píxel donde no puede, para que la Tierra no parpadee.
+En Windows, el programa que dibuja la Tierra corre directamente en el sistema e intercambia las imágenes con el motor por memoria compartida. Hay dos ajustes. El de empezar es el más rápido: dibuja cada imagen de la Tierra desde cero, con un rayo por el centro de cada píxel, y los detalles finos, como las costas o el borde de las nubes, parpadean de una imagen a otra. El de resultados y vídeo gasta más tiempo para que no parpadeen. También lanza un rayo por píxel, pero cada vez por un punto distinto del suelo, y lo suma a los de las 16 imágenes anteriores, llevados a donde cae ahora ese suelo; donde no tiene imágenes anteriores (el espacio junto al borde del planeta, el suelo que acaba de aparecer) lanza cuatro por píxel. Reaprovechar le da la calidad de 16 rayos por píxel sin tener que lanzarlos, pero no lo hace más rápido que el de empezar: la suma y los rayos de más cuestan tiempo, y además cubre con detalle una zona de la Tierra más grande.
 
 Las imágenes por segundo de las gráficas son con el Jason-3, a 1920 × 1080, en una aproximación de 10 s de día sobre Hawái (300 pasos a 30 por segundo), en Windows 11 con una RTX 5080; cada valor es la mediana de tres o cuatro repeticiones.
 """
@@ -237,7 +237,7 @@ It works step by step: the simulation says where the satellite and the camera ar
 
 The exposure adjusts itself along the sequence, as in a camera: by day, at dusk, at night and at sunrise, with no jumps in brightness.
 
-On Windows, the program that draws the Earth runs directly on the system and exchanges the images with the engine through shared memory. There are two settings. The one to start with draws each image of the Earth from scratch, with one ray per pixel. The one for results and video reuses the Earth's rays from one image to the next and casts four per pixel where it cannot, so that the Earth does not flicker.
+On Windows, the program that draws the Earth runs directly on the system and exchanges the images with the engine through shared memory. There are two settings. The one to start with is the fastest: it draws each image of the Earth from scratch, with one ray through the centre of each pixel, and fine details, such as coastlines or the edges of clouds, flicker from one image to the next. The one for results and video spends more time so that they do not. It also casts one ray per pixel, but each time through a different point of the ground, and adds it to those of the 16 previous images, carried to where that ground now falls; where it has no previous images (the space next to the planet's edge, ground that has just come into view) it casts four per pixel. Reusing gives it the quality of 16 rays per pixel without casting them, but does not make it faster than the one to start with: the sum and the extra rays take time, and it also covers a larger area of the Earth in detail.
 
 The frames per second in the charts are with Jason-3, at 1920 × 1080, through a 10 s approach by day over Hawaii (300 steps at 30 per second), on Windows 11 with an RTX 5080; each value is the median of three or four runs.
 """
