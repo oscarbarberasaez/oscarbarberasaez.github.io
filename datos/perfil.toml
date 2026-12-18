@@ -197,14 +197,14 @@ El cálculo de referencia recorre la imagen por etapas, y cada etapa trabaja sob
 
 Tiene dos niveles. El primero da la misma imagen que el de referencia. El segundo, de tiempo real, lee de una tabla la luz que dispersa el aire, en vez de calcularla rayo a rayo; la tabla se reaprovecha de una imagen a la siguiente mientras la cámara y el Sol apenas se mueven.
 
-Las medidas son con Linux. En Windows cada imagen tarda lo mismo, con 1 ms de diferencia. El vídeo de la órbita va igual de rápido si los mapas de detalle están en el disco de Windows; si están dentro de WSL, baja a unas 27 imágenes por segundo, porque Windows los lee como si estuvieran en otro equipo de la red.
+Las medidas son con Linux. En Windows cada imagen tarda lo mismo, con 1 ms de diferencia, y el vídeo de la órbita va a unas 52 imágenes por segundo, también con los mapas de detalle dentro de WSL.
 """
 texto_en = """
 The reference computation goes through the image in stages, and each stage works on millions of rays at once. The optional fast one makes the whole journey of each ray in one go.
 
 It has two levels. The first gives the same image as the reference. The second, for real time, reads the light scattered by the air from a table instead of computing it ray by ray; the table is reused from one image to the next while the camera and the Sun barely move.
 
-The measurements are under Linux. On Windows each image takes the same, within 1 ms. The video of the orbit runs just as fast if the detailed maps are on the Windows disk; if they are inside WSL, it drops to about 27 frames per second, because Windows reads them as if they were on another computer on the network.
+The measurements are under Linux. On Windows each image takes the same, within 1 ms, and the video of the orbit runs at about 52 frames per second, also with the detailed maps inside WSL.
 """
 graficas = [
   {tipo = "barras", titulo = "Vídeo de la órbita en Full HD", titulo_en = "Video of the orbit in Full HD", nota = "RTX 5080 · Linux", nota_en = "RTX 5080 · Linux", unidad = "imágenes por segundo", unidad_en = "frames per second", maximo = 60, categorias = ["De referencia", "Rápido, misma imagen", "Rápido, tiempo real"], categorias_en = ["Reference", "Fast, same image", "Fast, real time"], subtitulos = ["0,26 s de día · 0,52 s de noche", "0,019 s · 0,028 s", "0,016 s · 0,020 s"], subtitulos_en = ["0.26 s by day · 0.52 s at night", "0.019 s · 0.028 s", "0.016 s · 0.020 s"], destacado = [2, 0], series = [
