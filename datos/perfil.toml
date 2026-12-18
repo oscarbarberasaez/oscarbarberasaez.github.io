@@ -88,9 +88,9 @@ texto = "detalle de las nubes y del suelo, en todo el planeta"
 texto_en = "detail of the clouds and the ground, over the whole planet"
 
 [[proyectos.cifras]]
-valor = "75 fps"
-texto = "imágenes por segundo en Full HD con la Tierra y un satélite dibujado en MuJoCo, con la cámara en movimiento y la secuencia dada de antemano"
-texto_en = "frames per second in Full HD with the Earth and a satellite drawn in MuJoCo, with a moving camera and the sequence given in advance"
+valor = "54 fps"
+texto = "imágenes por segundo en Full HD con la Tierra y un satélite dibujado en MuJoCo, con la cámara en movimiento, en bucle cerrado"
+texto_en = "frames per second in Full HD with the Earth and a satellite drawn in MuJoCo, with a moving camera, in a closed loop"
 
 [[proyectos.secciones]]
 titulo = "Qué se simula"
