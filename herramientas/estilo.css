@@ -108,6 +108,14 @@ section{margin-top:72px;border-top:8px solid var(--tinta);padding-top:16px}
 a.mini{display:block}
 .fila h4 a{text-decoration:none}
 .fila h4 a:hover{color:var(--rojo-texto)}
+/* una sola tarjeta en la sección: la imagen a la izquierda y el texto a su lado, sin dejar dos tercios vacíos */
+.filas.uno{grid-template-columns:minmax(0,1fr)}
+.filas.uno .fila{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 40px;align-content:start;padding-top:16px}
+.filas.uno .fila>.mini{grid-row:1 / span 4;margin-bottom:0}
+.filas.uno .fila>:not(.mini){grid-column:2}
+.filas.uno .fila h4{font-size:26px;margin-bottom:10px}
+.filas.uno .fila p{font-size:17px;line-height:1.55}
+.filas.uno .fila .enlaces{margin-top:14px}
 
 footer{margin-top:96px;border-top:1px solid var(--tinta);padding:14px 0 48px;display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;font-size:15px;color:var(--gris-texto)}
 footer b{font:700 14px/1.3 var(--estructura);color:var(--tinta)}
@@ -141,8 +149,8 @@ main.art{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0 56
 .dato:first-child{border-top:0}
 .dato b{display:block;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris-texto);margin-bottom:2px}
 
-/* página de un proyecto: a todo el ancho. Título y ficha arriba, figura principal, cifras,
-   y secciones numeradas con el texto a la izquierda y su tabla a la derecha */
+/* página de un proyecto: a todo el ancho. Título y ficha arriba, figura principal, cifras y secciones
+   numeradas (cuadro rojo, titular y entradilla) con texto justificado, gráficas de los datos y fichas */
 main.art.proy{display:block}
 .entradilla{margin:0;max-width:62ch;font-size:21px;line-height:1.42;color:var(--texto-2);font-variation-settings:"opsz" 28;text-wrap:pretty}
 .proy .cabeza{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 64px;align-items:end}
@@ -156,7 +164,7 @@ main.art.proy{display:block}
 .cifra{border-top:2px solid var(--tinta);padding:12px 0 4px}
 .cifra b{display:block;font:900 54px/1 var(--estructura);font-stretch:85%;letter-spacing:-.03em;color:var(--rojo-texto);white-space:nowrap}
 .cifra span{display:block;margin-top:8px;font-size:15.5px;line-height:1.4;color:var(--texto-2);max-width:26ch}
-.proy .texto p{margin:0 0 14px;font-size:17.5px;line-height:1.55;max-width:68ch;text-wrap:pretty}
+.proy .texto p{margin:0 0 14px;font-size:17.5px;line-height:1.6;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .proy .texto p:last-child{margin-bottom:0}
 .proy>.texto{margin-top:36px}
 .proy>.texto p{font-size:19px}
@@ -165,9 +173,52 @@ main.art.proy{display:block}
 .galeria.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .galeria figure{margin-top:28px;min-width:0}
 .galeria figure img{aspect-ratio:16/9;object-fit:cover}
-.proy .cab-sec h2{margin:0;font:800 30px/1 var(--estructura);font-stretch:92%;letter-spacing:-.02em}
-.bloque{margin-top:20px}
-.bloque.doble{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 40px;align-items:start}
+.cab-proy{display:grid;grid-template-columns:84px minmax(0,7fr) minmax(0,5fr);gap:0 32px;align-items:start;margin:16px 0 36px}
+.cab-proy .n{width:84px;height:84px;background:var(--rojo);color:var(--sobre-rojo);font:900 34px/1 var(--estructura);font-stretch:85%;display:flex;align-items:flex-end;padding:0 0 11px 9px}
+.cab-proy h2{margin:2px 0 0;font:800 42px/1.03 var(--estructura);font-stretch:92%;letter-spacing:-.025em;text-wrap:balance}
+.cab-proy .entr{margin:4px 0 0;font-size:18px;line-height:1.45;font-style:italic;color:var(--texto-2);text-wrap:pretty}
+.bloque{margin-top:8px}
+.bloque>.texto:not(.dos){max-width:72ch}
+.proy .texto.dos{columns:2;column-gap:56px}
+.bloque.lado{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;align-items:start}
+.bloque.lado>.texto{max-width:none}
+.graficas{display:grid;gap:32px 56px;margin-top:36px}
+.graficas.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.graf{margin:0;border-top:2px solid var(--tinta);padding-top:10px;min-width:0}
+.graf-cab{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px;font-size:16px;font-style:italic}
+.graf-cab b{font:800 13.5px/1 var(--estructura);font-style:normal;color:var(--rojo-texto);margin-right:8px}
+.graf-cab .nota{font:500 12.5px/1.3 var(--estructura);font-style:normal;color:var(--gris-texto)}
+.graf-svg{overflow-x:auto}
+.graf svg{display:block;width:100%;height:auto;min-width:500px;font-family:var(--estructura)}
+.graf .t{fill:var(--tinta)}
+.graf .g{fill:var(--gris-texto)}
+.graf .r{fill:var(--rojo-texto)}
+.graf .voz{font-family:var(--voz);font-style:italic}
+.graf .b-0{fill:var(--tinta)}
+.graf .b-1{fill:var(--gris)}
+.graf .b-r{fill:var(--rojo)}
+.graf .rej{stroke:var(--rejilla);stroke-width:1}
+.graf .eje,.graf .l-t{stroke:var(--tinta)}
+.graf .l-r{stroke:var(--rojo)}
+.graf .m-t{fill:var(--papel);stroke:var(--tinta)}
+.graf figcaption{padding-top:10px}
+.fichas{display:grid;gap:0 32px;margin-top:40px}
+.fichas.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fichas.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fichas.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fichas.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px}
+.fi{border-top:1px solid var(--tinta);padding:12px 0 28px;min-width:0;display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:6px;align-content:start}
+.fi>*{grid-column:2}
+.fi-n{grid-column:1 !important;grid-row:1 / span 3;font:800 13.5px/1.7 var(--estructura);color:var(--rojo-texto);font-variant-numeric:tabular-nums}
+.fi-v{display:block;font:900 40px/1 var(--estructura);font-stretch:85%;letter-spacing:-.025em;margin:2px 0 12px;white-space:nowrap}
+.fi h3{margin:0 0 6px;font:800 18px/1.2 var(--estructura);font-stretch:92%;letter-spacing:-.01em}
+.fi p{margin:0;font-size:15.5px;line-height:1.5;color:var(--texto-2);text-wrap:pretty}
+.fi.prov{border-top-style:dashed}
+.fi.prov .fi-v{font-size:28px;color:var(--gris-texto);margin-top:8px}
+.fichas.c5 .fi{grid-template-columns:minmax(0,1fr)}
+.fichas.c5 .fi>*,.fichas.c5 .fi-n{grid-column:1 !important;grid-row:auto}
+.fichas.c5 .fi-n{margin-bottom:6px}
+.datos-fig{margin-top:12px;border-top:1px solid var(--tinta)}
 .tabla{overflow-x:auto;min-width:0}
 .tabla table{width:100%;border-collapse:collapse;font:400 14.5px/1.4 var(--estructura);font-variant-numeric:tabular-nums}
 .tabla thead th{border-top:2px solid var(--tinta);border-bottom:1px solid var(--tinta);padding:9px 16px 8px 0;text-align:left;vertical-align:bottom;font-weight:800;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--gris-texto)}
@@ -176,6 +227,11 @@ main.art.proy{display:block}
 .tabla td{color:var(--texto-2)}
 .tabla tr>:last-child{padding-right:0}
 
+@media (max-width:1100px){
+  .fichas.c5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fichas.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .graficas.g2{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width:760px){
   .intro{grid-template-columns:minmax(0,1fr)}
   .intro>p{font-size:22px}
@@ -183,6 +239,8 @@ main.art.proy{display:block}
   .pub{grid-template-columns:minmax(0,1fr)}
   .pub .mini{max-width:320px;margin-bottom:12px}
   .filas{grid-template-columns:minmax(0,1fr)}
+  .filas.uno .fila{display:block}
+  .filas.uno .fila>.mini{margin-bottom:12px}
   .tray{grid-template-columns:minmax(0,1fr)}
   .tray .item{grid-template-columns:minmax(0,1fr)}
   .ahora{flex-direction:column;gap:4px}
@@ -190,7 +248,13 @@ main.art.proy{display:block}
   .art h1{font-size:32px}
   .art h1.largo{font-size:26px}
   .entradilla{font-size:19px}
-  .proy .cabeza,.bloque.doble,.galeria.g2,.galeria.g3{grid-template-columns:minmax(0,1fr)}
+  .proy .cabeza,.bloque.lado,.galeria.g2,.galeria.g3,.fichas.c2,.fichas.c3,.fichas.c4{grid-template-columns:minmax(0,1fr)}
+  .fichas.c5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cab-proy{grid-template-columns:56px minmax(0,1fr);gap:16px 18px}
+  .cab-proy .n{width:56px;height:56px;font-size:24px;padding:0 0 8px 7px}
+  .cab-proy h2{font-size:28px}
+  .cab-proy .entr{grid-column:1/-1}
+  .proy .texto.dos{columns:1}
   .cifra b{font-size:44px}
   .tabla tbody th{white-space:normal}
   .tabla table{min-width:520px}
