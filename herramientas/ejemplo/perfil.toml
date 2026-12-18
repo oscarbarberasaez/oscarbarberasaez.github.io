@@ -35,8 +35,9 @@ detalle = "@usuario"
 # Un proyecto con «clave» tiene página propia (proyectos/<clave>/): el título y la imagen de la tarjeta
 # llevan a ella. La página muestra, por este orden: título, frase, enlaces (botones) y ficha (datos);
 # la primera figura a todo el ancho; las cifras; el texto; el resto de figuras en galería; y las
-# secciones numeradas, cada una con texto, tabla y figuras. Todo salvo clave, titulo y un texto o una
-# sección es opcional. Sin clave, solo sale la tarjeta.
+# secciones numeradas, cada una con titular y entradilla (cabecera), texto, gráficas de los datos («barras» o
+# «lineas»), fichas con cifras, tabla y figuras. Todo salvo clave, titulo y un texto o una sección es opcional.
+# Sin clave, solo sale la tarjeta. Mejor gráficas y fichas que tablas: la tabla queda para lo que no se dibuja.
 [[proyectos]]
 clave = "nombre-del-proyecto"
 titulo = "Nombre del proyecto"
@@ -95,6 +96,26 @@ titulo = "Una sección solo con texto"
 titulo_en = "A section with text only"
 texto = "Las secciones se numeran solas."
 texto_en = "Sections number themselves."
+
+[[proyectos.secciones]]
+titulo = "Rendimiento"
+titulo_en = "Performance"
+titular = "Un titular corto, en dos líneas."
+titular_en = "A short headline, on two lines."
+entradilla = "La entradilla, a la derecha del titular, dice qué enseña la sección."
+entradilla_en = "The standfirst, right of the headline, says what the section shows."
+texto = "Con una sola gráfica, el texto va a la izquierda y la gráfica a la derecha."
+texto_en = "With a single chart, the text goes left and the chart right."
+graficas = [
+  {tipo = "barras", titulo = "Imágenes por segundo", titulo_en = "Frames per second", nota = "Full HD", nota_en = "Full HD", unidad = "imágenes por segundo", unidad_en = "frames per second", categorias = ["Lento", "Rápido"], categorias_en = ["Slow", "Fast"], destacado = [1, 0], series = [
+    {nombre = "Un ajuste", nombre_en = "One setting", valores = [2, 54]},
+    {nombre = "Otro", nombre_en = "Another", valores = [1.5, 31]},
+  ]},
+]
+fichas = [
+  {valor = "0,4 %", valor_en = "0.4 %", titulo = "Una comprobación", titulo_en = "A check", texto = "frente a su referencia.", texto_en = "against its reference."},
+  {valor = "Provisional", titulo = "Sin referencia", titulo_en = "No reference", texto = "Se dice.", texto_en = "It is said.", provisional = true},
+]
 
 [[proyectos]]
 titulo = "Simulador propio"

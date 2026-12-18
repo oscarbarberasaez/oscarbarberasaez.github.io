@@ -428,22 +428,23 @@ def test_proyecto_con_pagina_propia(sitio):
         assert "Simulador propio</h4>" in html or "In-house simulator</h4>" in html   # sin clave, sin enlace
         p = pag.read_text(encoding="utf-8")
         assert volver in p and '#proyectos"' in p
-        # figuras numeradas de corrido: la principal, la galería y la de la sección
-        assert re.findall(r"<b>Fig\. (\d)</b>", p) == ["1", "2", "3"] and p.count("<figure") == 3
-        assert p.index('<figure class="principal">') < p.index('class="cifras"') < p.index('class="galeria g1"') < p.index("<section>")
+        # figuras numeradas de corrido: la principal, la galería, la de la sección y la gráfica
+        assert re.findall(r"<b>Fig\. (\d)</b>", p) == ["1", "2", "3", "4"] and p.count("<figure") == 4
+        assert p.index('<figure class="principal">') < p.index('class="cifras"') < p.index('class="galeria g1"') < p.index("<section")
         assert p.count('<div class="cifra">') == 2 and "490 m" in p
         assert p.count('<div class="dato">') == 2 and "Apache-2.0" in p and 'class="ficha"' in p
         assert '<div class="botones"><a class="pdf" href="#">' in p
-        # dos secciones numeradas; la primera, con texto y tabla a dos columnas
-        assert p.count("<section>") == 2 and '<span class="n">01</span>' in p and '<span class="n">02</span>' in p
-        assert p.count('<div class="bloque doble">') == 1 and p.count("<table>") == 1
+        # tres secciones numeradas; la primera, con texto y tabla; la tercera, con texto y gráfica lado a lado
+        assert p.count("<section") == 3 and all(f'<span class="n">0{i}</span>' in p for i in (1, 2, 3))
+        assert p.count('<div class="bloque lado">') == 1 and p.count("<table>") == 1 and p.count("<svg") == 1
         assert p.count('<th scope="col">') == 3 and p.count('<th scope="row">') == 2 and p.count("<td>") == 4
         assert "citation_title" not in p                        # no es un artículo
         for ref in analizar(pag).refs:                          # sus imágenes y la hoja de estilo existen
             if not re.match(r"(https?:|mailto:|#)", ref) and not ref.split("#")[0].endswith("/"):
                 assert (pag.parent / ref).resolve().is_file(), ref
-    es = (sitio / "proyectos/nombre-del-proyecto/index.html").read_text(encoding="utf-8")
-    en = (sitio / "en/projects/nombre-del-proyecto/index.html").read_text(encoding="utf-8")
+    sin_guiones = {ord("\u00ad"): None}   # el texto justificado lleva guiones blandos
+    es = (sitio / "proyectos/nombre-del-proyecto/index.html").read_text(encoding="utf-8").translate(sin_guiones)
+    en = (sitio / "en/projects/nombre-del-proyecto/index.html").read_text(encoding="utf-8").translate(sin_guiones)
     assert "Código abierto" in es and "Open source" in en and "First paragraph" in en and "Primer párrafo" in es
     assert "0,26 s" in es and "0.26 s" in en and "0,26 s" not in en
     assert '<th scope="row">Completo</th><td>5,9 GB</td>' in es and '<th scope="row">Full</th><td>5.9 GB</td>' in en
@@ -471,3 +472,41 @@ def test_proyecto_mal_definido_para(tmp_path):
         base = tmp_path / str(i)
         base.mkdir()
         falla_con(base, perfil_con(base, cambiar), mensaje)
+
+
+def test_graficas_y_fichas_del_proyecto(sitio):
+    """Cabecera con titular y entradilla, gráfica dibujada con los datos y fichas numeradas, en los dos idiomas."""
+    es = (sitio / "proyectos/nombre-del-proyecto/index.html").read_text(encoding="utf-8")
+    en = (sitio / "en/projects/nombre-del-proyecto/index.html").read_text(encoding="utf-8")
+    for p, titular, entr, unidad, cat in ((es, "Un titular corto, en dos líneas.", "La entradilla", "imágenes por segundo", "Rápido"),
+                                          (en, "A short headline, on two lines.", "The standfirst", "frames per second", "Fast")):
+        assert f"<h2>{titular}</h2>" in p and f'<p class="entr">{entr}' in p
+        svg = p[p.index("<svg"):p.index("</svg>")]
+        assert unidad in svg and f">{cat}</text>" in svg
+        assert svg.count('class="b-r"') == 1 and ">54</text>" in svg            # el valor destacado, en rojo
+        assert not re.search(r"#[0-9a-fA-F]{3,6}", svg)                       # colores de la hoja: siguen el tema
+        assert '<span class="fi-n">3.1</span>' in p and '<span class="fi-n">3.2</span>' in p
+        assert p.count('class="fi prov"') == 1
+    assert ">1,5</text>" in es and ">1.5</text>" in en                         # la coma o el punto de cada idioma
+    assert "0,4\u00a0%" in es and "0.4\u00a0%" in en                           # el número no se separa de su unidad
+
+
+def test_texto_del_proyecto_con_guiones_blandos():
+    pytest.importorskip("pyphen")
+    h = generar.partir("La simulación <em>reaprovecha</em> &amp; corre", "es")
+    assert "si\u00admu\u00adla\u00adción" in h and "<em>" in h and "&amp;" in h
+    assert "\u00ad" not in generar.partir("<a href=\"https://ejemplo\">x</a>", "es")
+
+
+def test_grafica_mal_definida_para(tmp_path):
+    casos = [
+        (lambda t: t.replace('valores = [2, 54]', 'valores = [2]'), "2 valores numéricos"),
+        (lambda t: t.replace('tipo = "barras"', 'tipo = "tarta"'), "necesita tipo"),
+        (lambda t: t.replace('destacado = [1, 0]', 'destacado = [5, 0]'), "destacado debe ser"),
+        (lambda t: t.replace('categorias_en = ["Slow", "Fast"]', 'categorias_en = ["Slow"]'), "categorias_en debe tener 2"),
+        (lambda t: t.replace('titulo = "Sin referencia", titulo_en = "No reference", ', ''), "le falta titulo o texto"),
+    ]
+    for cambiar, mensaje in casos:
+        d = perfil_con(tmp_path / mensaje[:6].replace(" ", "_"), cambiar)
+        err = generar.generar(d, tmp_path / "sitio")
+        assert any(mensaje in f for f in err.fallos), (mensaje, err.fallos)
