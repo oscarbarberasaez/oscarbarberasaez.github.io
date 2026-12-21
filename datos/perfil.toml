@@ -62,8 +62,8 @@ frase_en = "A program that draws the Earth as it looks from orbit, computing the
 imagen = "img/orbital-earth-jason3.jpg"
 enlaces = [{texto = "Código en GitHub", texto_en = "Code on GitHub", url = "https://github.com/oscarbarberasaez/orbital-earth"}]
 figuras = [
-  {imagen = "img/orbital-earth-oeste.jpg", pie = "El oeste de Estados Unidos desde una órbita a 420 km de altura, con las nubes del 22 de septiembre de 2026. Fotograma de un vídeo en 4K a la velocidad real de la órbita.", pie_en = "The western United States from an orbit 420 km high, with the clouds of 22 September 2026. A frame of a 4K video at the real speed of the orbit."},
-  {imagen = "img/orbital-earth-celdas.jpg", pie = "Nubes sobre el mar, junto a la costa: tienen volumen y proyectan sombra.", pie_en = "Clouds over the sea, off the coast: they have volume and cast shadows."},
+  {imagen = "img/orbital-earth-oeste.jpg", pie = "El oeste de Estados Unidos desde una órbita a 420 km de altura, con las nubes del 22 de septiembre de 2026. Fotograma del vídeo de una órbita entera en un minuto, en Full HD.", pie_en = "The western United States from an orbit 420 km high, with the clouds of 22 September 2026. A frame of the video of a whole orbit in one minute, in Full HD."},
+  {imagen = "img/orbital-earth-celdas.jpg", pie = "Cúmulos sobre el Pacífico: tienen volumen y proyectan sombra.", pie_en = "Cumulus over the Pacific: they have volume and cast shadows."},
   {imagen = "img/orbital-earth-reflejo.jpg", pie = "El reflejo del Sol en el mar, entre las nubes.", pie_en = "The reflection of the Sun on the sea, among the clouds."},
   {imagen = "img/orbital-earth-amanecer.jpg", pie = "Amanecer en órbita: el Sol asoma sobre el borde de la Tierra.", pie_en = "Sunrise in orbit: the Sun comes up over the edge of the Earth."},
   {imagen = "img/orbital-earth-noche.jpg", pie = "Noche sobre el norte de África, iluminada por la Luna, con las luces de sus ciudades.", pie_en = "Night over North Africa, lit by the Moon, with its city lights."},
@@ -73,7 +73,7 @@ datos = [
   {nombre = "Lenguaje", nombre_en = "Language", valor = "Python 3.10+ · PyTorch · NVIDIA Warp (CUDA)"},
   {nombre = "Motores", nombre_en = "Engines", valor = "Blender · MuJoCo · Isaac Sim"},
   {nombre = "Sistemas", nombre_en = "Systems", valor = "Windows · Linux"},
-  {nombre = "Datos", nombre_en = "Data", valor = "NASA (satélites VIIRS, Blue Marble, Black Marble) · NOAA · EUMETSAT", valor_en = "NASA (VIIRS satellites, Blue Marble, Black Marble) · NOAA · EUMETSAT"},
+  {nombre = "Datos", nombre_en = "Data", valor = "NASA (satélites VIIRS y MODIS, Blue Marble, Black Marble, GEOS-FP) · NOAA · EUMETSAT", valor_en = "NASA (VIIRS and MODIS satellites, Blue Marble, Black Marble, GEOS-FP) · NOAA · EUMETSAT"},
 ]
 
 [[proyectos.cifras]]
@@ -88,7 +88,7 @@ texto = "detalle de las nubes y del suelo, en todo el planeta"
 texto_en = "detail of the clouds and the ground, over the whole planet"
 
 [[proyectos.cifras]]
-valor = "54 fps"
+valor = "71 fps"
 texto = "imágenes por segundo en Full HD con la Tierra y un satélite dibujado en MuJoCo, con la cámara en movimiento, en bucle cerrado"
 texto_en = "frames per second in Full HD with the Earth and a satellite drawn in MuJoCo, with a moving camera, in a closed loop"
 
@@ -113,10 +113,10 @@ fichas = [
   {titulo = "Ozono", titulo_en = "Ozone", texto = "Absorbe parte de la luz, a unos 25 km de altura.", texto_en = "Absorbs part of the light, some 25 km up."},
   {titulo = "Luz rebotada en el aire", titulo_en = "Light bounced in the air", texto = "Varios rebotes con un método rápido (Hillaire, 2020), sin seguir cada uno.", texto_en = "Several bounces with a fast method (Hillaire, 2020), without following each one."},
   {titulo = "Nubes", titulo_en = "Clouds", texto = "Con volumen: su altura la mide el satélite y su grosor se deduce de su brillo.", texto_en = "With volume: the satellite measures their height, and their thickness follows from their brightness."},
-  {titulo = "Mar", titulo_en = "Sea", texto = "El reflejo del Sol es más ancho cuanto más riza el viento el agua (Cox–Munk).", texto_en = "The Sun's reflection widens as the wind ruffles the water (Cox–Munk)."},
+  {titulo = "Agua", titulo_en = "Water", texto = "Mar y lagos con sus orillas; el reflejo del Sol es más ancho cuanto más riza el viento el agua (Cox–Munk).", texto_en = "Sea and lakes with their shores; the Sun's reflection widens as the wind ruffles the water (Cox–Munk)."},
   {titulo = "Sol", titulo_en = "Sun", texto = "Un disco, más oscuro en el borde, que el aire deforma al ponerse.", texto_en = "A disc, darker at its edge, distorted by the air as it sets."},
-  {titulo = "Noche", titulo_en = "Night", texto = "Luces de las ciudades y luz de la Luna.", texto_en = "City lights and moonlight."},
-  {titulo = "Cámara", titulo_en = "Camera", texto = "Convierte la luz en imagen como una cámara de fotos, con exposición automática.", texto_en = "Turns light into an image as a photo camera does, with automatic exposure."},
+  {titulo = "Noche", titulo_en = "Night", texto = "Luces de las ciudades, luz de la Luna y el tenue resplandor propio del aire alto.", texto_en = "City lights, moonlight and the faint glow of the upper air itself."},
+  {titulo = "Cámara", titulo_en = "Camera", texto = "Convierte la luz en imagen como una cámara de fotos, con exposición automática o manual (tiempo, diafragma e ISO).", texto_en = "Turns light into an image as a photo camera does, with automatic or manual exposure (shutter time, aperture and ISO)."},
 ]
 
 [[proyectos.secciones]]
@@ -129,11 +129,11 @@ entradilla_en = "What can be checked is compared with an independent computation
 fichas = [
   {valor = "4 %", titulo = "La luz que dispersa el aire", titulo_en = "The light scattered by the air", texto = "menos de media que un cálculo lento y exacto, programado aparte, que sigue millones de fotones uno a uno (Monte Carlo); 18 % en el peor caso, mirando muy de lado hacia el Sol.", texto_en = "less on average than a slow, exact computation, programmed separately, that follows millions of photons one by one (Monte Carlo); 18 % at worst, looking far sideways towards the Sun."},
   {valor = "< 0,1 mm", valor_en = "< 0.1 mm", titulo = "Dónde cae cada píxel en el suelo", titulo_en = "Where each pixel lands on the ground", texto = "de diferencia con el cálculo geométrico exacto.", texto_en = "of difference from the exact geometric computation."},
-  {valor = "7 km", titulo = "El movimiento de las nubes con el viento", titulo_en = "The motion of the clouds with the wind", texto = "de error frente a dos satélites que fotografían las mismas nubes con unos 50 minutos de diferencia; en ese tiempo, las nubes se habían movido 26 km.", texto_en = "of error against two satellites that photograph the same clouds about 50 minutes apart; in that time, the clouds had moved 26 km."},
-  {valor = "0,6–1,4 %", valor_en = "0.6–1.4 %", titulo = "La imagen a media resolución", titulo_en = "The half-resolution image", texto = "de brillo por píxel, de media, al calcular uno de cada cuatro píxeles y ampliar la imagen, frente a calcularla entera. Tarda cuatro veces menos.", texto_en = "of brightness per pixel, on average, when computing one pixel in four and enlarging the image, against computing it in full. It takes four times less."},
+  {valor = "8,6 km", valor_en = "8.6 km", titulo = "El movimiento de las nubes con el viento", titulo_en = "The motion of the clouds with the wind", texto = "de error frente a dos satélites que fotografían las mismas nubes con unos 50 minutos de diferencia; en ese tiempo, las nubes se habían movido 26 km.", texto_en = "of error against two satellites that photograph the same clouds about 50 minutes apart; in that time, the clouds had moved 26 km."},
+  {valor = "0,7–1,9 %", valor_en = "0.7–1.9 %", titulo = "La imagen a media resolución", titulo_en = "The half-resolution image", texto = "de brillo por píxel, de media, al calcular uno de cada cuatro píxeles y ampliar la imagen, frente a calcularla entera. Tarda tres veces menos.", texto_en = "of brightness per pixel, on average, when computing one pixel in four and enlarging the image, against computing it in full. It takes three times less."},
   {valor = "< 1 %", titulo = "La luz que la Tierra refleja sobre el satélite", titulo_en = "The light the Earth reflects onto the satellite", texto = "frente al cálculo directo en un caso sencillo: una Tierra gris y sin aire.", texto_en = "against the direct computation in a simple case: a grey Earth with no air."},
   {valor = "0,4 %", valor_en = "0.4 %", titulo = "Esa misma luz, ya dentro de cada motor", titulo_en = "That same light, once inside each engine", texto = "en Blender, frente a la que calcula el programa; 2,5 % en Isaac Sim (8–14 % al atardecer) y 8 % en el peor caso de MuJoCo.", texto_en = "in Blender, against the one the program computes; 2.5 % in Isaac Sim (8–14 % at sunset) and 8 % in MuJoCo's worst case."},
-  {valor = "2 de 255", valor_en = "2 of 255", titulo = "El cálculo rápido, en sus dos niveles", titulo_en = "The fast computation, at both its levels", texto = "niveles de diferencia, como mucho, en el 95 % de los píxeles de 21 de las 22 imágenes comparadas con el cálculo de referencia. La otra, un atardecer, da 6: lo mismo que varía la referencia consigo misma.", texto_en = "levels of difference at most in 95 % of the pixels of 21 of the 22 images compared with the reference computation. The other one, a dusk, gives 6: as much as the reference varies from itself."},
+  {valor = "1 de 255", valor_en = "1 of 255", titulo = "El cálculo rápido, en sus dos niveles", titulo_en = "The fast computation, at both its levels", texto = "nivel de diferencia, como mucho, en el 95 % de los píxeles de 21 de las 22 imágenes comparadas con el cálculo de referencia. La otra, un atardecer, da 5: dentro de lo que varía la referencia consigo misma.", texto_en = "level of difference at most in 95 % of the pixels of 21 of the 22 images compared with the reference computation. The other one, a dusk, gives 5: within what the reference varies from itself."},
   {valor = "0,7 %", valor_en = "0.7 %", titulo = "El sombreado de las nubes", titulo_en = "The shading of the clouds", texto = "de diferencia mediana con el cálculo exacto, en nubes finas y gruesas y con el Sol y la vista en cualquier ángulo; el 95 % de los casos queda por debajo del 4,4 %. El modelo anterior se alejaba un 28 %.", texto_en = "median difference from the exact computation, for thin and thick clouds and with the Sun and the view at any angle; 95 % of the cases stay below 4.4 %. The previous model departed by 28 %."},
   {valor = "0,2–0,5", valor_en = "0.2–0.5", titulo = "La exposición de la cámara", titulo_en = "The exposure of the camera", texto = "pasos de diferencia con 35 fotos de la ISS del mismo día, dibujadas con el tiempo, el diafragma y el ISO de cada una. Los JPEG del catálogo no dejan fijar el nivel absoluto.", texto_en = "stops of difference from 35 ISS photographs of the same day, drawn with each one's shutter time, aperture and ISO. The catalogue's JPEGs do not pin down the absolute level."},
 ]
@@ -146,18 +146,18 @@ titular_en = "Public data from the chosen day."
 entradilla = "El programa descarga las imágenes de ese día y prepara con ellas los mapas del planeta."
 entradilla_en = "The program downloads that day's images and prepares the maps of the planet from them."
 texto = """
-De la NASA salen las imágenes diarias de los satélites VIIRS (nubes y suelo), el mapa de la superficie y el de las luces nocturnas; de la NOAA, el relieve y el viento; de EUMETSAT, el hielo marino.
+De la NASA salen las imágenes diarias de los satélites VIIRS (nubes y suelo), la reflectancia del suelo de MODIS, la máscara de agua, los aerosoles del día (GEOS-FP), el mapa de la superficie y el de las luces nocturnas; de la NOAA, el relieve y el viento; de EUMETSAT, el hielo marino.
 
-Para probarlo sin descargar nada, la versión 1.0.0 del repositorio trae ya preparado el planeta entero del 22 de septiembre de 2026, con detalle medio.
+Para probarlo sin descargar nada, la versión 2.0.0 del repositorio trae ya preparado el planeta entero del 22 de septiembre de 2026, con detalle medio.
 """
 texto_en = """
-From NASA come the daily images of the VIIRS satellites (clouds and ground), the map of the surface and that of the night lights; from NOAA, the relief and the wind; from EUMETSAT, the sea ice.
+From NASA come the daily images of the VIIRS satellites (clouds and ground), MODIS's reflectance of the ground, the water mask, the day's aerosols (GEOS-FP), the map of the surface and that of the night lights; from NOAA, the relief and the wind; from EUMETSAT, the sea ice.
 
-To try it without downloading anything, release 1.0.0 of the repository comes with the whole planet of 22 September 2026 already prepared, at medium detail.
+To try it without downloading anything, release 2.0.0 of the repository comes with the whole planet of 22 September 2026 already prepared, at medium detail.
 """
 fichas = [
-  {valor = "280 MB", titulo = "Planeta entero, detalle medio", titulo_en = "Whole planet, medium detail", texto = "Detalle de 2,6 km. Se prepara en 6,5–9,5 min.", texto_en = "2.6 km detail. Prepared in 6.5–9.5 min."},
-  {valor = "18 GB", titulo = "Planeta entero, detalle máximo", titulo_en = "Whole planet, full detail", texto = "Detalle de 490 m. Se prepara en 25–30 min.", texto_en = "490 m detail. Prepared in 25–30 min."},
+  {valor = "320 MB", titulo = "Planeta entero, detalle medio", titulo_en = "Whole planet, medium detail", texto = "Detalle de 2,6 km. Se prepara en 9 min.", texto_en = "2.6 km detail. Prepared in 9 min."},
+  {valor = "17,6 GB", valor_en = "17.6 GB", titulo = "Planeta entero, detalle máximo", titulo_en = "Whole planet, full detail", texto = "Detalle de 490 m. Se prepara en 37 min, con 6 procesos.", texto_en = "490 m detail. Prepared in 37 min, with 6 processes."},
   {valor = "620 MB", titulo = "Una sola región, detalle máximo", titulo_en = "One region only, full detail", texto = "Por ejemplo, de 34° × 29°, con 490 m. Se prepara en 2,3 min.", texto_en = "For example, 34° × 29°, at 490 m. Prepared in 2.3 min."},
 ]
 
@@ -169,19 +169,19 @@ titular_en = "It adapts to the card's memory."
 entradilla = "Con poca memoria libre usa mapas más ligeros y reparte el cálculo en trozos más pequeños, a costa de tardar algo más."
 entradilla_en = "With little free memory it uses lighter maps and splits the computation into smaller pieces, at the cost of taking somewhat longer."
 texto = """
-Tiempo por imagen en Full HD (1920 × 1080) con el cálculo de referencia (PyTorch), en una RTX 5080 con Linux, según la memoria de la tarjeta gráfica que se le deje. Sin límite usa 5,8 GB; con 2,5 GB se queda en 1,2 GB y tarda 1,7 veces más.
+Tiempo por imagen en Full HD (1920 × 1080) con el cálculo de referencia (PyTorch), en una RTX 5080 con Linux, según la memoria de la tarjeta gráfica que se le deje. Sin límite usa 6,8 GB; con 2,5 GB se queda en 2,0 GB y tarda 1,8–1,9 veces más.
 
 En Windows este cálculo no se puede compilar y la imagen de día tarda unos 2,5 s. El cálculo rápido de la sección siguiente, en cambio, tarda lo mismo en Windows que en Linux.
 """
 texto_en = """
-Time per Full HD image (1920 × 1080) with the reference computation (PyTorch), on an RTX 5080 under Linux, depending on the graphics memory it is allowed. With no limit it uses 5.8 GB; with 2.5 GB it keeps to 1.2 GB and takes 1.7 times longer.
+Time per Full HD image (1920 × 1080) with the reference computation (PyTorch), on an RTX 5080 under Linux, depending on the graphics memory it is allowed. With no limit it uses 6.8 GB; with 2.5 GB it keeps to 2.0 GB and takes 1.8–1.9 times longer.
 
 On Windows this computation cannot be compiled, and the day image takes about 2.5 s. The fast computation of the next section, on the other hand, takes the same on Windows as on Linux.
 """
 graficas = [
-  {tipo = "lineas", titulo = "Tiempo por imagen según la memoria que se le deja", titulo_en = "Time per image depending on the memory it is allowed", nota = "Full HD · RTX 5080 · Linux", nota_en = "Full HD · RTX 5080 · Linux", unidad = "segundos por imagen", unidad_en = "seconds per image", decimales = 2, categorias = ["Sin límite", "6 GB", "4 GB", "3 GB", "2,5 GB"], categorias_en = ["No limit", "6 GB", "4 GB", "3 GB", "2.5 GB"], categorias2 = ["usa 5,8 GB", "3,0 GB", "2,0 GB", "1,7 GB", "1,2 GB"], categorias2_en = ["uses 5.8 GB", "3.0 GB", "2.0 GB", "1.7 GB", "1.2 GB"], series = [
-    {nombre = "noche", nombre_en = "night", valores = [0.52, 0.63, 0.66, 0.70, 0.88]},
-    {nombre = "día", nombre_en = "day", valores = [0.26, 0.31, 0.33, 0.33, 0.44], rojo = true},
+  {tipo = "lineas", titulo = "Tiempo por imagen según la memoria que se le deja", titulo_en = "Time per image depending on the memory it is allowed", nota = "Full HD · RTX 5080 · Linux", nota_en = "Full HD · RTX 5080 · Linux", unidad = "segundos por imagen", unidad_en = "seconds per image", decimales = 2, categorias = ["Sin límite", "6 GB", "4 GB", "3 GB", "2,5 GB"], categorias_en = ["No limit", "6 GB", "4 GB", "3 GB", "2.5 GB"], categorias2 = ["usa 6,8 GB", "3,5 GB", "2,4 GB", "2,3 GB", "2,0 GB"], categorias2_en = ["uses 6.8 GB", "3.5 GB", "2.4 GB", "2.3 GB", "2.0 GB"], series = [
+    {nombre = "noche", nombre_en = "night", valores = [0.59, 0.73, 0.76, 0.81, 1.06]},
+    {nombre = "día", nombre_en = "day", valores = [0.27, 0.34, 0.40, 0.39, 0.51], rojo = true},
   ]},
 ]
 
@@ -197,19 +197,19 @@ El cálculo original, con PyTorch, es el que sirve de referencia: recorre la ima
 
 Tiene dos niveles. El primero da la misma imagen que el de referencia. El segundo, de tiempo real, lee de una tabla la luz que dispersa el aire, en vez de calcularla rayo a rayo; la tabla se reaprovecha de una imagen a la siguiente mientras la cámara y el Sol apenas se mueven.
 
-Las medidas son con Linux. En Windows cada imagen tarda lo mismo, con 1 ms de diferencia, y el vídeo de la órbita va a unas 52 imágenes por segundo, también con los mapas de detalle dentro de WSL.
+Las medidas son con Linux. En Windows cada imagen tarda lo mismo, con 1 ms de diferencia, y el vídeo de la órbita va igual de rápido, también con los mapas de detalle dentro de WSL.
 """
 texto_en = """
 The original computation, with PyTorch, is the one used as the reference: it goes through the image in stages, and each stage works on millions of rays at once. The optional fast one goes ray by ray: it makes the whole journey of each one in one go.
 
 It has two levels. The first gives the same image as the reference. The second, for real time, reads the light scattered by the air from a table instead of computing it ray by ray; the table is reused from one image to the next while the camera and the Sun barely move.
 
-The measurements are under Linux. On Windows each image takes the same, within 1 ms, and the video of the orbit runs at about 52 frames per second, also with the detailed maps inside WSL.
+The measurements are under Linux. On Windows each image takes the same, within 1 ms, and the video of the orbit runs just as fast, also with the detailed maps inside WSL.
 """
 graficas = [
   {tipo = "barras", titulo = "Vídeo de la órbita en Full HD", titulo_en = "Video of the orbit in Full HD", nota = "RTX 5080 · Linux", nota_en = "RTX 5080 · Linux", unidad = "imágenes por segundo", unidad_en = "frames per second", maximo = 60, categorias = ["Por etapas", "Rayo a rayo", "Rayo a rayo, aire en tabla"], categorias_en = ["In stages", "Ray by ray", "Ray by ray, air from a table"], subtitulos = ["el cálculo original (PyTorch)", "da la misma imagen", "el nivel de tiempo real"], subtitulos_en = ["the original computation (PyTorch)", "gives the same image", "the real-time level"], destacado = [2, 0], series = [
-    {nombre = "Imágenes por segundo", nombre_en = "Frames per second", valores = [2, 48, 54]},
-  ], pie = "Una imagen suelta de día tarda 0,25 s por etapas, 0,019 s rayo a rayo y 0,016 s con el aire en tabla; de noche, 0,54, 0,028 y 0,020 s.", pie_en = "A single image by day takes 0.25 s in stages, 0.019 s ray by ray and 0.016 s with the air from a table; at night, 0.54, 0.028 and 0.020 s."},
+    {nombre = "Imágenes por segundo", nombre_en = "Frames per second", valores = [3, 44, 49]},
+  ], pie = "Una imagen suelta de día tarda 0,28 s por etapas, 0,018 s rayo a rayo y 0,016 s con el aire en tabla; de noche, 0,60, 0,029 y 0,022 s.", pie_en = "A single image by day takes 0.28 s in stages, 0.018 s ray by ray and 0.016 s with the air from a table; at night, 0.60, 0.029 and 0.022 s."},
 ]
 
 [[proyectos.secciones]]
@@ -228,7 +228,7 @@ La exposición se ajusta sola a lo largo de la secuencia, como en una cámara: d
 
 En Windows, el programa que dibuja la Tierra corre directamente en el sistema e intercambia las imágenes con el motor por memoria compartida. Hay dos ajustes. El de empezar es el más rápido: dibuja cada imagen de la Tierra desde cero, con un rayo por el centro de cada píxel, y los detalles finos, como las costas o el borde de las nubes, parpadean de una imagen a otra. El de resultados y vídeo gasta más tiempo para que no parpadeen. También lanza un rayo por píxel, pero cada vez por un punto distinto del suelo, y lo suma a los de las 16 imágenes anteriores, llevados a donde cae ahora ese suelo; donde no tiene imágenes anteriores (el espacio junto al borde del planeta, el suelo que acaba de aparecer) lanza cuatro por píxel. Reaprovechar le da la calidad de 16 rayos por píxel sin tener que lanzarlos, pero no lo hace más rápido que el de empezar: la suma y los rayos de más cuestan tiempo, y además cubre con detalle una zona de la Tierra más grande.
 
-Las imágenes por segundo de las gráficas son con el Jason-3, a 1920 × 1080, en una aproximación de 10 s de día sobre Hawái (300 pasos a 30 por segundo), en Windows 11 con una RTX 5080; cada valor es la mediana de tres o cuatro repeticiones.
+Las imágenes por segundo de las gráficas son con el Jason-3, a 1920 × 1080, en una aproximación de 10 s de día sobre Hawái (300 pasos a 30 por segundo), en Windows 11 con una RTX 5080; cada valor es la mediana de cuatro repeticiones.
 """
 texto_en = """
 The program draws only the Earth. The satellite, the robot arm or the piece of space debris is drawn by the simulation engine, and then they are laid over the Earth.
@@ -239,16 +239,16 @@ The exposure adjusts itself along the sequence, as in a camera: by day, at dusk,
 
 On Windows, the program that draws the Earth runs directly on the system and exchanges the images with the engine through shared memory. There are two settings. The one to start with is the fastest: it draws each image of the Earth from scratch, with one ray through the centre of each pixel, and fine details, such as coastlines or the edges of clouds, flicker from one image to the next. The one for results and video spends more time so that they do not. It also casts one ray per pixel, but each time through a different point of the ground, and adds it to those of the 16 previous images, carried to where that ground now falls; where it has no previous images (the space next to the planet's edge, ground that has just come into view) it casts four per pixel. Reusing gives it the quality of 16 rays per pixel without casting them, but does not make it faster than the one to start with: the sum and the extra rays take time, and it also covers a larger area of the Earth in detail.
 
-The frames per second in the charts are with Jason-3, at 1920 × 1080, through a 10 s approach by day over Hawaii (300 steps at 30 per second), on Windows 11 with an RTX 5080; each value is the median of three or four runs.
+The frames per second in the charts are with Jason-3, at 1920 × 1080, through a 10 s approach by day over Hawaii (300 steps at 30 per second), on Windows 11 with an RTX 5080; each value is the median of four runs.
 """
 graficas = [
   {tipo = "barras", titulo = "En bucle cerrado", titulo_en = "In a closed loop", nota = "imágenes por segundo · Full HD", nota_en = "frames per second · Full HD", maximo = 80, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 0], series = [
-    {nombre = "Ajuste de empezar", nombre_en = "Setting to start with", valores = [45, 54, 28]},
-    {nombre = "De resultados y vídeo", nombre_en = "For results and video", valores = [28, 31, 20]},
+    {nombre = "Ajuste de empezar", nombre_en = "Setting to start with", valores = [57, 71, 31]},
+    {nombre = "De resultados y vídeo", nombre_en = "For results and video", valores = [33, 37, 19]},
   ]},
   {tipo = "barras", titulo = "Con la secuencia dada de antemano", titulo_en = "With the sequence given in advance", nota = "imágenes por segundo · Full HD", nota_en = "frames per second · Full HD", maximo = 80, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], series = [
-    {nombre = "Ajuste de empezar", nombre_en = "Setting to start with", valores = [59, 75, 41]},
-    {nombre = "De resultados y vídeo", nombre_en = "For results and video", valores = [35, 42, 28]},
+    {nombre = "Ajuste de empezar", nombre_en = "Setting to start with", valores = [59, 73, 41]},
+    {nombre = "De resultados y vídeo", nombre_en = "For results and video", valores = [33, 38, 27]},
   ]},
 ]
 figuras = [
