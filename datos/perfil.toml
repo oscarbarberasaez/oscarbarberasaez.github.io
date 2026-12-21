@@ -62,8 +62,8 @@ frase_en = "A program that draws the Earth as it looks from orbit, computing the
 imagen = "img/orbital-earth-jason3.jpg"
 enlaces = [{texto = "Código en GitHub", texto_en = "Code on GitHub", url = "https://github.com/oscarbarberasaez/orbital-earth"}]
 figuras = [
-  {imagen = "img/orbital-earth-oeste.jpg", pie = "El oeste de Estados Unidos desde una órbita a 420 km de altura, con las nubes del 22 de septiembre de 2026. Fotograma de un vídeo en 4K a la velocidad real de la órbita.", pie_en = "The western United States from an orbit 420 km high, with the clouds of 22 September 2026. A frame of a 4K video at the real speed of the orbit."},
-  {imagen = "img/orbital-earth-celdas.jpg", pie = "Nubes sobre el mar, junto a la costa: tienen volumen y proyectan sombra.", pie_en = "Clouds over the sea, off the coast: they have volume and cast shadows."},
+  {imagen = "img/orbital-earth-oeste.jpg", pie = "El oeste de Estados Unidos desde una órbita a 420 km de altura, con las nubes del 22 de septiembre de 2026. Fotograma del vídeo de una órbita entera en un minuto, en Full HD.", pie_en = "The western United States from an orbit 420 km high, with the clouds of 22 September 2026. A frame of the video of a whole orbit in one minute, in Full HD."},
+  {imagen = "img/orbital-earth-celdas.jpg", pie = "Cúmulos sobre el Pacífico: tienen volumen y proyectan sombra.", pie_en = "Cumulus over the Pacific: they have volume and cast shadows."},
   {imagen = "img/orbital-earth-reflejo.jpg", pie = "El reflejo del Sol en el mar, entre las nubes.", pie_en = "The reflection of the Sun on the sea, among the clouds."},
   {imagen = "img/orbital-earth-amanecer.jpg", pie = "Amanecer en órbita: el Sol asoma sobre el borde de la Tierra.", pie_en = "Sunrise in orbit: the Sun comes up over the edge of the Earth."},
   {imagen = "img/orbital-earth-noche.jpg", pie = "Noche sobre el norte de África, iluminada por la Luna, con las luces de sus ciudades.", pie_en = "Night over North Africa, lit by the Moon, with its city lights."},
