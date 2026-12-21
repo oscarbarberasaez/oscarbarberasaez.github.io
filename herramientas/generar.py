@@ -708,7 +708,17 @@ def pagina(p: Pub, perfil: dict, lang: str, sitio: Sitio, err: Errores) -> str:
 
 def figuras_de(it: dict) -> list[dict]:
     """Todas las figuras de un proyecto, en el orden en que salen: las suyas y las de sus secciones."""
-    return list(it.get("figuras", [])) + [f for sec in it.get("secciones", []) for f in sec.get("figuras", [])]
+    return list(it.get("figuras", [])) + [f for sec in it.get("secciones", [])
+                                          for f in sec.get("figuras", []) + ([sec["franja"]] if sec.get("franja") else [])]
+
+
+# Cómo se reparte una sección (clave «disposicion»); sin ella, texto, gráficas, fichas y figuras van seguidos:
+# - figuras: el texto a la izquierda y las figuras a la derecha, la primera grande
+# - lista: las figuras a la izquierda y las fichas a la derecha, en una lista
+# - filas: el texto a la izquierda y las fichas a la derecha, una por fila
+# - destacada: la primera ficha, muy grande, y las demás a su lado de dos en dos
+# - grafica: la gráfica a la izquierda y el texto a la derecha
+DISPOSICIONES = ("figuras", "lista", "filas", "destacada", "grafica")
 
 
 _SILABAS: dict = {}
@@ -783,8 +793,13 @@ def pagina_proyecto(it: dict, perfil: dict, lang: str, sitio: Sitio, err: Errore
         datos_f = "".join(f'<div class="dato"><b>{e(tr(d, "nombre", lang, err, donde))}</b>{fino(cursivas(tr(d, "valor", lang)))}</div>'
                           for d in f.get("datos", []))
         datos_f = f'<div class="datos-fig">{datos_f}</div>' if datos_f else ""
-        return (f'  <figure{cl}><img src="{raiz}img/{e(Path(f["imagen"]).name)}" alt="{e(pie_fig.replace("*", ""))}"'
-                f'{perezosa}>{cap}{datos_f}</figure>\n')
+        estilo = "".join(f"{k}:{f[c]};" for k, c in (("--prop", "proporcion"), ("--foco", "foco")) if f.get(c))
+        estilo = f' style="{e(estilo)}"' if estilo else ""
+        img = (f'<img src="{raiz}img/{e(Path(f["imagen"]).name)}" alt="{e(pie_fig.replace("*", ""))}"{estilo}{perezosa}>')
+        if f.get("marcas"):     # números de las fichas, puestos sobre lo que describen (x, y en % de la imagen)
+            img = '<div class="marcada">' + img + "".join(
+                f'<span class="marca" aria-hidden="true" style="left:{m["x"]}%;top:{m["y"]}%">{e(m["n"])}</span>' for m in f["marcas"]) + "</div>"
+        return f'  <figure{cl}>{img}{cap}{datos_f}</figure>\n'
 
     def galeria(figs: list[dict]) -> str:
         if not figs:
@@ -820,8 +835,9 @@ def pagina_proyecto(it: dict, perfil: dict, lang: str, sitio: Sitio, err: Errore
                          f'<p>{fino(cursivas(tr(f, "texto", lang, err, aqui_sec)))}</p></div>')
         if not items:
             return ""
-        cols = sec.get("columnas_fichas", 3)
-        return f'  <div class="fichas c{cols}">{"".join(items)}</div>\n'
+        disp = sec.get("disposicion")
+        clase = disp if disp in ("lista", "filas", "destacada") else f"c{sec.get('columnas_fichas', 3)}"
+        return f'  <div class="fichas {clase}">{"".join(items)}</div>\n'
 
     figuras = it.get("figuras", [])
     if figuras:
@@ -829,7 +845,7 @@ def pagina_proyecto(it: dict, perfil: dict, lang: str, sitio: Sitio, err: Errore
     cifras = "".join(f'<div class="cifra"><b>{e(tr(c, "valor", lang))}</b><span>{cursivas(tr(c, "texto", lang, err, donde))}</span></div>'
                      for c in it.get("cifras", []))
     if cifras:
-        s.append(f'  <div class="cifras">{cifras}</div>\n')
+        s.append(f'  <div class="cifras{" una" if it.get("cifra_grande") else ""}">{cifras}</div>\n')
     texto = tr(it, "texto", lang, err, donde) if it.get("texto") else ""
     if texto:
         s.append(f'  <div class="texto">{parrafos(texto)}</div>\n')
@@ -846,14 +862,30 @@ def pagina_proyecto(it: dict, perfil: dict, lang: str, sitio: Sitio, err: Errore
         graf = [grafica(g, f"{aqui_sec}, gráfica {k}", ancho) for k, g in enumerate(gs, start=1)]
         largo = len(txt) > 900
         txt_html = f'<div class="texto{" dos" if largo and len(graf) != 1 else ""}">{parrafos(txt)}</div>' if txt else ""
-        if len(graf) == 1 and txt_html:     # el texto a la izquierda y su gráfica a la derecha
-            cuerpo = f'  <div class="bloque lado">{txt_html}{graf[0]}</div>\n'
+        disp = sec.get("disposicion", "")
+        fichas_html, figs = fichas(sec, n, aqui_sec), sec.get("figuras", [])
+        if disp in ("figuras", "lista", "filas"):
+            txt_html = txt_html.replace('"texto dos"', '"texto"')
+        if disp == "figuras":
+            cuerpo = (f'  <div class="bloque lado">{txt_html}<div class="figs">' + figura(figs[0], "grande")
+                      + "".join(figura(f) for f in figs[1:]) + "</div></div>\n")
+            figs = []
+        elif disp == "lista":
+            cuerpo = (f'  <div class="bloque">{txt_html}</div>\n' if txt_html else "") + \
+                     f'  <div class="bloque mitad"><div>{"".join(figura(f) for f in figs)}</div>{fichas_html}</div>\n'
+            figs, fichas_html = [], ""
+        elif disp == "filas":
+            cuerpo, fichas_html = f'  <div class="bloque lado">{txt_html}{fichas_html}</div>\n', ""
+        elif len(graf) == 1 and txt_html:     # el texto a la izquierda y su gráfica a la derecha, o al revés
+            cuerpo = f'  <div class="bloque lado{" inversa" if disp == "grafica" else ""}">{txt_html}{graf[0]}</div>\n'
         else:
             cuerpo = (f'  <div class="bloque">{txt_html}</div>\n' if txt_html else "") + \
                      (f'  <div class="graficas g{len(graf)}">{"".join(graf)}</div>\n' if graf else "")
         tabla = f'  <div class="bloque">{tabla_html(sec["tabla"], lang, err, aqui_sec)}</div>\n' if sec.get("tabla") else ""
-        s.append(f'<section id="s{n}">\n  <div class="cab-proy"><span class="n">{n:02d}</span><h2>{e(titular)}</h2>{entr}</div>\n'
-                 f'{cuerpo}{fichas(sec, n, aqui_sec)}{tabla}{galeria(sec.get("figuras", []))}</section>\n')
+        resto = galeria(figs)     # antes que la franja: las figuras se numeran en el orden en que se dibujan
+        franja = figura(sec["franja"], "franja") if sec.get("franja") else ""
+        s.append(f'<section id="s{n}"{" class=" + chr(34) + "zona" + chr(34) if sec.get("fondo") else ""}>\n  <div class="cab-proy"><span class="n">{n:02d}</span><h2>{e(titular)}</h2>{entr}</div>\n'
+                 f'{cuerpo}{fichas_html}{tabla}{resto}</section>\n{franja}')
     s.append("</main>\n" + pie(perfil, lang, err) + "</div>\n</body>\n</html>\n")
     return "".join(s)
 
@@ -919,6 +951,15 @@ def generar(datos: Path, salida: Path, local: bool = False) -> Errores:
         for n, sec in enumerate(it.get("secciones", []), start=1):
             if not sec.get("titulo"):
                 err.fallo(f"perfil.toml: a la sección {n} del proyecto «{clave}» le falta titulo")
+            disp = sec.get("disposicion")
+            necesita = {"figuras": ("texto", "figuras"), "lista": ("figuras", "fichas"), "filas": ("texto", "fichas"),
+                        "destacada": ("fichas",), "grafica": ("texto", "graficas")}
+            if disp and disp not in DISPOSICIONES:
+                err.fallo(f"perfil.toml: la disposicion «{disp}» de la sección {n} del proyecto «{clave}» no existe "
+                          f"(hay: {', '.join(DISPOSICIONES)})")
+            elif disp and not all(sec.get(c) for c in necesita[disp]):
+                err.fallo(f"perfil.toml: la sección {n} del proyecto «{clave}», con disposicion «{disp}», "
+                          f"necesita {' y '.join(necesita[disp])}")
             for k, f in enumerate(sec.get("fichas", []), start=1):
                 if not f.get("titulo") or not f.get("texto"):
                     err.fallo(f"perfil.toml: a la ficha {n}.{k} del proyecto «{clave}» le falta titulo o texto")

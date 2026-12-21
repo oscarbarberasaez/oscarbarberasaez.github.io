@@ -37,6 +37,10 @@ detalle = "@usuario"
 # la primera figura a todo el ancho; las cifras; el texto; el resto de figuras en galería; y las
 # secciones numeradas, cada una con titular y entradilla (cabecera), texto, gráficas de los datos («barras» o
 # «lineas»), fichas con cifras, tabla y figuras. Todo salvo clave, titulo y un texto o una sección es opcional.
+# Para que las secciones no salgan todas iguales: disposicion (figuras, lista, filas, destacada o
+# grafica; ver DISPOSICIONES en generar.py); fondo = true la pone sobre gris; franja = {imagen, pie, proporcion, foco} añade al final una imagen a
+# todo el ancho; marcas = [{n, x, y}] pone números sobre una figura (x, y en %); cifra_grande = true
+# agranda la primera cifra.
 # Sin clave, solo sale la tarjeta. Mejor gráficas y fichas que tablas: la tabla queda para lo que no se dibuja.
 [[proyectos]]
 clave = "nombre-del-proyecto"
