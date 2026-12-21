@@ -115,7 +115,7 @@ fichas = [
   {titulo = "Nubes", titulo_en = "Clouds", texto = "Con volumen: su altura la mide el satélite y su grosor se deduce de su brillo.", texto_en = "With volume: the satellite measures their height, and their thickness follows from their brightness."},
   {titulo = "Agua", titulo_en = "Water", texto = "Mar y lagos con sus orillas; el reflejo del Sol es más ancho cuanto más riza el viento el agua (Cox–Munk).", texto_en = "Sea and lakes with their shores; the Sun's reflection widens as the wind ruffles the water (Cox–Munk)."},
   {titulo = "Sol", titulo_en = "Sun", texto = "Un disco, más oscuro en el borde, que el aire deforma al ponerse.", texto_en = "A disc, darker at its edge, distorted by the air as it sets."},
-  {titulo = "Noche", titulo_en = "Night", texto = "Luces de las ciudades y luz de la Luna.", texto_en = "City lights and moonlight."},
+  {titulo = "Noche", titulo_en = "Night", texto = "Luces de las ciudades, luz de la Luna y el tenue resplandor propio del aire alto.", texto_en = "City lights, moonlight and the faint glow of the upper air itself."},
   {titulo = "Cámara", titulo_en = "Camera", texto = "Convierte la luz en imagen como una cámara de fotos, con exposición automática o manual (tiempo, diafragma e ISO).", texto_en = "Turns light into an image as a photo camera does, with automatic or manual exposure (shutter time, aperture and ISO)."},
 ]
 
