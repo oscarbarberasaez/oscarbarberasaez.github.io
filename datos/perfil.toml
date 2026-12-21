@@ -174,7 +174,7 @@ fichas = [
 titulo = "Cómo se ha comprobado"
 disposicion = "destacada"
 fondo = true
-franja = {imagen = "img/orbital-earth-celdas.jpg", pie = "Nubes sobre el océano Pacífico.", pie_en = "Clouds over the Pacific Ocean.", foco = "50% 48%"}
+franja = {imagen = "img/orbital-earth-europa.jpg", pie = "Europa occidental y el Mediterráneo desde 2200 km de altura.", pie_en = "Western Europe and the Mediterranean from an altitude of 2,200 km.", foco = "42% 50%"}
 titulo_en = "How it has been checked"
 titular = "Comparado con satélites, fotos de astronautas y cálculos exactos."
 titular_en = "Compared with satellites, astronauts' photos and exact computations."
