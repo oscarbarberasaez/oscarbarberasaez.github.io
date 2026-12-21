@@ -491,6 +491,47 @@ def test_graficas_y_fichas_del_proyecto(sitio):
     assert "0,4\u00a0%" in es and "0.4\u00a0%" in en                           # el número no se separa de su unidad
 
 
+SECCION_REPARTO = """[[proyectos.secciones]]
+titulo = "Reparto"
+titulo_en = "Layout"
+texto = "Texto."
+texto_en = "Text."
+%s
+fondo = true
+franja = {imagen = "img/proyecto2.png", pie = "Franja.", pie_en = "Strip.", proporcion = "32/9"}
+figuras = [
+  {imagen = "img/proyecto2.png", pie = "Una.", pie_en = "One.", marcas = [{n = "1.1", x = 10, y = 20}]},
+  {imagen = "img/proyecto2.png", pie = "Dos.", pie_en = "Two."},
+]
+fichas = [{titulo = "A", titulo_en = "A", texto = "a", texto_en = "a"}, {titulo = "B", titulo_en = "B", texto = "b", texto_en = "b"}]
+
+[[proyectos.secciones]]
+"""
+
+
+@pytest.mark.parametrize("disp, clase", [("figuras", 'class="figs"'), ("lista", 'class="bloque mitad"'),
+                                         ("filas", 'class="fichas filas"'), ("destacada", 'class="fichas destacada"')])
+def test_reparto_de_las_secciones(tmp_path, disp, clase):
+    """Cada reparto coloca una sola vez el texto, las figuras, las fichas y la franja, numeradas de corrido."""
+    d = perfil_con(tmp_path, lambda t: t.replace("[[proyectos.secciones]]\n", SECCION_REPARTO % f'disposicion = "{disp}"', 1))
+    err = generar.generar(d, tmp_path / "sitio")
+    assert not err.fallos, err.fallos
+    p = (tmp_path / "sitio/proyectos/nombre-del-proyecto/index.html").read_text(encoding="utf-8")
+    assert p.count(clase) == 1 and p.count('class="zona"') == 1 and p.count('class="marca"') == 1
+    assert p.count('<span class="fi-n">1.') == 2 and p.count("Una.</figcaption>") == 1 and p.count("<p>Texto.</p>") == 1
+    assert p.index('id="s1"') < p.index('class="franja"') < p.index('id="s2"')
+    nums = [int(n) for n in re.findall(r"<b>Fig\. (\d+)</b>", p)]
+    assert nums == list(range(1, len(nums) + 1)) and p.count("<figure") == len(nums) == 7
+
+
+def test_reparto_mal_definido_para(tmp_path):
+    for i, (valor, mensaje) in enumerate((("tarta", "no existe"), ("grafica", "necesita texto y graficas"))):
+        base = tmp_path / str(i)
+        base.mkdir()
+        falla_con(base, perfil_con(base, lambda t: t.replace(
+            "[[proyectos.secciones]]\n", SECCION_REPARTO % f'disposicion = "{valor}"', 1)), mensaje)
+
+
 def test_texto_del_proyecto_con_guiones_blandos():
     pytest.importorskip("pyphen")
     h = generar.partir("La simulación <em>reaprovecha</em> &amp; corre", "es")
