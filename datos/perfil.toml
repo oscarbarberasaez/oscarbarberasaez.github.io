@@ -85,7 +85,7 @@ texto = "mide cada punto del mapa más detallado: 111 m en la Luna, 208 m en Mar
 texto_en = "is what each pixel of the most detailed map covers: 111 m on the Moon, 208 m on Mars and 490 m on the Earth"
 
 [[proyectos.cifras]]
-valor = "84"
+valor = "97"
 texto = "imágenes por segundo, como máximo, con un satélite delante de la Tierra"
 texto_en = "images per second, at most, with a satellite in front of the Earth"
 
@@ -286,8 +286,8 @@ disposicion = "grafica"
 titulo_en = "Speed"
 titular = "Más imágenes por segundo que el cine, también en calidad final."
 titular_en = "More images per second than cinema, in final quality too."
-entradilla = "Entre 38 y 84 imágenes por segundo cuando el movimiento se conoce de antemano. Como referencia, el cine usa 24."
-entradilla_en = "Between 38 and 84 images per second when the motion is known beforehand. For comparison, cinema uses 24."
+entradilla = "Entre 37 y 97 imágenes por segundo cuando el movimiento se conoce de antemano. Como referencia, el cine usa 24."
+entradilla_en = "Between 37 and 97 images per second when the motion is known beforehand. For comparison, cinema uses 24."
 texto = """
 La gráfica muestra cuántas imágenes completas, con el satélite y la Tierra, se generan por segundo mientras la cámara se acerca a un satélite sobre Hawái. Todas las posiciones de la cámara y del satélite se dan al principio, como al hacer un vídeo o al preparar imágenes para entrenar un programa. A diferencia de las cifras de la sección de varias cámaras, aquí sí está incluido el tiempo del programa que dibuja el satélite.
 
@@ -300,9 +300,9 @@ There are two qualities to choose from. The draft one is for development: it com
 """
 graficas = [
   {tipo = "barras", titulo = "Imágenes por segundo con el movimiento conocido", titulo_en = "Images per second with known motion", nota = "Tierra + satélite · Full HD", nota_en = "Earth + satellite · Full HD", maximo = 100, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 0], series = [
-    {nombre = "Calidad de prueba", nombre_en = "Draft quality", valores = [66, 84, 44]},
-    {nombre = "Calidad final", nombre_en = "Final quality", valores = [57, 71, 38]},
-  ], pie = "Medido de día, en Windows 11 y con una tarjeta gráfica de gama alta (NVIDIA RTX 5080).", pie_en = "Measured by day, on Windows 11 and with a high-end graphics card (NVIDIA RTX 5080)."},
+    {nombre = "Calidad de prueba", nombre_en = "Draft quality", valores = [72, 97, 43]},
+    {nombre = "Calidad final", nombre_en = "Final quality", valores = [64, 66, 37]},
+  ], pie = "Medido de día, en Windows 11 y con una tarjeta gráfica de gama alta (NVIDIA RTX 5080). Valor central de cuatro medidas.", pie_en = "Measured by day, on Windows 11 and with a high-end graphics card (NVIDIA RTX 5080). Median of four measurements."},
 ]
 
 [[proyectos.secciones]]
@@ -311,8 +311,8 @@ fondo = true
 titulo_en = "Live"
 titular = "También puede responder a una simulación en marcha."
 titular_en = "It can also respond to a running simulation."
-entradilla = "Con MuJoCo la velocidad apenas cambia; con Blender baja como mucho una décima parte, y con Isaac Sim, alrededor de una cuarta parte."
-entradilla_en = "With MuJoCo the speed hardly changes; with Blender it drops by about a tenth at most, and with Isaac Sim by about a quarter."
+entradilla = "Con MuJoCo la velocidad baja menos de una décima parte; con Blender, hasta una quinta parte, y con Isaac Sim, algo más de una cuarta parte."
+entradilla_en = "With MuJoCo the speed drops by less than a tenth; with Blender by up to a fifth, and with Isaac Sim by a little over a quarter."
 texto = """
 Cuando un robot o un satélite decide su siguiente movimiento a partir de lo que ve, la posición siguiente no se conoce hasta que ha recibido la imagen anterior. El programa tiene que esperar en cada paso y no puede adelantar trabajo.
 
@@ -325,12 +325,12 @@ The charts compare that situation with the one in the previous section, where th
 """
 graficas = [
   {tipo = "barras", titulo = "Calidad de prueba", titulo_en = "Draft quality", nota = "imágenes por segundo · Full HD", nota_en = "images per second · Full HD", maximo = 100, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 1], series = [
-    {nombre = "Movimiento conocido", nombre_en = "Known motion", valores = [66, 84, 44]},
-    {nombre = "En directo", nombre_en = "Live", valores = [59, 82, 32]},
+    {nombre = "Movimiento conocido", nombre_en = "Known motion", valores = [72, 97, 43]},
+    {nombre = "En directo", nombre_en = "Live", valores = [57, 88, 31]},
   ], pie = "La misma escena y el mismo ordenador que en la gráfica de la sección anterior.", pie_en = "The same scene and the same computer as in the chart of the previous section."},
   {tipo = "barras", titulo = "Calidad final", titulo_en = "Final quality", nota = "imágenes por segundo · Full HD", nota_en = "images per second · Full HD", maximo = 100, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 1], series = [
-    {nombre = "Movimiento conocido", nombre_en = "Known motion", valores = [57, 71, 38]},
-    {nombre = "En directo", nombre_en = "Live", valores = [57, 71, 28]},
+    {nombre = "Movimiento conocido", nombre_en = "Known motion", valores = [64, 66, 37]},
+    {nombre = "En directo", nombre_en = "Live", valores = [56, 63, 27]},
   ], pie = "La misma escena y el mismo ordenador que en la gráfica de la sección anterior.", pie_en = "The same scene and the same computer as in the chart of the previous section."},
 ]
 
