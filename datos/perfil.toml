@@ -286,8 +286,8 @@ disposicion = "grafica"
 titulo_en = "Speed"
 titular = "Más imágenes por segundo que el cine, también en calidad final."
 titular_en = "More images per second than cinema, in final quality too."
-entradilla = "Entre 30 y 97 imágenes por segundo cuando el movimiento se conoce de antemano. Como referencia, el cine usa 24."
-entradilla_en = "Between 30 and 97 images per second when the motion is known beforehand. For comparison, cinema uses 24."
+entradilla = "Entre 34 y 97 imágenes por segundo cuando el movimiento se conoce de antemano. Como referencia, el cine usa 24."
+entradilla_en = "Between 34 and 97 images per second when the motion is known beforehand. For comparison, cinema uses 24."
 texto = """
 La gráfica muestra cuántas imágenes completas, con el satélite y la Tierra, se generan por segundo mientras la cámara se acerca a un satélite sobre Hawái. Todas las posiciones de la cámara y del satélite se dan al principio, como al hacer un vídeo o al preparar imágenes para entrenar un programa. A diferencia de las cifras de la sección de varias cámaras, aquí sí está incluido el tiempo del programa que dibuja el satélite.
 
@@ -300,8 +300,8 @@ There are two qualities to choose from. The draft one is for development: it com
 """
 graficas = [
   {tipo = "barras", titulo = "Imágenes por segundo con el movimiento conocido", titulo_en = "Images per second with known motion", nota = "Tierra + satélite · Full HD", nota_en = "Earth + satellite · Full HD", maximo = 100, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 0], series = [
-    {nombre = "Calidad de prueba", nombre_en = "Draft quality", valores = [72, 97, 35]},
-    {nombre = "Calidad final", nombre_en = "Final quality", valores = [64, 66, 30]},
+    {nombre = "Calidad de prueba", nombre_en = "Draft quality", valores = [72, 97, 41]},
+    {nombre = "Calidad final", nombre_en = "Final quality", valores = [64, 66, 34]},
   ], pie = "Medido de día, en Windows 11 y con una tarjeta gráfica de gama alta (NVIDIA RTX 5080). Valor central de entre tres y cinco medidas.", pie_en = "Measured by day, on Windows 11 and with a high-end graphics card (NVIDIA RTX 5080). Median of three to five measurements."},
 ]
 
@@ -325,12 +325,12 @@ The charts compare that situation with the one in the previous section, where th
 """
 graficas = [
   {tipo = "barras", titulo = "Calidad de prueba", titulo_en = "Draft quality", nota = "imágenes por segundo · Full HD", nota_en = "images per second · Full HD", maximo = 100, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 1], series = [
-    {nombre = "Movimiento conocido", nombre_en = "Known motion", valores = [72, 97, 35]},
-    {nombre = "En directo", nombre_en = "Live", valores = [57, 88, 26]},
+    {nombre = "Movimiento conocido", nombre_en = "Known motion", valores = [72, 97, 41]},
+    {nombre = "En directo", nombre_en = "Live", valores = [57, 88, 30]},
   ], pie = "La misma escena y el mismo ordenador que en la gráfica de la sección anterior.", pie_en = "The same scene and the same computer as in the chart of the previous section."},
   {tipo = "barras", titulo = "Calidad final", titulo_en = "Final quality", nota = "imágenes por segundo · Full HD", nota_en = "images per second · Full HD", maximo = 100, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 1], series = [
-    {nombre = "Movimiento conocido", nombre_en = "Known motion", valores = [64, 66, 30]},
-    {nombre = "En directo", nombre_en = "Live", valores = [56, 63, 24]},
+    {nombre = "Movimiento conocido", nombre_en = "Known motion", valores = [64, 66, 34]},
+    {nombre = "En directo", nombre_en = "Live", valores = [56, 63, 27]},
   ], pie = "La misma escena y el mismo ordenador que en la gráfica de la sección anterior.", pie_en = "The same scene and the same computer as in the chart of the previous section."},
 ]
 
@@ -339,8 +339,8 @@ titulo = "Resolución"
 titulo_en = "Resolution"
 titular = "Del HD al 4K, la velocidad baja menos de lo que crece la imagen."
 titular_en = "From HD to 4K, the speed drops less than the image grows."
-entradilla = "A 4K, con cuatro veces más puntos que en Full HD, se generan entre 28 y 50 imágenes por segundo con MuJoCo y Blender, y hasta 16 con Isaac Sim."
-entradilla_en = "At 4K, with four times as many pixels as Full HD, between 28 and 50 images per second are generated with MuJoCo and Blender, and up to 16 with Isaac Sim."
+entradilla = "A 4K, con cuatro veces más puntos que en Full HD, se generan entre 28 y 50 imágenes por segundo con MuJoCo y Blender, y hasta 21 con Isaac Sim."
+entradilla_en = "At 4K, with four times as many pixels as Full HD, between 28 and 50 images per second are generated with MuJoCo and Blender, and up to 21 with Isaac Sim."
 texto = """
 Cuanto más grande es la imagen, más puntos hay que calcular, pero la velocidad no baja en la misma proporción: al pasar de Full HD (1080p) a 4K hay cuatro veces más puntos y la velocidad se queda aproximadamente en la mitad. Como en la sección 08, el movimiento se conoce de antemano.
 
@@ -355,12 +355,12 @@ graficas = [
   {tipo = "lineas", titulo = "Calidad de prueba", titulo_en = "Draft quality", nota = "Tierra + satélite", nota_en = "Earth + satellite", maximo = 125, paso = 25, decimales = 0, unidad = "imágenes por segundo", unidad_en = "images per second", categorias = ["720p", "1080p", "1440p", "4K"], categorias_en = ["720p", "1080p", "1440p", "4K"], categorias2 = ["1280 × 720", "1920 × 1080", "2560 × 1440", "3840 × 2160"], categorias2_en = ["1280 × 720", "1920 × 1080", "2560 × 1440", "3840 × 2160"], series = [
     {nombre = "MuJoCo", nombre_en = "MuJoCo", valores = [110, 97, 74, 50], rojo = true},
     {nombre = "Blender", nombre_en = "Blender", valores = [80, 72, 57, 40]},
-    {nombre = "Isaac Sim", nombre_en = "Isaac Sim", valores = [39, 35, 29, 16]},
+    {nombre = "Isaac Sim", nombre_en = "Isaac Sim", valores = [46, 41, 33, 21]},
   ], pie = "La misma escena y el mismo ordenador que en la sección 08. Valor central de entre dos y cinco medidas.", pie_en = "The same scene and the same computer as in section 08. Median of two to five measurements."},
   {tipo = "lineas", titulo = "Calidad final", titulo_en = "Final quality", nota = "Tierra + satélite", nota_en = "Earth + satellite", maximo = 125, paso = 25, decimales = 0, unidad = "imágenes por segundo", unidad_en = "images per second", categorias = ["720p", "1080p", "1440p", "4K"], categorias_en = ["720p", "1080p", "1440p", "4K"], categorias2 = ["1280 × 720", "1920 × 1080", "2560 × 1440", "3840 × 2160"], categorias2_en = ["1280 × 720", "1920 × 1080", "2560 × 1440", "3840 × 2160"], series = [
     {nombre = "MuJoCo", nombre_en = "MuJoCo", valores = [72, 66, 60, 33], rojo = true},
     {nombre = "Blender", nombre_en = "Blender", valores = [64, 64, 45, 28]},
-    {nombre = "Isaac Sim", nombre_en = "Isaac Sim", valores = [36, 30, 27, 3]},
+    {nombre = "Isaac Sim", nombre_en = "Isaac Sim", valores = [42, 34, 30, 3]},
   ], pie = "La misma escena y el mismo ordenador que en la sección 08. Valor central de entre dos y cinco medidas.", pie_en = "The same scene and the same computer as in section 08. Median of two to five measurements."},
 ]
 
