@@ -85,9 +85,9 @@ texto = "mide cada punto del mapa más detallado: 111 m en la Luna, 208 m en Mar
 texto_en = "is what each pixel of the most detailed map covers: 111 m on the Moon, 208 m on Mars and 490 m on the Earth"
 
 [[proyectos.cifras]]
-valor = "71"
-texto = "imágenes por segundo, como máximo, en una simulación con un satélite delante de la Tierra"
-texto_en = "images per second, at most, in a simulation with a satellite in front of the Earth"
+valor = "84"
+texto = "imágenes por segundo, como máximo, con un satélite delante de la Tierra"
+texto_en = "images per second, at most, with a satellite in front of the Earth"
 
 [[proyectos.secciones]]
 titulo = "Para qué sirve"
@@ -284,49 +284,54 @@ fichas = [
 titulo = "Velocidad"
 disposicion = "grafica"
 titulo_en = "Speed"
-titular = "Se puede seguir la simulación en directo."
-titular_en = "The simulation can be followed live."
-entradilla = "Entre 19 y 71 imágenes por segundo, según la calidad y el programa que dibuja el satélite. Como referencia, el cine usa 24."
-entradilla_en = "Between 19 and 71 images per second, depending on the quality and on the program that draws the satellite. For comparison, cinema uses 24."
+titular = "Más imágenes por segundo que el cine, también en calidad final."
+titular_en = "More images per second than cinema, in final quality too."
+entradilla = "Entre 38 y 84 imágenes por segundo cuando el movimiento se conoce de antemano. Como referencia, el cine usa 24."
+entradilla_en = "Between 38 and 84 images per second when the motion is known beforehand. For comparison, cinema uses 24."
 texto = """
-La gráfica muestra cuántas imágenes completas, con el satélite y la Tierra, recibe por segundo una simulación en la que la cámara se acerca a un satélite sobre Hawái. A diferencia de las cifras de la sección de varias cámaras, aquí sí está incluido el tiempo del programa que dibuja el satélite.
+La gráfica muestra cuántas imágenes completas, con el satélite y la Tierra, se generan por segundo mientras la cámara se acerca a un satélite sobre Hawái. Todas las posiciones de la cámara y del satélite se dan al principio, como al hacer un vídeo o al preparar imágenes para entrenar un programa. A diferencia de las cifras de la sección de varias cámaras, aquí sí está incluido el tiempo del programa que dibuja el satélite.
 
-Se puede elegir entre dos calidades. La de prueba es para desarrollar: calcula cada imagen desde cero, y los detalles más finos, como las costas, parpadean un poco cuando la cámara se mueve. La final es para resultados y vídeos: aprovecha las imágenes anteriores para reducir ese parpadeo, a cambio de ir más despacio.
+Se puede elegir entre dos calidades. La de prueba es para desarrollar: calcula cada imagen desde cero, y los detalles más finos, como las costas, parpadean un poco cuando la cámara se mueve. La final es para resultados y vídeos: aprovecha las imágenes anteriores para reducir ese parpadeo, a cambio de ir algo más despacio.
 """
 texto_en = """
-The chart shows how many complete images, with the satellite and the Earth, a simulation receives per second while its camera approaches a satellite over Hawaii. Unlike the figures in the multi-camera section, these include the time spent by the program drawing the satellite.
+The chart shows how many complete images, with the satellite and the Earth, are generated per second while the camera approaches a satellite over Hawaii. Every position of the camera and the satellite is given at the start, as when making a video or preparing images to train a program. Unlike the figures in the multi-camera section, these include the time spent by the program drawing the satellite.
 
-There are two qualities to choose from. The draft one is for development: it computes each image from scratch, and the finest details, such as coastlines, flicker a little when the camera moves. The final one is for results and videos: it draws on the previous images to reduce that flicker, at the cost of running slower.
+There are two qualities to choose from. The draft one is for development: it computes each image from scratch, and the finest details, such as coastlines, flicker a little when the camera moves. The final one is for results and videos: it draws on the previous images to reduce that flicker, at the cost of running somewhat slower.
 """
 graficas = [
-  {tipo = "barras", titulo = "Imágenes por segundo con un satélite delante", titulo_en = "Images per second with a satellite in front", nota = "Tierra + satélite · Full HD", nota_en = "Earth + satellite · Full HD", maximo = 80, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 0], series = [
-    {nombre = "Calidad de prueba", nombre_en = "Draft quality", valores = [57, 71, 31]},
-    {nombre = "Calidad final", nombre_en = "Final quality", valores = [33, 37, 19]},
+  {tipo = "barras", titulo = "Imágenes por segundo con el movimiento conocido", titulo_en = "Images per second with known motion", nota = "Tierra + satélite · Full HD", nota_en = "Earth + satellite · Full HD", maximo = 120, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 0], series = [
+    {nombre = "Calidad de prueba", nombre_en = "Draft quality", valores = [66, 84, 44]},
+    {nombre = "Calidad final", nombre_en = "Final quality", valores = [57, 71, 38]},
   ], pie = "Medido de día, en Windows 11 y con una tarjeta gráfica de gama alta (NVIDIA RTX 5080).", pie_en = "Measured by day, on Windows 11 and with a high-end graphics card (NVIDIA RTX 5080)."},
 ]
 
 [[proyectos.secciones]]
-titulo = "Dos formas de calcular"
+titulo = "En directo"
 fondo = true
-titulo_en = "Two ways to compute"
-titular = "Un cálculo rápido y otro para comprobarlo."
-titular_en = "A fast computation, and another to check it."
-entradilla = "Los dos resuelven las mismas ecuaciones. El lento sirve para comprobar que el rápido no introduce errores."
-entradilla_en = "Both solve the same equations. The slow one is there to check that the fast one introduces no errors."
+titulo_en = "Live"
+titular = "También puede responder a una simulación en marcha."
+titular_en = "It can also respond to a running simulation."
+entradilla = "Con MuJoCo la velocidad apenas cambia; con Blender baja como mucho una décima parte, y con Isaac Sim, alrededor de una cuarta parte."
+entradilla_en = "With MuJoCo the speed hardly changes; with Blender it drops by about a tenth at most, and with Isaac Sim by about a quarter."
 texto = """
-Para la Tierra hay dos cálculos. El rápido aprovecha las tarjetas gráficas NVIDIA y da la misma imagen que el de referencia más de diez veces más deprisa. Quien no tenga una puede usar el de referencia.
+Cuando un robot o un satélite decide su siguiente movimiento a partir de lo que ve, la posición siguiente no se conoce hasta que ha recibido la imagen anterior. El programa tiene que esperar en cada paso y no puede adelantar trabajo.
 
-Para las simulaciones hay además un modo simplificado, que abrevia el cálculo de cómo el aire dispersa la luz. Es el que usan las dos calidades de la sección anterior. El resultado es casi idéntico: en 21 de 22 imágenes de prueba, el 95 % de los puntos cambia como mucho 1 nivel de brillo en una escala de 0 a 255. En la otra, un atardecer, cambia hasta 5.
+Las gráficas comparan esa situación con la de la sección anterior, en la que todo el movimiento se conoce desde el principio. El tiempo que la propia simulación tarde en decidir cada movimiento no está incluido.
 """
 texto_en = """
-The Earth can be computed in two ways. The fast one takes advantage of NVIDIA graphics cards and gives the same image as the reference one, more than ten times faster. Anyone without such a card can use the reference one.
+When a robot or a satellite decides its next move from what it sees, the next position is not known until it has received the previous image. The program has to wait at every step and cannot work ahead.
 
-For simulations there is also a simplified mode, which shortens the computation of how the air scatters light. It is the one both qualities in the previous section use. The result is almost identical: in 21 of 22 test images, 95% of the pixels change by at most 1 brightness level on a scale of 0 to 255. In the other one, a sunset, they change by up to 5.
+The charts compare that situation with the one in the previous section, where the whole motion is known from the start. The time the simulation itself takes to decide each move is not included.
 """
 graficas = [
-  {tipo = "barras", titulo = "Imágenes por segundo al generar un vídeo", titulo_en = "Images per second when generating a video", nota = "solo la Tierra · Full HD", nota_en = "the Earth alone · Full HD", maximo = 50, categorias = ["De referencia", "Rápido", "Rápido simplificado"], categorias_en = ["Reference", "Fast", "Fast, simplified"], subtitulos = ["para comprobar", "la misma imagen", "casi la misma imagen"], subtitulos_en = ["for checking", "the same image", "nearly the same"], destacado = [1, 0], series = [
-    {nombre = "Imágenes por segundo", nombre_en = "Images per second", valores = [3.5, 40, 42]},
-  ], pie = "Medido en Linux con la misma tarjeta gráfica. Incluye guardar en disco cada imagen y el vídeo, así que no se puede comparar con la gráfica anterior.", pie_en = "Measured on Linux with the same graphics card. It includes saving every image and the video to disk, so it cannot be compared with the previous chart."},
+  {tipo = "barras", titulo = "Calidad de prueba", titulo_en = "Draft quality", nota = "imágenes por segundo · Full HD", nota_en = "images per second · Full HD", maximo = 120, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 1], series = [
+    {nombre = "Movimiento conocido", nombre_en = "Known motion", valores = [66, 84, 44]},
+    {nombre = "En directo", nombre_en = "Live", valores = [59, 82, 32]},
+  ], pie = "La misma escena y el mismo ordenador que en la gráfica de la sección anterior.", pie_en = "The same scene and the same computer as in the chart of the previous section."},
+  {tipo = "barras", titulo = "Calidad final", titulo_en = "Final quality", nota = "imágenes por segundo · Full HD", nota_en = "images per second · Full HD", maximo = 120, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 1], series = [
+    {nombre = "Movimiento conocido", nombre_en = "Known motion", valores = [57, 71, 38]},
+    {nombre = "En directo", nombre_en = "Live", valores = [57, 71, 28]},
+  ], pie = "La misma escena y el mismo ordenador que en la gráfica de la sección anterior.", pie_en = "The same scene and the same computer as in the chart of the previous section."},
 ]
 
 # ---------------------------------------------------------------- ponencias (sección «Ponencias»; con vídeos, cambia titulo_videos)
