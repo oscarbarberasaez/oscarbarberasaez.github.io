@@ -127,7 +127,7 @@ def barras(g: dict, lang: str) -> str:
 
 def lineas(g: dict, lang: str) -> str:
     """g: categorias, categorias2 (segunda línea de las marcas, opcional), series [{nombre, valores, rojo}],
-    decimales, unidad (título del eje de los valores), maximo (opcional)."""
+    decimales, unidad (título del eje de los valores), maximo y paso del eje (opcionales)."""
     W = g.get("_ancho", ANCHO)
     cats, series = g["categorias"], g["series"]
     cats2 = g.get("categorias2") or [""] * len(cats)
@@ -136,7 +136,7 @@ def lineas(g: dict, lang: str) -> str:
     alto_graf = 230
     abajo = arriba + alto_graf
     maximo = g.get("maximo") or max(v for s in series for v in s["valores"]) * 1.12
-    paso = paso_bonito(maximo, 4)
+    paso = g.get("paso") or paso_bonito(maximo, 4)
     maximo = math.ceil(maximo / paso - 1e-9) * paso
     ancho_util = W - izq - der
     n = len(cats)
@@ -178,9 +178,9 @@ def lineas(g: dict, lang: str) -> str:
                 out.append(f'<rect x="{x - 4.5:.1f}" y="{y - 4.5:.1f}" width="9" height="9" class="b-r"/>')
             else:
                 out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" class="m-t" stroke-width="1.6"/>')
-            dy = -11 if encima else 22
+            dy = -11 if encima or y + 18 > abajo - 3 else 18   # tampoco debajo si pisaría el eje
             out.append(texto(x, y + dy, numero(v, lang, dec), "r" if rojo else "t", "middle", 12.5 if rojo else 12, 700))
-        x_fin, y_fin = pts[-1][0], y_nombre[k]
+        x_fin, y_fin = pts[-1][0], min(y_nombre[k], abajo - 10)
         out.append(texto(x_fin + 14, y_fin + 4.5, s["nombre"], "r" if rojo else "t", "start", 13.5, 800))
     out.append(f'<line x1="{izq}" x2="{W - der + 20}" y1="{abajo}" y2="{abajo}" class="eje" stroke-width="2.5"/>')
     alto = abajo + (46 if any(cats2) else 30)
