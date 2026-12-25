@@ -299,7 +299,7 @@ The chart shows how many complete images, with the satellite and the Earth, are 
 There are two qualities to choose from. The draft one is for development: it computes each image from scratch, and the finest details, such as coastlines, flicker a little when the camera moves. The final one is for results and videos: it draws on the previous images to reduce that flicker, at the cost of running somewhat slower.
 """
 graficas = [
-  {tipo = "barras", titulo = "Imágenes por segundo con el movimiento conocido", titulo_en = "Images per second with known motion", nota = "Tierra + satélite · Full HD", nota_en = "Earth + satellite · Full HD", maximo = 120, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 0], series = [
+  {tipo = "barras", titulo = "Imágenes por segundo con el movimiento conocido", titulo_en = "Images per second with known motion", nota = "Tierra + satélite · Full HD", nota_en = "Earth + satellite · Full HD", maximo = 100, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 0], series = [
     {nombre = "Calidad de prueba", nombre_en = "Draft quality", valores = [66, 84, 44]},
     {nombre = "Calidad final", nombre_en = "Final quality", valores = [57, 71, 38]},
   ], pie = "Medido de día, en Windows 11 y con una tarjeta gráfica de gama alta (NVIDIA RTX 5080).", pie_en = "Measured by day, on Windows 11 and with a high-end graphics card (NVIDIA RTX 5080)."},
@@ -324,11 +324,11 @@ When a robot or a satellite decides its next move from what it sees, the next po
 The charts compare that situation with the one in the previous section, where the whole motion is known from the start. The time the simulation itself takes to decide each move is not included.
 """
 graficas = [
-  {tipo = "barras", titulo = "Calidad de prueba", titulo_en = "Draft quality", nota = "imágenes por segundo · Full HD", nota_en = "images per second · Full HD", maximo = 120, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 1], series = [
+  {tipo = "barras", titulo = "Calidad de prueba", titulo_en = "Draft quality", nota = "imágenes por segundo · Full HD", nota_en = "images per second · Full HD", maximo = 100, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 1], series = [
     {nombre = "Movimiento conocido", nombre_en = "Known motion", valores = [66, 84, 44]},
     {nombre = "En directo", nombre_en = "Live", valores = [59, 82, 32]},
   ], pie = "La misma escena y el mismo ordenador que en la gráfica de la sección anterior.", pie_en = "The same scene and the same computer as in the chart of the previous section."},
-  {tipo = "barras", titulo = "Calidad final", titulo_en = "Final quality", nota = "imágenes por segundo · Full HD", nota_en = "images per second · Full HD", maximo = 120, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 1], series = [
+  {tipo = "barras", titulo = "Calidad final", titulo_en = "Final quality", nota = "imágenes por segundo · Full HD", nota_en = "images per second · Full HD", maximo = 100, categorias = ["Blender", "MuJoCo", "Isaac Sim"], categorias_en = ["Blender", "MuJoCo", "Isaac Sim"], destacado = [1, 1], series = [
     {nombre = "Movimiento conocido", nombre_en = "Known motion", valores = [57, 71, 38]},
     {nombre = "En directo", nombre_en = "Live", valores = [57, 71, 28]},
   ], pie = "La misma escena y el mismo ordenador que en la gráfica de la sección anterior.", pie_en = "The same scene and the same computer as in the chart of the previous section."},

@@ -34,7 +34,7 @@ def paso_bonito(maximo: float, marcas: int = 4) -> float:
 
 
 def decimales_de(paso: float) -> int:
-    return max(0, -math.floor(math.log10(paso) + 1e-9)) + (1 if round(paso / 10 ** math.floor(math.log10(paso)), 3) == 2.5 else 0)
+    return max(0, -math.floor(math.log10(paso) + 1e-9) + (1 if round(paso / 10 ** math.floor(math.log10(paso)), 3) == 2.5 else 0))
 
 
 def texto(x: float, y: float, s: str, clase: str = "t", ancla: str = "start", tam: float = 12.5, peso: int = 700,
