@@ -163,6 +163,9 @@ def lineas(g: dict, lang: str) -> str:
     # primero las series en tinta y después la roja, encima
     orden = sorted(range(len(series)), key=lambda k: bool(series[k].get("rojo")))
     medias = [sum(s["valores"]) / n for s in series]
+    y_nombre: dict[int, float] = {}                 # los nombres del final, separados 17 px aunque las series acaben juntas
+    for k in sorted(range(len(series)), key=lambda k: -series[k]["valores"][-1]):
+        y_nombre[k] = max(yv(series[k]["valores"][-1]), max(y_nombre.values(), default=-1e9) + 17)
     for k in orden:
         s = series[k]
         rojo = bool(s.get("rojo"))
@@ -177,7 +180,7 @@ def lineas(g: dict, lang: str) -> str:
                 out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" class="m-t" stroke-width="1.6"/>')
             dy = -11 if encima else 22
             out.append(texto(x, y + dy, numero(v, lang, dec), "r" if rojo else "t", "middle", 12.5 if rojo else 12, 700))
-        x_fin, y_fin = pts[-1]
+        x_fin, y_fin = pts[-1][0], y_nombre[k]
         out.append(texto(x_fin + 14, y_fin + 4.5, s["nombre"], "r" if rojo else "t", "start", 13.5, 800))
     out.append(f'<line x1="{izq}" x2="{W - der + 20}" y1="{abajo}" y2="{abajo}" class="eje" stroke-width="2.5"/>')
     alto = abajo + (46 if any(cats2) else 30)

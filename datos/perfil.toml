@@ -334,6 +334,30 @@ graficas = [
   ], pie = "La misma escena y el mismo ordenador que en la gráfica de la sección anterior.", pie_en = "The same scene and the same computer as in the chart of the previous section."},
 ]
 
+[[proyectos.secciones]]
+titulo = "Resolución"
+titulo_en = "Resolution"
+titular = "Hasta 4K, sin bajar del ritmo del cine."
+titular_en = "Up to 4K, without falling below cinema's pace."
+entradilla = "A 4K, con cuatro veces más puntos que en Full HD, se generan entre 28 y 50 imágenes por segundo con MuJoCo y Blender."
+entradilla_en = "At 4K, with four times as many pixels as Full HD, between 28 and 50 images per second are generated with MuJoCo and Blender."
+texto = """
+Cuanto más grande es la imagen, más puntos hay que calcular, pero la velocidad no baja en la misma proporción: al pasar de Full HD (1080p) a 4K hay cuatro veces más puntos y la velocidad se queda aproximadamente en la mitad. Como en la sección 08, el movimiento se conoce de antemano.
+"""
+texto_en = """
+The larger the image, the more pixels there are to compute, but the speed does not drop in the same proportion: going from Full HD (1080p) to 4K there are four times as many pixels and the speed falls to roughly half. As in section 08, the motion is known beforehand.
+"""
+graficas = [
+  {tipo = "lineas", titulo = "Calidad de prueba", titulo_en = "Draft quality", nota = "Tierra + satélite", nota_en = "Earth + satellite", maximo = 120, decimales = 0, unidad = "imágenes por segundo", unidad_en = "images per second", categorias = ["720p", "1080p", "1440p", "4K"], categorias_en = ["720p", "1080p", "1440p", "4K"], categorias2 = ["1280 × 720", "1920 × 1080", "2560 × 1440", "3840 × 2160"], categorias2_en = ["1280 × 720", "1920 × 1080", "2560 × 1440", "3840 × 2160"], series = [
+    {nombre = "MuJoCo", nombre_en = "MuJoCo", valores = [110, 97, 74, 50], rojo = true},
+    {nombre = "Blender", nombre_en = "Blender", valores = [80, 72, 57, 40]},
+  ], pie = "La misma escena y el mismo ordenador que en la sección 08. Valor central de entre dos y cuatro medidas.", pie_en = "The same scene and the same computer as in section 08. Median of two to four measurements."},
+  {tipo = "lineas", titulo = "Calidad final", titulo_en = "Final quality", nota = "Tierra + satélite", nota_en = "Earth + satellite", maximo = 120, decimales = 0, unidad = "imágenes por segundo", unidad_en = "images per second", categorias = ["720p", "1080p", "1440p", "4K"], categorias_en = ["720p", "1080p", "1440p", "4K"], categorias2 = ["1280 × 720", "1920 × 1080", "2560 × 1440", "3840 × 2160"], categorias2_en = ["1280 × 720", "1920 × 1080", "2560 × 1440", "3840 × 2160"], series = [
+    {nombre = "MuJoCo", nombre_en = "MuJoCo", valores = [72, 66, 60, 33], rojo = true},
+    {nombre = "Blender", nombre_en = "Blender", valores = [64, 64, 45, 28]},
+  ], pie = "La misma escena y el mismo ordenador que en la sección 08. Valor central de entre dos y cuatro medidas.", pie_en = "The same scene and the same computer as in section 08. Median of two to four measurements."},
+]
+
 # ---------------------------------------------------------------- ponencias (sección «Ponencias»; con vídeos, cambia titulo_videos)
 [[videos]]
 titulo = "Resilient power pointing for CubeSats"
