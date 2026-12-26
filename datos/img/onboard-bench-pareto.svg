@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="444" viewBox="0 0 800 444">
+<title>Pareto · p99 (ms) × MB</title>
+<style>
+ svg{background:#f5f2eb;color:#171613;--red:#cf241b;--grid:#d5d0c8;--grey:#6a6862}
+ @media(prefers-color-scheme:dark){svg{background:#24221f;color:#f6f1e8;--red:#ff554b;--grid:#49463f;--grey:#b9b5ad}}
+ text{font:600 23px Arial,sans-serif;fill:currentColor}
+ .name text{font-size:27px;font-weight:bold}
+</style>
+<path d="M75 64H735M75 139H735M75 214H735M75 289H735M207 64V364M339 64V364M471 64V364M603 64V364M735 64V364" stroke="var(--grid)" stroke-width="2" fill="none"/>
+<path d="M75 54V364H745" stroke="currentColor" stroke-width="3" fill="none"/>
+<text x="74" y="34">p99 (ms)</text>
+<g text-anchor="end">
+ <text x="56" y="72">40</text><text x="56" y="147">30</text><text x="56" y="222">20</text><text x="56" y="297">10</text><text x="56" y="372">0</text>
+ <text x="744" y="428">MB</text>
+</g>
+<g text-anchor="middle">
+ <text x="75" y="398">0</text><text x="207" y="398">2</text><text x="339" y="398">4</text><text x="471" y="398">6</text><text x="603" y="398">8</text><text x="735" y="398">10</text>
+</g>
+<path d="M207 109L339 229L603 304" fill="none" stroke="var(--red)" stroke-width="4" stroke-dasharray="9 6"/>
+<g fill="var(--red)"><circle cx="207" cy="109" r="12"/><circle cx="339" cy="229" r="12"/><circle cx="603" cy="304" r="12"/></g>
+<g fill="none" stroke="var(--grey)" stroke-width="4"><circle cx="471" cy="169" r="10"/><circle cx="669" cy="244" r="10"/></g>
+<g class="name">
+ <text x="169" y="118">A</text><text x="300" y="249">B</text><text x="622" y="315">C</text>
+ <text x="492" y="178">D</text><text x="689" y="253">E</text>
+</g>
+</svg>

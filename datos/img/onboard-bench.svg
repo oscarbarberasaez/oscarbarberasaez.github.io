@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<title>Roofline · min(P, B × I)</title>
+<style>
+  svg{background:#f5f2eb;color:#171613;--red:#cf241b;--grid:#d5d0c8;--grey:#6a6862}
+  @media(prefers-color-scheme:dark){svg{background:#24221f;color:#f6f1e8;--red:#ff554b;--grid:#49463f;--grey:#b9b5ad}}
+  text{fill:currentColor;font:600 24px Arial,sans-serif}
+  .label{font-weight:700;font-size:28px}
+</style>
+<g fill="none" stroke="var(--grid)" stroke-width="2">
+  <path d="M108 76H896M108 147H896M108 218H896M108 289H896M108 360H896M305 76V431M502 76V431M699 76V431M896 76V431"/>
+</g>
+<path d="M108 66V431H907" fill="none" stroke="currentColor" stroke-width="4"/>
+<g text-anchor="end">
+  <text x="90" y="84">10³</text><text x="90" y="155">10²</text><text x="90" y="226">10¹</text>
+  <text x="90" y="297">1</text><text x="90" y="368">10⁻¹</text><text x="90" y="439">10⁻²</text>
+</g>
+<g text-anchor="middle">
+  <text x="108" y="467">10⁻²</text><text x="305" y="467">10⁻¹</text><text x="502" y="467">1</text><text x="699" y="467">10¹</text><text x="896" y="467">10²</text>
+</g>
+<text x="107" y="47" class="label">GFLOP/s</text>
+<text x="897" y="514" class="label" text-anchor="end">FLOP/B</text>
+<g fill="none" stroke-width="9" stroke-linejoin="round">
+  <path stroke="var(--grey)" d="M167.3 431L423.6 338.6H896"/>
+  <path stroke="currentColor" d="M108 409.6L561.3 246.3H896"/>
+  <path stroke="var(--red)" d="M108 326.1L742.7 97.4H896"/>
+</g>
+<circle cx="423.6" cy="338.6" r="11" fill="var(--grey)"/>
+<circle cx="561.3" cy="246.3" r="11" fill="currentColor"/>
+<circle cx="742.7" cy="97.4" r="11" fill="var(--red)"/>
+<g text-anchor="end">
+  <text x="893" y="76" class="label" style="fill:var(--red)">500</text>
+  <text x="893" y="226" class="label">4</text>
+  <text x="893" y="318" class="label" style="fill:var(--grey)">0.2</text>
+</g>
+</svg>
