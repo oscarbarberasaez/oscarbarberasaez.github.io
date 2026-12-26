@@ -364,6 +364,174 @@ graficas = [
   ], pie = "La misma escena y el mismo ordenador que en la sección 08. Valor central de entre dos y cinco medidas.", pie_en = "The same scene and the same computer as in section 08. Median of two to five measurements."},
 ]
 
+[[proyectos]]
+clave = "onboard-bench"
+titulo = "onboard-bench"
+titulo_en = "onboard-bench"
+tipo = "Software de investigación"
+tipo_en = "Research software"
+frase = "Un perfilador de inferencia y control para evaluar si un algoritmo cabe en el tiempo, la memoria y la energía del ordenador de a bordo de un satélite."
+frase_en = "An inference and control profiler for evaluating whether an algorithm fits within the time, memory and energy limits of a spacecraft's onboard computer."
+imagen = "img/onboard-bench.svg"
+datos = [
+  {nombre = "Qué evalúa", nombre_en = "What it evaluates", valor = "Controladores Python · Redes ONNX · Módulos PyTorch", valor_en = "Python controllers · ONNX networks · PyTorch modules"},
+  {nombre = "Ejecución", nombre_en = "Execution", valor = "CPU · GPU (CUDA y TensorRT) · Placa remota por SSH", valor_en = "CPU · GPU (CUDA and TensorRT) · Remote board over SSH"},
+  {nombre = "Medición", nombre_en = "Measurements", valor = "Latencia (p50, p95, p99, máximo, jitter) · Memoria · Potencia y energía", valor_en = "Latency (p50, p95, p99, max, jitter) · Memory · Power and energy"},
+  {nombre = "Análisis estático", nombre_en = "Static analysis", valor = "Parámetros · FLOPs · Activaciones · Tráfico de memoria", valor_en = "Parameters · FLOPs · Activations · Memory traffic"},
+  {nombre = "Salidas", nombre_en = "Outputs", valor = "Informes JSON reproducibles · Tablas Markdown y LaTeX · Gráficas", valor_en = "Reproducible JSON reports · Markdown and LaTeX tables · Plots"},
+  {nombre = "Entorno", nombre_en = "Environment", valor = "Python 3.12 · Windows y Linux (estación de trabajo y placas embebidas)", valor_en = "Python 3.12 · Windows and Linux (workstation and embedded boards)"},
+]
+
+[[proyectos.secciones]]
+titulo = "Para qué sirve"
+titulo_en = "What it is for"
+titular = "Para saber antes de volar si un algoritmo cabe en el ordenador de a bordo."
+titular_en = "To find out before flight whether an algorithm fits the onboard computer."
+entradilla = "Un método puede ser preciso en la estación de trabajo y, sin embargo, superar el periodo del lazo de control, agotar la memoria o disparar el consumo en una placa embebida."
+entradilla_en = "A method can be accurate on a workstation and still miss the control-loop period, exhaust memory or exceed the power budget on an embedded board."
+texto = """
+En autonomía espacial conviven algoritmos muy distintos: desde filtros clásicos y leyes de realimentación hasta redes neuronales de percepción, modelos del mundo o políticas de control aprendidas. Antes de llevar cualquiera de ellos a una prueba con hardware en el bucle, hace falta responder a preguntas concretas de viabilidad: cuánto tarda en los peores ciclos, cuánta memoria retiene, qué energía requiere cada decisión y qué margen deja frente a la frecuencia del lazo.
+
+*onboard-bench* reúne en un mismo protocolo la medición local, el perfilado remoto en placas Linux y el análisis estático de grafos ONNX. Permite comparar alternativas heterogéneas con las mismas métricas y conservar el contexto completo de cada ensayo —equipo, versiones, configuración y estado del código— para que los resultados sean trazables y reproducibles.
+"""
+texto_en = """
+Spacecraft autonomy brings together very different algorithms: from classical filters and feedback laws to neural networks for perception, world models or learned control policies. Before taking any of them to hardware-in-the-loop testing, concrete feasibility questions must be answered: how long the slowest cycles take, how much memory is held, how much energy each decision requires and what margin remains against the loop rate.
+
+*onboard-bench* brings local benchmarking, remote profiling on Linux boards and static analysis of ONNX graphs under a single protocol. It lets heterogeneous alternatives be compared with the same metrics while recording the full context of each run—hardware, software versions, configuration and code state—so that results remain traceable and reproducible.
+"""
+fichas = [
+  {titulo = "Percepción a bordo", titulo_en = "Onboard perception", texto = "Mide detectores o estimadores visuales, incluyendo si se desea el preprocesado de la imagen, y permite contrastar su coste con el de la red exportada en ONNX.", texto_en = "Profiles visual detectors or estimators—including image preprocessing when needed—and contrasts their cost with that of the exported ONNX network."},
+  {titulo = "Guiado y control", titulo_en = "Guidance and control", texto = "Compara pasos de control clásicos, filtros de estado y controladores aprendidos frente al periodo real del lazo de control, fijándose en el percentil 99 y en las colas.", texto_en = "Compares classical control steps, state filters and learned controllers against the actual control-loop period, focusing on the 99th percentile and tail latencies."},
+  {titulo = "Modelos aprendidos y compresión", titulo_en = "Learned models and compression", texto = "Evalúa el paso de PyTorch a ONNX en FP32, FP16 o INT8 para comprobar si reducir precisión mejora de verdad el tiempo de respuesta sin degradar la tarea.", texto_en = "Evaluates moving from PyTorch to ONNX in FP32, FP16 or INT8 to check whether lower precision actually improves response time without unacceptable task degradation."},
+]
+
+disposicion = "figuras"
+figuras = [
+  {imagen = "img/onboard-bench-pareto.svg", pie = "Ejemplo de selección entre cinco modelos de precisión equivalente. B ocupa 4 MB y responde en 18 ms en el percentil 99. Supera a D en ambos criterios. En rojo quedan las tres alternativas de la frontera de Pareto. Para ganar velocidad de A a C hay que reservar más espacio.", pie_en = "Illustrative comparison of five equally accurate models. B takes up 4 MB and has a 99th percentile latency of 18 ms. It beats D on both counts. The three options on the Pareto frontier appear in red. Moving from A to C buys speed at the cost of more storage."},
+]
+
+[[proyectos.secciones]]
+titulo = "Qué se le da"
+titulo_en = "What you give it"
+fondo = true
+columnas_fichas = 2
+titular = "Un algoritmo, datos representativos y las restricciones del lazo."
+titular_en = "An algorithm, representative data and the loop constraints."
+entradilla = "El banco de pruebas admite desde una función síncrona en Python hasta una red neuronal exportada, junto con la frecuencia objetivo y el equipo donde ejecutarla."
+entradilla_en = "The benchmark accepts anything from a synchronous Python function to an exported neural network, together with the target rate and the hardware to run it on."
+texto = """
+Para medir un algoritmo solo hay que definir qué se ejecuta, con qué entrada y a qué frecuencia. En Python, cualquier función síncrona —un controlador, un paso de un filtro o un detector completo— se envuelve directamente. En el caso de redes neuronales, se puede partir de un modelo ONNX autocontenido o exportar un módulo de PyTorch a FP32 o FP16 comprobando automáticamente que su salida coincide con la referencia original dentro de unas tolerancias explícitas.
+
+Para la cuantización estática a enteros de 8 bits (INT8), se aportan muestras de calibración y, preferiblemente por separado, muestras de evaluación junto con una métrica propia de la misión. Cuando no se dispone todavía de datos reales, la línea de órdenes puede generar entradas sintéticas deterministas con semilla fija para pruebas estructurales; para decisiones de ingeniería, admite tensores reales guardados en disco cuya procedencia debe documentar quien hace el ensayo.
+"""
+texto_en = """
+Profiling a candidate requires specifying what runs, on which input and against what loop-rate target. In Python, any synchronous function—a controller, a filter step or a complete detector—can be wrapped directly. For neural networks, the tool accepts either a self-contained ONNX model or a PyTorch module exported to FP32 or FP16, automatically checking that its output matches the original reference within explicit tolerances.
+
+For static 8-bit integer quantization (INT8), calibration samples and—preferably separate—evaluation samples are provided, optionally alongside a mission-specific metric. When real data are not yet available, the command-line tool can generate deterministic synthetic inputs with a fixed seed for structural checks; for engineering decisions, it accepts recorded tensors from disk whose provenance the experimenter records separately.
+"""
+fichas = [
+  {titulo = "El algoritmo o modelo", titulo_en = "The algorithm or model", texto = "Una función síncrona de Python, un módulo PyTorch en GPU o un grafo ONNX de formas fijas y pesos densos internos.", texto_en = "A synchronous Python function, a PyTorch module on GPU, or a fixed-shape ONNX graph with inline dense weights."},
+  {titulo = "Los datos de entrada", titulo_en = "Input data", texto = "Tensores o estados reales registrados en simulación o ensayo, o bien entradas sintéticas con semilla fija; para INT8, conjuntos de calibración y evaluación separados.", texto_en = "Real tensors or states recorded from simulation or tests, or fixed-seed synthetic inputs; for INT8, separate calibration and evaluation sets."},
+  {titulo = "Frecuencia y parámetros de ensayo", titulo_en = "Target rate and run settings", texto = "Frecuencia objetivo del lazo (en Hz), número de ciclos de calentamiento y de iteraciones cronometradas, hilos de CPU o proveedor de GPU (CUDA o TensorRT).", texto_en = "Target loop frequency (in Hz), warmup and timed iteration counts, CPU thread count or GPU execution provider (CUDA or TensorRT)."},
+  {titulo = "El destino de ejecución", titulo_en = "Execution target", texto = "La estación de trabajo local, una placa Linux remota accesible por SSH o un conjunto de techos de cómputo, ancho de banda y memoria para proyecciones analíticas.", texto_en = "The local workstation, a remote Linux board reachable over SSH, or a set of compute, bandwidth and memory ceilings for analytical projections."},
+]
+
+[[proyectos.secciones]]
+titulo = "Cómo mide y analiza"
+titulo_en = "How it measures and analyses"
+disposicion = "destacada"
+titular = "Combina cronometraje real con análisis estático del modelo."
+titular_en = "Combines real timing with static model analysis."
+entradilla = "Cada ejecución separa el arranque del régimen estacionario, registra colas de latencia, memoria y telemetría energética, e inspecciona el coste aritmético del grafo."
+entradilla_en = "Each run separates startup from steady state, records tail latencies, memory and power telemetry, and inspects the arithmetic cost of the graph."
+fichas = [
+  {titulo = "Latencia, colas y margen de frecuencia", titulo_en = "Latency, tails and frequency margin", texto = "Tras descartar las iteraciones de calentamiento, cronometra cada llamada en nanosegundos y calcula la mediana (p50), los percentiles 95 y 99, el máximo observado y el jitter pico a pico. Contrasta el p99 con el periodo del lazo (1000 / Hz) y exige un margen estrictamente positivo.", texto_en = "After discarding warmup iterations, it times each call in nanoseconds and computes the median (p50), 95th and 99th percentiles, observed maximum and peak-to-peak jitter. It compares p99 against the loop period (1000 / Hz) and requires a strictly positive margin."},
+  {titulo = "Memoria en ejecución", titulo_en = "Runtime memory", texto = "Muestrea el pico de memoria residente del proceso (RSS) en CPU y, en GPU, el pico de memoria asignada por PyTorch o la VRAM ocupada del dispositivo mediante NVML.", texto_en = "Samples the process's peak resident memory (RSS) on CPU and, on GPU, either PyTorch's peak allocated memory or device-level used VRAM via NVML."},
+  {titulo = "Potencia y energía por decisión", titulo_en = "Power and energy per decision", texto = "Cuando el equipo expone sensores —el raíl de entrada INA3221 en placas Jetson o la telemetría NVML de la GPU—, promedia la potencia en vatios y estima los milijulios por decisión. También interpreta trazas externas de tegrastats.", texto_en = "When sensors are available—the INA3221 input rail on Jetson boards or GPU NVML telemetry—it averages power in watts and estimates millijoules per decision. It also parses external tegrastats logs."},
+  {titulo = "Coste estructural del grafo ONNX", titulo_en = "Structural cost of the ONNX graph", texto = "Sin ejecutar el modelo, cuenta inicializadores, tamaño en disco, operaciones aritméticas (MACs y FLOPs), pico de activaciones vivas, tráfico lógico de memoria e intensidad aritmética (FLOPs por byte).", texto_en = "Without running the model, it counts initializers, disk size, arithmetic operations (MACs and FLOPs), peak live activations, logical memory traffic and arithmetic intensity (FLOPs per byte)."},
+  {titulo = "Fidelidad al exportar y cuantizar", titulo_en = "Export and quantization fidelity", texto = "Verifica la exportación ONNX frente a PyTorch FP32 y, al cuantizar a INT8 (estática QDQ o dinámica), mide el error máximo absoluto, el RMSE, la similitud del coseno y una métrica de tarea definida por el usuario.", texto_en = "Verifies ONNX exports against PyTorch FP32 and, when quantizing to INT8 (static QDQ or dynamic), reports maximum absolute error, RMSE, cosine similarity and a user-defined task metric."},
+]
+
+[[proyectos.secciones]]
+titulo = "Qué devuelve"
+titulo_en = "What it returns"
+fondo = true
+titular = "Informes reproducibles, tablas comparativas y gráficas de compromiso."
+titular_en = "Reproducible reports, comparison tables and trade-off plots."
+entradilla = "Cada ensayo genera un registro estructurado en JSON que alimenta tablas listas para informes y dos gráficas complementarias de análisis."
+entradilla_en = "Each run writes a structured JSON record that feeds report-ready tables and two complementary analysis plots."
+texto = """
+El núcleo de la salida es un archivo JSON por candidato y configuración. Además de las métricas cronometradas y estáticas, guarda la fecha UTC, el sistema operativo, los modelos de CPU y GPU disponibles en el informe del sistema, las versiones exactas de Python y las bibliotecas instaladas, la semilla si se ha indicado y, si el directorio pertenece a un repositorio, el commit y si había cambios sin registrar. Los datos obtenidos localmente y los medidos en una placa remota quedan diferenciados de forma explícita.
+
+A partir de varios informes JSON, el comando de comparación construye una tabla unificada —en Markdown o en LaTeX— y una figura con dos paneles gráficos: a la izquierda, las curvas *roofline* de escenarios de hardware junto al rendimiento efectivo observado; a la derecha, la frontera de Pareto entre tamaño del modelo en disco y latencia p99.
+"""
+texto_en = """
+The core output is one JSON file per candidate and configuration. Alongside timed and static metrics, it records the UTC timestamp, operating system, CPU and GPU models when available, exact Python and library versions, the seed if supplied and—when run inside a repository—the Git commit and dirty state. Measurements taken locally and on a remote board are stored under explicitly separated sections.
+
+From a collection of JSON reports, the comparison command produces a unified table—in Markdown or LaTeX—and a two-panel plot: on the left, hardware-scenario *roofline* curves overlaid with observed throughput; on the right, the Pareto frontier trading model size on disk against p99 latency.
+"""
+disposicion = "figuras"
+figuras = [
+  {imagen = "img/onboard-bench.svg", pie = "Curvas *roofline* de tres escenarios teóricos del programa. Cada curva sube mientras el acceso a memoria limita la velocidad y se aplana al alcanzar el techo de cálculo. El eje horizontal indica cuántas operaciones se realizan por byte transferido. Las dos escalas son logarítmicas.", pie_en = "Three illustrative *roofline* scenarios from the tool. Each curve rises while memory bandwidth limits throughput and flattens at the compute ceiling. The horizontal axis shows operations per byte transferred. Both scales are logarithmic."},
+]
+
+[proyectos.secciones.tabla]
+cabecera = ["Salida", "Qué contiene", "Para qué se usa"]
+cabecera_en = ["Output", "What it contains", "What it is used for"]
+filas = [
+  ["Informe JSON", "Entorno, configuración, latencias, memoria, potencia, análisis estático, cuantización y proyecciones *roofline*.", "Archivo reproducible de cada ensayo y entrada común para comparar candidatos."],
+  ["Tabla comparativa", "Resumen alineado de origen, latencias, jitter, RSS/VRAM, potencia, energía, tamaño, GFLOPs, error y margen de frecuencia.", "Contrastar métodos en terminal, documentación o artículos (formato Markdown o LaTeX)."],
+  ["Gráfica *roofline*", "Techos teóricos de cómputo y ancho de banda frente al rendimiento observado (GFLOP/s en p50 según FLOPs/byte).", "Identificar si un modelo está limitado por cálculo o por tráfico de memoria."],
+  ["Frontera de Pareto", "Tamaño del modelo en disco frente a latencia p99, marcando las alternativas no dominadas.", "Descartar variantes superadas por otra más pequeña y rápida a la vez."],
+]
+filas_en = [
+  ["JSON report", "Environment, configuration, latencies, memory, power, static analysis, quantization and *roofline* projections.", "Reproducible record of each run and common input for comparing candidates."],
+  ["Comparison table", "Aligned summary of source, latencies, jitter, RSS/VRAM, power, energy, size, GFLOPs, error and frequency margin.", "Comparing methods in the terminal, documentation or papers (Markdown or LaTeX format)."],
+  ["*Roofline* plot", "Theoretical compute and memory-bandwidth ceilings against observed throughput (GFLOP/s at p50 vs. FLOPs/byte).", "Identifying whether a model is compute-bound or memory-bandwidth-bound."],
+  ["Pareto frontier", "Model size on disk against p99 latency, highlighting non-dominated alternatives.", "Discarding variants beaten by another that is both smaller and faster."],
+]
+
+[[proyectos.secciones]]
+titulo = "Para qué decisiones sirve"
+titulo_en = "Decisions it supports"
+columnas_fichas = 2
+titular = "Descartar pronto, cuantizar con criterio y llevar a placa solo lo viable."
+titular_en = "Discard early, quantize with evidence and take only viable candidates to hardware."
+entradilla = "El objetivo no es coleccionar tiempos aislados, sino acotar decisiones de arquitectura, hardware y despliegue antes de integrar en el sistema completo."
+entradilla_en = "The goal is not to collect isolated timings, but to narrow architecture, hardware and deployment choices before full system integration."
+fichas = [
+  {titulo = "Estimar viabilidad antes de tener la placa", titulo_en = "Estimate feasibility before the board arrives", texto = "Con el análisis estático y techos calibrados de cómputo, ancho de banda y RAM, permite detectar pronto si un modelo excede la memoria disponible o si quedará frenado por el acceso a datos.", texto_en = "Using static analysis and calibrated compute, bandwidth and RAM ceilings, it flags early whether a model exceeds available memory or will be bottlenecked by data movement."},
+  {titulo = "Comparar algoritmos clásicos y redes en el mismo plano", titulo_en = "Compare classical algorithms and networks on equal footing", texto = "Pone un controlador analítico, un filtro y una red neuronal bajo la misma frecuencia objetivo y los mismos estados de prueba para valorar qué coste computacional introduce cada opción.", texto_en = "Places an analytical controller, a filter and a neural network under the same target rate and test states to weigh the computational cost of each option."},
+  {titulo = "Comprobar si la compresión o la GPU compensan", titulo_en = "Check whether compression or a GPU pays off", texto = "Permite verificar si pasar a FP16 o INT8 —o mover el grafo a CUDA o TensorRT— mejora realmente el p99 y el máximo observado, teniendo en cuenta transferencias y la posible pérdida de precisión en la tarea.", texto_en = "Verifies whether moving to FP16 or INT8—or running on CUDA or TensorRT—actually improves p99 and observed maximum latency, accounting for data transfers and any loss in task accuracy."},
+  {titulo = "Perfilar en la placa real y elegir en la frontera", titulo_en = "Profile on the target board and pick on the frontier", texto = "Envía el modelo y la entrada por SSH a una placa Linux, cronometra allí sin incluir la red y devuelve el informe remoto. Con la frontera de Pareto y la métrica de tarea se seleccionan los candidatos que pasan a ensayo completo.", texto_en = "Transfers the model and input over SSH to a Linux board, times execution there without network overhead and retrieves the remote report. Together with the Pareto frontier and task metric, this selects which candidates move to full testing."},
+]
+
+[[proyectos.secciones]]
+titulo = "Límites y lectura"
+titulo_en = "Scope and limits"
+fondo = true
+columnas_fichas = 2
+titular = "Qué muestra cada medida y qué queda fuera de su alcance."
+titular_en = "What each measurement shows and what lies outside its scope."
+entradilla = "Cumplir la frecuencia objetivo en una muestra es un filtro necesario, pero no acredita tiempo real estricto ni aptitud para vuelo."
+entradilla_en = "Meeting the target rate in a finite sample is a necessary filter, not proof of hard real-time behaviour or flight readiness."
+texto = """
+El valor de un banco de pruebas depende tanto de lo que mide como de no atribuirle conclusiones que no puede sostener. En *onboard-bench*, los tiempos dependen del equipo, de los datos y de la carga concurrente del sistema; para aislar métodos hace falta ejecutarlos en procesos separados y vigilar otros procesos activos.
+
+Tampoco conviene comparar dos configuraciones solo por su velocidad: una red más rápida solo es mejor alternativa si resuelve la misma tarea con la precisión que exige la maniobra. Por eso las tablas y gráficas están pensadas para leerse junto a la métrica funcional y en condiciones equivalentes de hardware.
+"""
+texto_en = """
+The value of a benchmark depends as much on what it measures as on not drawing conclusions it cannot support. In *onboard-bench*, timings depend on the hardware, the input data and concurrent system load; isolating methods requires separate processes and monitoring other active workloads.
+
+Nor should two configurations be compared on speed alone: a faster network is only a better choice if it solves the same task within the accuracy required by the manoeuvre. For that reason, the tables and plots are meant to be read alongside the functional metric and under matching hardware conditions.
+"""
+fichas = [
+  {titulo = "Muestras finitas frente a tiempo real", titulo_en = "Finite samples vs. real time", texto = "Con pocas iteraciones el percentil 99 es inestable, y un margen positivo en un ensayo de laboratorio no garantiza cotas deterministas ni cualificación para vuelo.", texto_en = "With few iterations the 99th percentile is unstable, and a positive margin in a lab run does not guarantee deterministic bounds or flight qualification."},
+  {titulo = "Proyecciones *roofline* ilustrativas", titulo_en = "Illustrative *roofline* projections", texto = "El tiempo ideal no modela cachés ni fusiones de operadores ni predice el p99. Los escenarios incluidos (Orin Nano, Cortex-A53 y LEON4) son supuestos ilustrativos sin calibrar que deben sustituirse por valores propios.", texto_en = "Ideal time does not model caches or operator fusion and does not predict p99. The built-in scenarios (Orin Nano, Cortex-A53 and LEON4) are uncalibrated illustrations meant to be replaced with calibrated target values."},
+  {titulo = "Alcance de memoria y sensores", titulo_en = "Scope of memory and power sensors", texto = "El RSS incluye bibliotecas del proceso y puede perder picos transitorios. NVML mide la GPU completa y los sensores de módulo incluyen consumo base; además, consultar sensores fuera del cronómetro altera el ritmo entre llamadas.", texto_en = "RSS includes process libraries and may miss transient spikes. NVML measures the whole GPU and module rails include base consumption; polling sensors outside the timer also changes the cadence between calls."},
+  {titulo = "Requisitos del análisis estático", titulo_en = "Static analysis requirements", texto = "Exige formas fijas conocidas y pesos densos internos. Si aparece un operador no soportado, el conteo global de operaciones y las proyecciones quedan sin valor en lugar de estimarse de forma incompleta.", texto_en = "Requires known fixed shapes and inline dense weights. If an unsupported operator is encountered, global operation counts and projections are left blank rather than partially estimated."},
+]
+
 # ---------------------------------------------------------------- ponencias (sección «Ponencias»; con vídeos, cambia titulo_videos)
 [[videos]]
 titulo = "Resilient power pointing for CubeSats"
